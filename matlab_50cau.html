@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATLAB Code Lab 50 — Luyện Code Từ Trung Bình Đến Siêu Khó</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    .code-editor-wrap {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .line-numbers {
+      user-select: none;
+      text-align: right;
+      padding: 12px 10px 12px 6px;
+      color: #6e7681;
+      background: #0b0f14;
+      border-right: 1px solid #21262d;
+      overflow: hidden;
+      white-space: pre;
+    }
+    .code-textarea {
+      width: 100%;
+      height: 100%;
+      padding: 12px 14px;
+      background: transparent;
+      color: #e6edf3;
+      border: none;
+      outline: none;
+      resize: none;
+      white-space: pre;
+      overflow: auto;
+      tab-size: 4;
+      caret-color: #38bdf8;
+    }
+    .ml-pre {
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #21262d;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ml-kw { color: #58a6ff; font-weight: 600; }
+    .ml-str { color: #d2a8ff; }
+    .ml-cmt { color: #3fb950; font-style: italic; }
+    .ml-num { color: #ffa657; }
+    .inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: #0369a1;
+    }
+    .dark .inline-code {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 h-screen flex flex-col overflow-hidden transition-colors duration-200">
+
+  <!-- TOP IDE HEADER -->
+  <header class="shrink-0 h-14 px-3 sm:px-4 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Ẩn/Hiện danh sách bài tập">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shadow">
+        M
+      </div>
+      <div class="truncate">
+        <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">MATLAB Code Lab 50</h1>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Luyện Code Thực Chiến • 100% Hàm Trong Slide (Ch 2–10)</p>
+      </div>
+    </div>
+
+    <!-- Exam Status Pill (Hidden unless in Exam) -->
+    <div id="examBar" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold shadow">
+      <span>THI THỬ:</span>
+      <span id="examTimer" class="font-mono text-sm">45:00</span>
+      <span class="opacity-75">|</span>
+      <span id="examProgressText">0/5</span>
+      <button onclick="confirmSubmitExam()" class="ml-1 px-2.5 py-0.5 rounded-lg bg-white text-rose-700 hover:bg-rose-50 font-extrabold transition">Nộp bài</button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="btnOpenExam" onclick="openModal('examConfigModal')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="hidden sm:inline">Thi thử Code</span>
+      </button>
+      <button onclick="openModal('cheatModal')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25 border border-emerald-200 dark:border-emerald-500/30 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="hidden md:inline">Hàm Slide</span>
+      </button>
+      <button onclick="openStatsModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span id="headerProgressBadge" class="font-bold">0/50</span>
+      </button>
+      <button onclick="toggleTheme()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" title="Đổi giao diện Sáng / Tối">
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-PANE IDE WORKSPACE -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- LEFT SIDEBAR: 50 PROBLEMS LIST -->
+    <aside id="sidebar" class="w-72 xl:w-80 shrink-0 bg-white dark:bg-[#0f1623] border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-all duration-200">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <input id="searchInput" type="text" oninput="renderProblemList()" placeholder="Tìm bài tập, hàm (vd: ode45, polyfit...)" class="w-full rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <div class="grid grid-cols-3 gap-1.5">
+          <select id="filterChapter" onchange="renderProblemList()" class="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-1 text-[11px] font-medium focus:outline-none">
+            <option value="all">Tất cả Ch</option>
+            <option value="Ch 2">Ch 2</option>
+            <option value="Ch 3">Ch 3</option>
+            <option value="Ch 4">Ch 4</option>
+            <option value="Ch 5">Ch 5</option>
+            <option value="Ch 7">Ch 7</option>
+            <option value="Ch 8">Ch 8</option>
+            <option value="Ch 9">Ch 9</option>
+            <option value="Ch 10">Ch 10</option>
+          </select>
+          <select id="filterDiff" onchange="renderProblemList()" class="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-1 text-[11px] font-medium focus:outline-none">
+            <option value="all">Mức độ</option>
+            <option value="medium">Trung bình</option>
+            <option value="advanced">Nâng cao</option>
+            <option value="superhard">Siêu khó</option>
+          </select>
+          <select id="filterStatus" onchange="renderProblemList()" class="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-1 text-[11px] font-medium focus:outline-none">
+            <option value="all">Trạng thái</option>
+            <option value="passed">Đã đạt</option>
+            <option value="unsolved">Chưa đạt</option>
+            <option value="starred">Đánh dấu ★</option>
+          </select>
+        </div>
+      </div>
+      <div id="problemList" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+    </aside>
+
+    <!-- WORKSPACE: MIDDLE (STATEMENT) + RIGHT (EDITOR & CHECKER) -->
+    <div id="workspaceGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+
+      <!-- MIDDLE PANE: PROBLEM STATEMENT, HINTS, SOLUTION -->
+      <section id="middlePane" class="lg:col-span-5 xl:col-span-5 flex flex-col border-r border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#111827]">
+        <!-- Tabs -->
+        <div class="shrink-0 px-3 pt-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-[#0f1623]">
+          <div class="flex items-center gap-1">
+            <button id="tabDesc" onclick="switchMiddleTab('desc')" class="px-3 py-2 text-xs font-bold border-b-2 transition">Đề bài</button>
+            <button id="tabHints" onclick="switchMiddleTab('hints')" class="px-3 py-2 text-xs font-bold border-b-2 transition">Gợi ý (3)</button>
+            <button id="tabSolution" onclick="switchMiddleTab('solution')" class="px-3 py-2 text-xs font-bold border-b-2 transition">Lời giải chuẩn</button>
+          </div>
+          <div class="flex items-center gap-1 pb-1">
+            <button id="btnStar" onclick="toggleStar()" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition text-sm" title="Đánh dấu sao ôn lại">☆</button>
+            <button onclick="prevProblem()" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700" title="Bài trước (Alt+←)">←</button>
+            <button onclick="nextProblem()" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700" title="Bài tiếp (Alt+→)">→</button>
+          </div>
+        </div>
+
+        <!-- Middle Scrollable Content -->
+        <div id="middleContent" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+      </section>
+
+      <!-- RIGHT PANE: MATLAB EDITOR & SMART CHECKER -->
+      <section id="rightPane" class="lg:col-span-7 xl:col-span-7 flex flex-col overflow-hidden bg-[#0d1117]">
+        <!-- Editor Toolbar -->
+        <div class="shrink-0 px-3 py-2 bg-[#161b22] border-b border-[#21262d] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="editorFileName" class="font-mono font-bold text-sky-400">bai01.m</span>
+            <span id="saveIndicator" class="text-[11px] text-slate-400">Đã lưu nháp</span>
+          </div>
+          <div class="flex items-center flex-wrap gap-1.5">
+            <button onclick="resetStarterCode()" class="px-2.5 py-1 rounded-lg bg-[#21262d] hover:bg-[#30363d] text-slate-300 font-semibold transition">Reset</button>
+            <button onclick="downloadMFile()" class="px-2.5 py-1 rounded-lg bg-[#21262d] hover:bg-[#30363d] text-slate-300 font-semibold transition">Tải .m</button>
+            <button onclick="toggleExpandEditor()" id="btnExpand" class="px-2.5 py-1 rounded-lg bg-[#21262d] hover:bg-[#30363d] text-slate-300 font-semibold transition hidden lg:inline-block">Phóng to</button>
+            <button onclick="toggleManualPass()" id="btnManualPass" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 font-semibold transition">✓ Tự đánh dấu đạt</button>
+            <button onclick="runCodeChecker()" class="px-3.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow transition flex items-center gap-1.5" title="Phím tắt: Ctrl+Enter">
+              <span>▶ Chạy kiểm tra Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Code Editor Area -->
+        <div class="flex-1 code-editor-wrap overflow-hidden">
+          <div id="lineNumbers" class="line-numbers">1</div>
+          <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" class="code-textarea" placeholder="% Viết code MATLAB của bạn tại đây (Chỉ dùng hàm trong Slide)..."></textarea>
+        </div>
+
+        <!-- Checker / Linter Output Console -->
+        <div id="consolePanel" class="shrink-0 h-56 sm:h-60 bg-[#0b0f14] border-t border-[#21262d] flex flex-col overflow-hidden">
+          <div class="shrink-0 px-3 py-1.5 bg-[#161b22] border-b border-[#21262d] flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-300 flex items-center gap-2">
+              <span>Bảng kiểm tra & Chấm điểm (Slide Guard + Syntax + Rubric)</span>
+              <span id="scorePill" class="hidden px-2 py-0.5 rounded-full text-[11px] font-extrabold"></span>
+            </span>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Ctrl+Enter để chấm nhanh</span>
+          </div>
+          <div id="consoleOutput" class="flex-1 overflow-y-auto p-3 text-xs space-y-2 text-slate-300 font-sans">
+            <p class="text-slate-400">Nhấn <strong class="text-emerald-400">▶ Chạy kiểm tra Code</strong> (hoặc <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono">Ctrl+Enter</kbd>) để kiểm tra hàm cấm ngoài slide, cú pháp MATLAB và chấm điểm theo Rubric.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: CHEAT SHEET (WHITELIST & BANNED) -->
+  <div id="cheatModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold">Tra cứu nhanh: Hàm trong Slide & Danh sách Hàm Cấm</h2>
+          <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Click "Chèn" để đưa nhanh cú pháp vào Editor</p>
+        </div>
+        <button onclick="closeModal('cheatModal')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="px-4 pt-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex gap-2">
+          <button id="cheatTabAllow" onclick="switchCheatTab('allow')" class="px-3 py-2 text-xs font-bold border-b-2 border-emerald-500 text-emerald-600 dark:text-emerald-400">Hàm ĐƯỢC PHÉP (8 Chương)</button>
+          <button id="cheatTabBan" onclick="switchCheatTab('ban')" class="px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500">Hàm CẤM & Cách thay thế</button>
+        </div>
+        <input id="cheatSearch" type="text" oninput="renderCheatSheet()" placeholder="Tìm kiếm hàm..." class="mb-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div id="cheatBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXAM CONFIG -->
+  <div id="examConfigModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+      <h2 class="text-lg font-extrabold">Cấu hình Thi Thử Code MATLAB</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Trong lúc thi, Gợi ý và Lời giải chuẩn sẽ bị khóa cho đến khi bạn nộp bài.</p>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold mb-1">Số lượng bài thi</label>
+          <select id="examCount" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
+            <option value="3">3 bài tập</option>
+            <option value="5" selected>5 bài tập (Tiêu chuẩn)</option>
+            <option value="8">8 bài tập (Tổng hợp)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Phạm vi / Mức độ</label>
+          <select id="examScope" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
+            <option value="mixed" selected>Hỗn hợp (Trung bình + Nâng cao + Siêu khó)</option>
+            <option value="medium">Chỉ Trung bình</option>
+            <option value="advanced">Chỉ Nâng cao</option>
+            <option value="superhard">Chỉ Siêu khó</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Thời gian làm bài</label>
+          <select id="examDuration" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2">
+            <option value="30">30 phút</option>
+            <option value="45" selected>45 phút</option>
+            <option value="60">60 phút</option>
+            <option value="90">90 phút</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('examConfigModal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button onclick="startExam()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">Bắt đầu thi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STATS & BACKUP -->
+  <div id="statsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold">Thống kê Tiến độ & Sao lưu Code</h2>
+        <button onclick="closeModal('statsModal')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="statsBody" class="flex-1 overflow-y-auto p-4 space-y-5"></div>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900/80">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportAllJson()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white">Xuất JSON</button>
+          <button onclick="exportAllM()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Gộp tải file .m</button>
+          <label class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-700">
+            Nhập JSON
+            <input type="file" accept=".json" onchange="importAllJson(event)" class="hidden" />
+          </label>
+        </div>
+        <button onclick="confirmResetAll()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10">Xóa toàn bộ tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DIFF COMPARISON -->
+  <div id="diffModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-6xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="text-base font-extrabold">So sánh Code của bạn & Lời giải chuẩn</h2>
+        <button onclick="closeModal('diffModal')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="diffBody" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM CONFIRM / MESSAGE -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-5 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-extrabold">Xác nhận</h3>
+      <p id="confirmMsg" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="confirmCancel" onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Đóng</button>
+        <button id="confirmOk" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold shadow-xl"></div>
+
+<script>
+// ============================================================================
+// 1. DANH SÁCH HÀM CẤM & GỢI Ý THAY THẾ BẰNG HÀM TRONG SLIDE
+// ============================================================================
+const BANNED_FUNCTIONS = {
+  unique: "Dùng `sort` + `diff` + `find` (vd: `s = sort(v); kq = s([find(diff(s)~=0), end])`)",
+  union: "Ghép `[a, b]` rồi loại trùng bằng `sort`, `diff`, `find`",
+  intersect: "Dùng vòng `for` kết hợp `any(b == a(k))` và loại trùng",
+  setdiff: "Dùng vòng `for` hoặc logical indexing `~any(...)`",
+  ismember: "Dùng `any(B == x)` trong vòng `for`",
+  mod: "Dùng `rem(a, b)` (có trong slide Ch 5)",
+  ceil: "Dùng `floor(x)` hoặc `round` kết hợp kiểm tra `x > floor(x)`",
+  fix: "Dùng `floor(abs(x))` kết hợp kiểm tra dấu `< 0`",
+  sign: "Dùng `if/elseif` hoặc `(x>0) - (x<0)`",
+  cumsum: "Dùng vòng `for` cộng dồn `s(k) = s(k-1) + x(k)`",
+  cumprod: "Dùng vòng `for` nhân dồn `p(k) = p(k-1) * x(k)`",
+  repmat: "Dùng `ones(m,n)*c` hoặc ghép mảng `[A, A]` / `[A; A]`",
+  meshgrid: "Slide chỉ học vẽ 2D (`plot`, `fill`, `subplot`)",
+  ndgrid: "Không có trong slide",
+  arrayfun: "Dùng phép toán từng phần tử `.*`, `./`, `.^` hoặc vòng `for`",
+  cellfun: "Không dùng cell array; dùng mảng số hoặc `char`",
+  bsxfun: "Dùng phép toán mảng trực tiếp hoặc vòng `for`",
+  integral: "Dùng `quad(func, a, b)` hoặc `quadl(func, a, b)` (slide Ch 9)",
+  fsolve: "Dùng `fzero(func, x0)` cho phương trình 1 ẩn hoặc `A\\b` cho hệ tuyến tính",
+  fminsearch: "Dùng `fminbnd(func, x1, x2)` (slide Ch 9)",
+  syms: "Không dùng Symbolic Toolbox; dùng `polyder`, `polyint`, `roots`, `fzero`, `quad`",
+  solve: "Dùng `roots` (đa thức), `fzero` (phi tuyến 1 ẩn), hoặc `A\\b` (hệ tuyến tính)",
+  dsolve: "Dùng `ode45`, `ode23`, `ode15s`... (slide Ch 9)",
+  table: "Dùng ma trận số và `fprintf` / `disp` để in bảng",
+  struct: "Dùng mảng / véc tơ thông thường",
+  scatter: "Dùng `plot(x, y, 'o')` (slide Ch 7)",
+  histogram: "Dùng `bar(x, y)` (slide Ch 7)",
+  tiledlayout: "Dùng `subplot(m, n, p)` (slide Ch 7)",
+  sgtitle: "Dùng `title(...)` cho từng `subplot`",
+  nnz: "Dùng `sum(A(:) ~= 0)` hoặc `length(find(A))`",
+  isempty: "Dùng `length(x) == 0` hoặc `numel(x) == 0`",
+  nargin: "Khai báo đủ tham số đầu vào cố định trong `function`",
+  varargin: "Khai báo tham số cố định trong `function`",
+  error: "Dùng `disp('Error: ...')` hoặc `fprintf('Error: ...\\n')` và trả về `NaN`",
+  warning: "Dùng `disp(...)` hoặc `fprintf(...)`",
+  str2num: "Nhập trực tiếp số bằng `input(...)`",
+  str2double: "Nhập trực tiếp số bằng `input(...)`",
+  strsplit: "Dùng chỉ số chuỗi ký tự trực tiếp"
+};
+
+// ============================================================================
+// 2. DỮ LIỆU ĐÚNG 50 BÀI TẬP CODE MATLAB (18 MEDIUM, 18 ADVANCED, 14 SUPERHARD)
+// ============================================================================
+const PROBLEMS = [
+  // ===================== CHƯƠNG 2: MẢNG (6 BÀI) =====================
+  {
+    id: 1, title: "Đếm phần tử bằng 0 và khác 0", chapter: "Ch 2", difficulty: "medium",
+    statement: "Viết function `function [bang0, khac0] = dem_khong(v)` nhận vào véc tơ số `v` bất kỳ, trả về số phần tử bằng 0 (`bang0`) và số phần tử khác 0 (`khac0`). KHÔNG dùng vòng lặp.",
+    testCases: [
+      "Input: v = [0 1 3 4 0 5]  →  Output: bang0 = 2, khac0 = 4",
+      "Input: v = [0 0 0 1 1 1 0]  →  Output: bang0 = 4, khac0 = 3"
+    ],
+    starterCode: "function [bang0, khac0] = dem_khong(v)\n% Tinh so phan tu bang 0 va khac 0 (khong dung vong lap)\n\n",
+    allowedFocus: ["sum", "==", "~=", "length", "find"],
+    hints: [
+      "Phép so sánh `v == 0` trả về véc tơ logic gồm các số 0 và 1.",
+      "Dùng `sum(v == 0)` để đếm số phần tử thỏa mãn điều kiện mà không cần vòng lặp.",
+      "Tương tự `khac0 = sum(v ~= 0)` hoặc `length(find(v))`."
+    ],
+    rubric: [
+      { label: "Định nghĩa đúng dòng function [bang0, khac0] = dem_khong(v)", regex: /function\s*\[\s*bang0\s*,\s*khac0\s*\]\s*=\s*dem_khong\s*\(\s*v\s*\)/, weight: 25 },
+      { label: "Dùng phép so sánh == 0 hoặc ~= 0", regex: /(==\s*0|~=\s*0)/, weight: 25 },
+      { label: "Dùng sum hoặc length(find(...)) để đếm", regex: /\b(sum|find)\s*\(/, weight: 30 },
+      { label: "Không dùng vòng lặp for/while", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function [bang0, khac0] = dem_khong(v)\nbang0 = sum(v == 0);\nkhac0 = sum(v ~= 0);",
+    explanation: "Phép toán quan hệ `v == 0` tạo mảng logic có giá trị 1 tại các vị trí bằng 0. Hàm `sum` cộng các giá trị 1 này cho ra đúng số lượng phần tử bằng 0. Tuyệt đối không dùng hàm ngoài slide như `nnz`."
+  },
+  {
+    id: 2, title: "Tạo ma trận khung chữ thập 1 trên nền 0", chapter: "Ch 2", difficulty: "medium",
+    statement: "Viết function `function A = matran_chuthap(n)` với `n` là số nguyên dương chẵn (`n >= 4`), tạo ma trận vuông `n x n` gồm toàn số `0`, riêng 2 hàng ở chính giữa và 2 cột ở chính giữa gồm toàn số `1` (tổng quát hóa Ví dụ 2 Ch 2).",
+    testCases: [
+      "Input: n = 6  →  Hàng 3, 4 và cột 3, 4 toàn 1, còn lại 0",
+      "Input: n = 4  →  Hàng 2, 3 và cột 2, 3 toàn 1, 4 góc bằng 0"
+    ],
+    starterCode: "function A = matran_chuthap(n)\n% Tao ma tran n x n (n chan) co 2 hang giua va 2 cot giua toan 1\n\n",
+    allowedFocus: ["zeros", "ones", ":"],
+    hints: [
+      "Khởi tạo ma trận toàn 0 kích thước `n x n` bằng `zeros(n)`.",
+      "Với `n` chẵn, 2 chỉ số ở chính giữa là `n/2` và `n/2 + 1`.",
+      "Gán `A(n/2 : n/2+1, :) = ones(2, n)` và `A(:, n/2 : n/2+1) = ones(n, 2)`."
+    ],
+    rubric: [
+      { label: "Định nghĩa đúng function A = matran_chuthap(n)", regex: /function\s+A\s*=\s*matran_chuthap\s*\(\s*n\s*\)/, weight: 20 },
+      { label: "Khởi tạo bằng zeros(n)", regex: /\bzeros\s*\(/, weight: 25 },
+      { label: "Gán 2 hàng giữa bằng toán tử :", regex: /A\s*\([^,]+,\s*:\s*\)\s*=/, weight: 25 },
+      { label: "Gán 2 cột giữa bằng toán tử :", regex: /A\s*\(\s*:\s*,[^)]+\)\s*=/, weight: 30 }
+    ],
+    solution: "function A = matran_chuthap(n)\nA = zeros(n);\nk = n/2;\nA(k:k+1, :) = ones(2, n);\nA(:, k:k+1) = ones(n, 2);",
+    explanation: "Sử dụng `zeros(n)` tạo nền 0, sau đó truy cập dải hàng `k:k+1` và dải cột `k:k+1` bằng dấu hai chấm `:` để gán khối `ones`."
+  },
+  {
+    id: 3, title: "Kiểm tra véc tơ số nguyên, NaN, Inf, nguyên tố", chapter: "Ch 2", difficulty: "medium",
+    statement: "Viết function `function [la_nguyen, co_nan, co_inf, co_prime] = kiemtra_vec(v)` kiểm tra:\n- `la_nguyen`: bằng 1 nếu mọi phần tử của `v` là số nguyên (theo slide: `[1:6, inf]` cho 1, `[1:6, inf, nan]` cho 0).\n- `co_nan`: bằng 1 nếu có ít nhất 1 phần tử `NaN`.\n- `co_inf`: bằng 1 nếu có ít nhất 1 phần tử `Inf`.\n- `co_prime`: bằng 1 nếu có ít nhất 1 số nguyên tố (chỉ kiểm tra trên các phần tử nguyên dương hữu hạn để `isprime` không lỗi).",
+    testCases: [
+      "Input: v = 1:6  →  la_nguyen=1, co_nan=0, co_inf=0, co_prime=1",
+      "Input: v = [1:6, inf, nan]  →  la_nguyen=0, co_nan=1, co_inf=1, co_prime=1"
+    ],
+    starterCode: "function [la_nguyen, co_nan, co_inf, co_prime] = kiemtra_vec(v)\n% Dung all, any, round, isnan, isinf, isprime\n\n",
+    allowedFocus: ["all", "any", "round", "isnan", "isinf", "isprime"],
+    hints: [
+      "`la_nguyen = all(v == round(v))` xử lý đúng cả `inf` (`inf==inf` là 1) và `nan` (`nan==nan` là 0).",
+      "Dùng `any(isnan(v))` và `any(isinf(v))` cho `co_nan`, `co_inf`.",
+      "Lọc các phần tử hợp lệ `vp = v((v > 0) & (v == round(v)) & (~isinf(v)))` rồi kiểm tra `any(isprime(vp))`."
+    ],
+    rubric: [
+      { label: "Kiểm tra số nguyên bằng all(v == round(v))", regex: /\ball\s*\(.*round\s*\(/, weight: 30 },
+      { label: "Dùng any(isnan(v))", regex: /\bany\s*\(\s*isnan\s*\(/, weight: 20 },
+      { label: "Dùng any(isinf(v))", regex: /\bany\s*\(\s*isinf\s*\(/, weight: 20 },
+      { label: "Lọc phần tử hợp lệ trước khi gọi isprime", regex: /\bisprime\s*\(/, weight: 30 }
+    ],
+    solution: "function [la_nguyen, co_nan, co_inf, co_prime] = kiemtra_vec(v)\nla_nguyen = all(v == round(v));\nco_nan = any(isnan(v));\nco_inf = any(isinf(v));\nvp = v((v > 0) & (v == round(v)) & (~isinf(v)));\nco_prime = any(isprime(vp));",
+    explanation: "Hàm `isprime` trong MATLAB chỉ chấp nhận số nguyên dương hữu hạn, nên cần dùng logical indexing lọc bỏ `inf`, `nan`, số âm và số thực trước khi gọi `isprime`."
+  },
+  {
+    id: 4, title: "Kiểm tra véc tơ cách đều (Cấp số cộng)", chapter: "Ch 2", difficulty: "advanced",
+    statement: "Viết function `function kt = la_cachdeu(v)` trả về `1` nếu véc tơ `v` (có ít nhất 2 phần tử) gồm các phần tử cách đều nhau (theo đúng thứ tự hiện tại), ngược lại trả về `0`. Lưu ý xử lý sai số dấu phẩy động (ví dụ `0:0.1:1`) bằng ngưỡng `1e-12`. KHÔNG dùng vòng lặp.",
+    testCases: [
+      "Input: v = 1:6  →  kt = 1",
+      "Input: v = [1:6, 8]  →  kt = 0",
+      "Input: v = 0:0.1:0.5  →  kt = 1"
+    ],
+    starterCode: "function kt = la_cachdeu(v)\n% Kiem tra vec to cach deu (khong dung vong lap)\n\n",
+    allowedFocus: ["diff", "abs", "all"],
+    hints: [
+      "Véc tơ cách đều khi sai phân bậc 1 `d = diff(v)` có tất cả các phần tử bằng nhau.",
+      "Tương đương sai phân bậc 2 `diff(diff(v))` phải bằng 0 (hoặc nhỏ hơn `1e-12`).",
+      "Với số thực như `0:0.1:0.5`, so sánh `all(abs(diff(d)) < 1e-12)` an toàn hơn `== 0`."
+    ],
+    rubric: [
+      { label: "Sử dụng hàm diff(v)", regex: /\bdiff\s*\(/, weight: 30 },
+      { label: "Kiểm tra sai phân bậc 2 hoặc so sánh với d(1)", regex: /(diff\s*\(\s*diff|abs\s*\(.*diff)/, weight: 30 },
+      { label: "Dùng all(...) và xử lý sai số thực", regex: /\ball\s*\(/, weight: 20 },
+      { label: "Không dùng vòng lặp for/while", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function kt = la_cachdeu(v)\nd = diff(v);\nkt = all(abs(d - d(1)) < 1e-12);",
+    explanation: "Nếu `v` cách đều thì mọi hiệu liên tiếp `d = diff(v)` đều bằng `d(1)`. Dùng `abs(d - d(1)) < 1e-12` tránh lỗi sai số biểu diễn số thực trong MATLAB (như `0.3 - 0.2 ~= 0.1`)."
+  },
+  {
+    id: 5, title: "Sắp xếp tăng dần và loại bỏ trùng lặp (Không dùng unique & vòng lặp)", chapter: "Ch 2", difficulty: "superhard",
+    statement: "Viết function `function kq = sapxep_loaitrung(v)` sắp xếp véc tơ hàng `v` theo thứ tự tăng dần và loại bỏ tất cả các phần tử trùng lặp.\n**Ràng buộc bắt buộc:** Chỉ dùng `sort`, `diff`, `find`, `~=`, `end`. TUYỆT ĐỐI KHÔNG dùng `unique`, `union` và KHÔNG dùng vòng lặp `for`/`while`.",
+    testCases: [
+      "Input: v = [4 2 4 1 5 3 5 6]  →  Output: kq = [1 2 3 4 5 6]",
+      "Input: v = [7 7 7 7]  →  Output: kq = 7"
+    ],
+    starterCode: "function kq = sapxep_loaitrung(v)\n% Sap xep tang dan va loai trung KHONG dung unique, KHONG dung vong lap\n\n",
+    allowedFocus: ["sort", "diff", "find", "~=", "end"],
+    hints: [
+      "Sắp xếp trước: `s = sort(v);` khi đó các phần tử giống nhau nằm liền kề nhau.",
+      "Tính `diff(s)`: vị trí `k` mà `diff(s)` khác 0 là điểm chuyển sang giá trị mới.",
+      "Ghép thêm vị trí `end`: `kq = s([find(diff(s) ~= 0), end]);` — chạy đúng cả khi toàn bộ phần tử bằng nhau!"
+    ],
+    rubric: [
+      { label: "Sắp xếp bằng sort(v)", regex: /\bsort\s*\(/, weight: 25 },
+      { label: "Dùng diff và find(~= 0)", regex: /\bfind\s*\(\s*diff\s*\(/, weight: 30 },
+      { label: "Giữ lại phần tử cuối bằng end", regex: /\bend\b/, weight: 25 },
+      { label: "Không dùng vòng lặp for/while", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function kq = sapxep_loaitrung(v)\ns = sort(v);\nkq = s([find(diff(s) ~= 0), end]);",
+    explanation: "Đây là bài tập kinh điển cuối Chương 2. `find(diff(s) ~= 0)` lấy chỉ số cuối cùng của mỗi nhóm giá trị trùng lặp (trừ nhóm cuối cùng). Ghép thêm `end` lấy nốt giá trị lớn nhất, đồng thời xử lý gọn trường hợp `v = [7 7 7]`."
+  },
+  {
+    id: 6, title: "Trích xuất & tái cấu trúc khối ma trận nâng cao", chapter: "Ch 2", difficulty: "advanced",
+    statement: "Cho ma trận `A` kích thước `m x n` (với `m, n >= 4`). Viết function `function B = xoay_va_ghep(A)` thực hiện:\n1. Lấy đường chéo chính của ma trận con `4x4` góc trên-trái của `A` thành véc tơ hàng `d`.\n2. Xoay ngược chiều kim đồng hồ 90 độ ma trận con `4x4` góc dưới-phải của `A` thành `C`.\n3. Ghép `d` lên trên cùng của `C` tạo thành ma trận `5x4`, sau đó sắp xếp các hàng tăng dần theo cột đầu tiên.",
+    testCases: [
+      "Input: A = magic(5)  →  Output: B kích thước 5x4, cột 1 tăng dần"
+    ],
+    starterCode: "function B = xoay_va_ghep(A)\n% Dung diag, rot90, end, sortrows\n\n",
+    allowedFocus: ["diag", "rot90", "end", "sortrows", "'"],
+    hints: [
+      "Ma trận con góc trên-trái `4x4`: `A(1:4, 1:4)`. `diag(...)` trả về véc tơ cột nên cần chuyển vị `'`.",
+      "Ma trận con góc dưới-phải `4x4`: `A(end-3:end, end-3:end)`. Dùng `rot90(..., 1)`.",
+      "Ghép dọc `[d; C]` rồi gọi `sortrows(...)`."
+    ],
+    rubric: [
+      { label: "Lấy đường chéo bằng diag và chuyển vị", regex: /\bdiag\s*\(/, weight: 25 },
+      { label: "Lấy góc dưới-phải bằng end-3:end", regex: /end\s*-\s*3\s*:\s*end/, weight: 25 },
+      { label: "Dùng rot90(..., 1)", regex: /\brot90\s*\(/, weight: 25 },
+      { label: "Ghép dọc và dùng sortrows", regex: /\bsortrows\s*\(/, weight: 25 }
+    ],
+    solution: "function B = xoay_va_ghep(A)\nd = diag(A(1:4, 1:4))';\nC = rot90(A(end-3:end, end-3:end), 1);\nB = sortrows([d; C]);",
+    explanation: "`diag` của một ma trận luôn trả về véc tơ cột, nên phải chuyển vị `'` thành véc tơ hàng `1x4` trước khi ghép dọc `[d; C]` với ma trận `C` (`4x4`)."
+  },
+
+  // ===================== CHƯƠNG 3: PHÉP TOÁN MẢNG (6 BÀI) =====================
+  {
+    id: 7, title: "Giải hệ phương trình tuyến tính & kiểm tra định thức", chapter: "Ch 3", difficulty: "medium",
+    statement: "Viết function `function x = giai_he_tt(A, b)` giải hệ phương trình tuyến tính `A*x = b`. Nếu `det(A) == 0` (hoặc `abs(det(A)) < 1e-12`), in thông báo `'He vo nghiem hoac vo so nghiem'` bằng `disp` và trả về `x = NaN`. Ngược lại giải bằng phép chia trái `\\`.",
+    testCases: [
+      "Input: A = [4 -2 6; 2 8 2; 6 10 3], b = [8; 4; 0]  →  x = [-1.8049; 0.2927; 2.6341]",
+      "Input: A = [1 2; 2 4], b = [3; 6]  →  x = NaN"
+    ],
+    starterCode: "function x = giai_he_tt(A, b)\n% Kiem tra det(A) va giai bang phep chia trai \\\n\n",
+    allowedFocus: ["det", "abs", "\\", "disp", "NaN"],
+    hints: [
+      "Kiểm tra `abs(det(A)) < 1e-12` để tránh sai số số thực.",
+      "Nếu bằng 0 thì `disp(...)` và gán `x = NaN`.",
+      "Ngược lại dùng `x = A \\ b;`."
+    ],
+    rubric: [
+      { label: "Kiểm tra định thức bằng det(A)", regex: /\bdet\s*\(\s*A\s*\)/, weight: 30 },
+      { label: "Giải hệ bằng chia trái A\\b", regex: /A\s*\\\s*b/, weight: 35 },
+      { label: "Gán x = NaN khi suy biến", regex: /x\s*=\s*NaN/, weight: 20 },
+      { label: "Dùng disp thông báo", regex: /\bdisp\s*\(/, weight: 15 }
+    ],
+    solution: "function x = giai_he_tt(A, b)\nif abs(det(A)) < 1e-12\n    disp('He vo nghiem hoac vo so nghiem')\n    x = NaN;\nelse\n    x = A \\ b;\nend",
+    explanation: "Phép chia trái `A \\ b` tương đương `inv(A)*b` nhưng nhanh và chính xác hơn. Luôn kiểm tra `det(A)` trước khi giải."
+  },
+  {
+    id: 8, title: "Tính hợp lực nhiều lực 2D (độ lớn và góc)", chapter: "Ch 3", difficulty: "medium",
+    statement: "Viết function `function [Fm, goc] = hop_luc(F_list, goc_deg)` nhận vào véc tơ độ lớn các lực `F_list` (N) và véc tơ góc tương ứng `goc_deg` (tính bằng độ). Tính độ lớn hợp lực `Fm` và góc `goc` (độ) của hợp lực bằng `cosd`, `sind`, `atand` (KHÔNG dùng vòng lặp).",
+    testCases: [
+      "Input: F_list = [400 500 700], goc_deg = [-20 30 143]  →  Fm = 589.9768, goc = 64.9453"
+    ],
+    starterCode: "function [Fm, goc] = hop_luc(F_list, goc_deg)\n% Tinh hop luc khong dung vong lap\n\n",
+    allowedFocus: ["cosd", "sind", "atand", ".*", "sum", "sqrt"],
+    hints: [
+      "Chiếu các lực lên trục Ox và Oy: `Fx = sum(F_list .* cosd(goc_deg))` và `Fy = sum(F_list .* sind(goc_deg))`.",
+      "Độ lớn hợp lực: `Fm = sqrt(Fx^2 + Fy^2)`.",
+      "Góc hợp lực: `goc = atand(Fy / Fx)`."
+    ],
+    rubric: [
+      { label: "Dùng phép nhân từng phần tử .* với cosd, sind", regex: /\.\*\s*cosd|cosd.*\.\*/, weight: 30 },
+      { label: "Tổng hợp thành phần bằng sum", regex: /\bsum\s*\(/, weight: 25 },
+      { label: "Tính độ lớn bằng sqrt", regex: /\bsqrt\s*\(/, weight: 25 },
+      { label: "Tính góc bằng atand", regex: /\batand\s*\(/, weight: 20 }
+    ],
+    solution: "function [Fm, goc] = hop_luc(F_list, goc_deg)\nFx = sum(F_list .* cosd(goc_deg));\nFy = sum(F_list .* sind(goc_deg));\nFm = sqrt(Fx^2 + Fy^2);\ngoc = atand(Fy / Fx);",
+    explanation: "Sử dụng phép nhân từng phần tử `.*` giúp tính đồng thời cho mọi lực trong véc tơ mà không cần vòng lặp."
+  },
+  {
+    id: 9, title: "Tính thể tích tứ diện 3D bằng dot và cross", chapter: "Ch 3", difficulty: "medium",
+    statement: "Cho tọa độ 4 đỉnh `A, B, C, D` (mỗi đỉnh là véc tơ hàng 3 thành phần `[x y z]`). Viết function `function V = thetich_tudien(A, B, C, D)` tính thể tích tứ diện theo công thức `V = (1/6) * |dot(AB, cross(AC, AD))|`.",
+    testCases: [
+      "Input: A=[0 0 0], B=[3 0 0], C=[0 4 0], D=[0 0 5]  →  V = 10"
+    ],
+    starterCode: "function V = thetich_tudien(A, B, C, D)\n% Dung dot, cross, abs\n\n",
+    allowedFocus: ["dot", "cross", "abs"],
+    hints: [
+      "Tính 3 véc tơ cạnh xuất phát từ A: `AB = B - A; AC = C - A; AD = D - A;`.",
+      "Tích hỗn tạp: `dot(AB, cross(AC, AD))`.",
+      "Lấy trị tuyệt đối `abs(...)` rồi chia 6."
+    ],
+    rubric: [
+      { label: "Tính đúng 3 véc tơ AB, AC, AD", regex: /B\s*-\s*A/, weight: 25 },
+      { label: "Dùng cross(AC, AD)", regex: /\bcross\s*\(/, weight: 30 },
+      { label: "Dùng dot(...) và abs(...)", regex: /\bdot\s*\(/, weight: 30 },
+      { label: "Chia 6 (hoặc nhân 1/6)", regex: /(1\s*\/\s*6|\/\s*6)/, weight: 15 }
+    ],
+    solution: "function V = thetich_tudien(A, B, C, D)\nAB = B - A;\nAC = C - A;\nAD = D - A;\nV = abs(dot(AB, cross(AC, AD))) / 6;",
+    explanation: "`cross` yêu cầu hai véc tơ 3 chiều, trả về véc tơ pháp tuyến có độ dài bằng diện tích hình bình hành. Nhân vô hướng `dot` với `AB` cho thể tích hình hộp, chia 6 ra thể tích tứ diện."
+  },
+  {
+    id: 10, title: "Chuẩn hóa điểm thi & lọc thí sinh vượt chuẩn", chapter: "Ch 3", difficulty: "advanced",
+    statement: "Viết function `function [tb, dlc, ds_gioi, max_diem, vt_max] = phan_tich_diem(D)` nhận véc tơ điểm `D`:\n1. Tính trung bình `tb` (`mean`) và độ lệch chuẩn `dlc` (`std`).\n2. Tìm các chỉ số (vị trí) sinh viên có điểm lớn hơn `tb + dlc` lưu vào `ds_gioi`.\n3. Tìm điểm cao nhất `max_diem` và vị trí đầu tiên `vt_max` của điểm đó.",
+    testCases: [
+      "Input: D = [6 7.5 8 9.5 5 7 8.5 10]  →  max_diem = 10, vt_max = 8"
+    ],
+    starterCode: "function [tb, dlc, ds_gioi, max_diem, vt_max] = phan_tich_diem(D)\n% Dung mean, std, find, max\n\n",
+    allowedFocus: ["mean", "std", "find", "max"],
+    hints: [
+      "`tb = mean(D); dlc = std(D);`.",
+      "`ds_gioi = find(D > tb + dlc);`.",
+      "`[max_diem, vt_max] = max(D);` trả về đồng thời giá trị lớn nhất và chỉ số."
+    ],
+    rubric: [
+      { label: "Dùng mean(D) và std(D)", regex: /\bmean\s*\(.*\bstd\s*\(|\bstd\s*\(.*\bmean\s*\(/s, weight: 30 },
+      { label: "Dùng find(D > tb + dlc)", regex: /\bfind\s*\(/, weight: 35 },
+      { label: "Dùng [max_diem, vt_max] = max(D)", regex: /\[\s*max_diem\s*,\s*vt_max\s*\]\s*=\s*max\s*\(/, weight: 35 }
+    ],
+    solution: "function [tb, dlc, ds_gioi, max_diem, vt_max] = phan_tich_diem(D)\ntb = mean(D);\ndlc = std(D);\nds_gioi = find(D > tb + dlc);\n[max_diem, vt_max] = max(D);",
+    explanation: "Kết hợp các hàm thống kê mảng Chương 3 (`mean`, `std`, `max` 2 output) cùng `find` để phân tích dữ liệu chỉ trong 4 dòng lệnh."
+  },
+  {
+    id: 11, title: "Mô phỏng tung 2 xúc xắc bằng mảng (Không vòng lặp)", chapter: "Ch 3", difficulty: "advanced",
+    statement: "Viết function `function [xs7, tb_tong] = mophong_xucxac(N)` mô phỏng tung đồng thời 2 con xúc xắc `N` lần (mỗi con từ 1 đến 6) bằng `randi`. Tính xác suất thực nghiệm ra tổng bằng 7 (`xs7`) và giá trị trung bình của tổng 2 mặt (`tb_tong`). KHÔNG dùng vòng lặp.",
+    testCases: [
+      "Input: N = 100000  →  xs7 ≈ 0.1667 (1/6), tb_tong ≈ 7.0"
+    ],
+    starterCode: "function [xs7, tb_tong] = mophong_xucxac(N)\n% Dung randi, sum, mean (khong dung vong lap)\n\n",
+    allowedFocus: ["randi", "sum", "mean", "=="],
+    hints: [
+      "Tạo ma trận `2 x N` bằng `X = randi([1, 6], 2, N)` hoặc hai véc tơ `x1, x2`.",
+      "Tính véc tơ tổng `T = sum(X)` (tổng từng cột) hoặc `T = x1 + x2`.",
+      "`xs7 = sum(T == 7) / N;` và `tb_tong = mean(T);`."
+    ],
+    rubric: [
+      { label: "Dùng randi tạo số nguyên 1..6", regex: /\brandi\s*\(/, weight: 30 },
+      { label: "Tính xác suất tổng bằng 7", regex: /==\s*7/, weight: 30 },
+      { label: "Dùng mean tính trung bình", regex: /\bmean\s*\(/, weight: 20 },
+      { label: "Không dùng vòng lặp", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function [xs7, tb_tong] = mophong_xucxac(N)\nX = randi([1, 6], 2, N);\nT = sum(X);\nxs7 = sum(T == 7) / N;\ntb_tong = mean(T);",
+    explanation: "`sum(X)` trên ma trận `2 x N` sẽ cộng theo từng cột, cho ra ngay véc tơ `1 x N` chứa tổng 2 mặt xúc xắc của `N` lần tung."
+  },
+  {
+    id: 12, title: "Tính gần đúng số Pi bằng phương pháp Monte Carlo", chapter: "Ch 3", difficulty: "superhard",
+    statement: "Viết function `function [pi_est, err] = uocluong_pi(N)` sinh ngẫu nhiên `N` điểm `(x, y)` phân bố đều trong hình vuông `[-1, 1] x [-1, 1]` bằng `rand`. Đếm số điểm nằm trong hình tròn đơn vị `x^2 + y^2 <= 1`, từ đó ước lượng `pi_est = 4 * (số điểm trong tròn) / N` và sai số tuyệt đối `err = abs(pi_est - pi)`. KHÔNG dùng vòng lặp.",
+    testCases: [
+      "Input: N = 1000000  →  pi_est ≈ 3.1416, err < 0.005"
+    ],
+    starterCode: "function [pi_est, err] = uocluong_pi(N)\n% Sinh diem trong [-1, 1] bang rand, khong dung vong lap\n\n",
+    allowedFocus: ["rand", ".^", "sum", "abs", "pi"],
+    hints: [
+      "`rand(1, N)` nằm trong `(0, 1)`, nên `2*rand(1, N) - 1` nằm trong `(-1, 1)`.",
+      "Điều kiện nằm trong đường tròn: `(x.^2 + y.^2) <= 1`.",
+      "Đếm bằng `sum((x.^2 + y.^2) <= 1)` rồi tính `pi_est` và `err = abs(pi_est - pi)`."
+    ],
+    rubric: [
+      { label: "Dùng rand biến đổi sang [-1, 1]", regex: /\brand\s*\(/, weight: 25 },
+      { label: "Dùng phép lũy thừa từng phần tử .^2", regex: /\.\^\s*2/, weight: 25 },
+      { label: "Đếm điểm bằng sum(... <= 1) và nhân 4/N", regex: /\bsum\s*\(.*<=.*1/, weight: 30 },
+      { label: "Không dùng vòng lặp", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function [pi_est, err] = uocluong_pi(N)\nx = 2 * rand(1, N) - 1;\ny = 2 * rand(1, N) - 1;\ntrong = sum((x.^2 + y.^2) <= 1);\npi_est = 4 * trong / N;\nerr = abs(pi_est - pi);",
+    explanation: "Vector hóa hoàn toàn bằng `rand(1, N)` và `.^2` giúp MATLAB chạy 1 triệu điểm chỉ trong vài mili-giây, nhanh gấp hàng trăm lần vòng lặp `for`."
+  },
+
+  // ===================== CHƯƠNG 4: FUNCTION FILE (P1) (5 BÀI) =====================
+  {
+    id: 13, title: "Function tính giai thừa có kiểm tra đầu vào an toàn", chapter: "Ch 4", difficulty: "medium",
+    statement: "Viết function `function y = giaithua_antoan(n)` tính `n!` bằng `prod([1:n])`.\n- Nếu `n == 0`, trả về `y = 1`.\n- Nếu `n` là số nguyên dương, trả về `prod([1:n])`.\n- Nếu `n` âm hoặc không phải số nguyên, in lỗi bằng `fprintf` và BẮT BUỘC gán `y = NaN` để tránh lỗi `Output argument not assigned`.",
+    testCases: [
+      "Input: n = 5  →  y = 120",
+      "Input: n = 0  →  y = 1",
+      "Input: n = -2.5  →  In lỗi và y = NaN"
+    ],
+    starterCode: "function y = giaithua_antoan(n)\n% giaithua_antoan Tinh giai thua co kiem tra dau vao\n\n",
+    allowedFocus: ["floor", "prod", "fprintf", "NaN", "if", "elseif", "else"],
+    hints: [
+      "Kiểm tra số nguyên bằng `n == floor(n)`.",
+      "Tách riêng trường hợp `n == 0` trả về `1`.",
+      "Nhánh `else` phải gán `y = NaN;` sau lệnh `fprintf`."
+    ],
+    rubric: [
+      { label: "Kiểm tra số nguyên n == floor(n) hoặc round(n)", regex: /(floor|round)\s*\(\s*n\s*\)/, weight: 25 },
+      { label: "Xử lý n == 0 trả về 1", regex: /n\s*==\s*0/, weight: 20 },
+      { label: "Dùng prod([1:n]) hoặc prod(1:n)", regex: /\bprod\s*\(/, weight: 30 },
+      { label: "Dùng fprintf và gán y = NaN khi lỗi", regex: /y\s*=\s*NaN/, weight: 25 }
+    ],
+    solution: "function y = giaithua_antoan(n)\nif n == 0\n    y = 1;\nelseif (n == floor(n)) & (n > 0)\n    y = prod(1:n);\nelse\n    fprintf('Error: n khong la so nguyen khong am\\n');\n    y = NaN;\nend",
+    explanation: "Slide Chương 4 & 8 nhấn mạnh: nếu một nhánh rẽ không gán giá trị cho biến output `y`, khi gọi `a = giaithua_antoan(-2)` MATLAB sẽ báo lỗi dừng chương trình. Gán `y = NaN` giải quyết triệt để lỗi này."
+  },
+  {
+    id: 14, title: "Sử dụng biến global cho mô hình vật lý", chapter: "Ch 4", difficulty: "medium",
+    statement: "Viết function `function [h, v] = roi_tudo(t)` tính độ cao `h = H0 - 0.5*G*t.^2` và vận tốc `v = G*t` của vật rơi tự do tại véc tơ thời gian `t`, trong đó `G` và `H0` là hai biến toàn cục (`global`). Các giá trị `h < 0` phải được gán về `0` (vật đã chạm đất).",
+    testCases: [
+      "global G H0; G = 9.81; H0 = 100; [h, v] = roi_tudo([0 2 5])  →  h = [100, 80.38, 0]"
+    ],
+    starterCode: "function [h, v] = roi_tudo(t)\n% Khai bao bien global G H0 va tinh h, v\n\n",
+    allowedFocus: ["global", ".^", "h(h < 0) = 0"],
+    hints: [
+      "Khai báo `global G H0` ngay đầu thân hàm.",
+      "Dùng `t.^2` để hàm chạy được cho cả véc tơ `t`.",
+      "Đặt `h(h < 0) = 0;` bằng logical indexing."
+    ],
+    rubric: [
+      { label: "Khai báo global G H0", regex: /\bglobal\s+.*G.*H0|\bglobal\s+.*H0.*G/, weight: 35 },
+      { label: "Tính h dùng t.^2", regex: /t\s*\.\^\s*2/, weight: 30 },
+      { label: "Đưa các giá trị h < 0 về 0", regex: /h\s*\(\s*h\s*<\s*0\s*\)\s*=\s*0/, weight: 35 }
+    ],
+    solution: "function [h, v] = roi_tudo(t)\nglobal G H0\nh = H0 - 0.5 * G * t.^2;\nh(h < 0) = 0;\nv = G * t;",
+    explanation: "Biến toàn cục nên viết chữ HOA (`G`, `H0`) để phân biệt với biến cục bộ (`t`, `h`, `v`). Nhớ khai báo `global G H0` ở cả Command Window trước khi gọi hàm."
+  },
+  {
+    id: 15, title: "Chuyển đổi tọa độ Đề-các sang tọa độ cực", chapter: "Ch 4", difficulty: "medium",
+    statement: "Viết function `function [r, theta_deg] = decac_sang_cuc(x, y)` chuyển tọa độ điểm `(x, y)` sang tọa độ cực `(r, theta_deg)` với `theta_deg` tính bằng độ trong khoảng `[0, 360)`.\nYêu cầu tự xử lý đủ 4 góc phần tư và các trục tọa độ chỉ dùng `sqrt`, `atand` và `if/elseif/else`.",
+    testCases: [
+      "Input: (3, 4)  →  r = 5, theta_deg = 53.1301",
+      "Input: (-1, 1)  →  r = 1.4142, theta_deg = 135",
+      "Input: (0, -5)  →  r = 5, theta_deg = 270"
+    ],
+    starterCode: "function [r, theta_deg] = decac_sang_cuc(x, y)\n% Chuyen toa do (x,y) sang (r, theta_deg) thuoc [0, 360)\n\n",
+    allowedFocus: ["sqrt", "atand", "if", "elseif", "else"],
+    hints: [
+      "`r = sqrt(x^2 + y^2);`.",
+      "Nếu `x > 0`: `atand(y/x)` (cộng thêm 360 nếu `y < 0`). Nếu `x < 0`: `180 + atand(y/x)`.",
+      "Nếu `x == 0`: `y > 0` cho 90, `y < 0` cho 270, `y == 0` cho 0."
+    ],
+    rubric: [
+      { label: "Tính bán kính r = sqrt(x^2 + y^2)", regex: /\bsqrt\s*\(/, weight: 20 },
+      { label: "Dùng atand(y/x)", regex: /\batand\s*\(/, weight: 25 },
+      { label: "Xử lý trường hợp x < 0 (cộng 180)", regex: /180/, weight: 25 },
+      { label: "Xử lý trường hợp x == 0 (90 và 270)", regex: /270/, weight: 30 }
+    ],
+    solution: "function [r, theta_deg] = decac_sang_cuc(x, y)\nr = sqrt(x^2 + y^2);\nif x > 0\n    if y >= 0\n        theta_deg = atand(y/x);\n    else\n        theta_deg = 360 + atand(y/x);\n    end\nelseif x < 0\n    theta_deg = 180 + atand(y/x);\nelse\n    if y > 0\n        theta_deg = 90;\n    elseif y < 0\n        theta_deg = 270;\n    else\n        theta_deg = 0;\n    end\nend",
+    explanation: "`atand` chỉ trả về góc trong `(-90, 90)`, nên cần phân chia nhánh theo dấu của `x` và `y` để đưa về đúng góc phần tư trong `[0, 360)`."
+  },
+  {
+    id: 16, title: "Tính GPA & xếp loại học lực có dòng H1/Help chuẩn", chapter: "Ch 4", difficulty: "advanced",
+    statement: "Viết function `function [gpa, xeploai] = tinh_gpa(diem, tinchi)` có đầy đủ dòng H1 và phần Help để `help` và `lookfor` nhận diện được.\n- Quy đổi: `A=4, B=3, C=2, D=1, E=0` (dùng `switch-case`).\n- Xếp loại: `>=3.6`: `'Xuat sac'`, `>=3.2`: `'Gioi'`, `>=2.5`: `'Kha'`, `>=2.0`: `'Trung binh'`, còn lại `'Yeu'`.\n- Nếu `length(diem) ~= length(tinchi)`, in lỗi bằng `disp` và trả về `gpa = NaN`, `xeploai = 'Error'`.",
+    testCases: [
+      "Input: diem = 'BACEABDB', tinchi = [3 4 3 4 3 4 3 2]  →  gpa = 2.4615, xeploai = 'Trung binh'"
+    ],
+    starterCode: "function [gpa, xeploai] = tinh_gpa(diem, tinchi)\n% tinh_gpa Tinh diem trung binh GPA va xep loai\n% Input: diem (chuoi A,B,C,D,E), tinchi (vec to)\n% Output: gpa, xeploai\n\n",
+    allowedFocus: ["length", "for", "switch", "case", "sum", "if", "elseif", "NaN"],
+    hints: [
+      "Kiểm tra `if length(diem) ~= length(tinchi)` đầu tiên.",
+      "Dùng vòng `for k = 1:length(diem)` và `switch diem(k)` cộng dồn `tong`.",
+      "Tính `gpa = tong / sum(tinchi)` rồi dùng `if-elseif-else` gán chuỗi `xeploai`."
+    ],
+    rubric: [
+      { label: "Kiểm tra khớp độ dài length(diem) ~= length(tinchi)", regex: /length\s*\(\s*diem\s*\)\s*~=\s*length\s*\(\s*tinchi\s*\)/, weight: 20 },
+      { label: "Dùng switch-case quy đổi điểm A,B,C,D", regex: /\bswitch\b[\s\S]*\bcase\s+'A'/, weight: 30 },
+      { label: "Tính gpa = tong / sum(tinchi)", regex: /\bsum\s*\(\s*tinchi\s*\)/, weight: 25 },
+      { label: "Phân loại học lực bằng if-elseif", regex: /3\.6[\s\S]*3\.2[\s\S]*2\.5/, weight: 25 }
+    ],
+    solution: "function [gpa, xeploai] = tinh_gpa(diem, tinchi)\n% tinh_gpa Tinh diem trung binh GPA va xep loai\n% Input: diem (chuoi), tinchi (vec to)\n% Output: gpa, xeploai\nif length(diem) ~= length(tinchi)\n    disp('Error: Do dai khong khop');\n    gpa = NaN; xeploai = 'Error';\n    return\nend\ntong = 0;\nfor k = 1:length(diem)\n    switch diem(k)\n        case 'A', tong = tong + 4*tinchi(k);\n        case 'B', tong = tong + 3*tinchi(k);\n        case 'C', tong = tong + 2*tinchi(k);\n        case 'D', tong = tong + 1*tinchi(k);\n    end\nend\ngpa = tong / sum(tinchi);\nif gpa >= 3.6\n    xeploai = 'Xuat sac';\nelseif gpa >= 3.2\n    xeploai = 'Gioi';\nelseif gpa >= 2.5\n    xeploai = 'Kha';\nelseif gpa >= 2.0\n    xeploai = 'Trung binh';\nelse\n    xeploai = 'Yeu';\nend",
+    explanation: "Mở rộng từ ví dụ Chương 5 & 8, bổ sung kiểm tra tính hợp lệ của đầu vào và phân loại học lực."
+  },
+  {
+    id: 17, title: "Tính diện tích & chu vi đa giác lồi n đỉnh", chapter: "Ch 4", difficulty: "advanced",
+    statement: "Cho tọa độ `n` đỉnh của một đa giác theo thứ tự ngược chiều kim đồng hồ bằng 2 véc tơ `x` và `y` (`n >= 3`). Viết function `function [S, P] = dagiac(x, y)` tính:\n- Chu vi `P` bằng tổng độ dài các cạnh khép kín.\n- Diện tích `S` theo công thức Shoelace: `S = 0.5 * |sum(x_i * y_{i+1} - x_{i+1} * y_i)|` (với `x_{n+1}=x_1, y_{n+1}=y_1`). KHÔNG dùng vòng lặp.",
+    testCases: [
+      "Input: x = [0 4 4 0], y = [0 0 3 3]  →  S = 12, P = 14"
+    ],
+    starterCode: "function [S, P] = dagiac(x, y)\n% Tinh dien tich S va chu vi P da giac khong dung vong lap\n\n",
+    allowedFocus: ["diff", "sqrt", "sum", "abs", ".*"],
+    hints: [
+      "Tạo véc tơ khép kín: `xk = [x, x(1)]; yk = [y, y(1)];`.",
+      "Chu vi: `P = sum(sqrt(diff(xk).^2 + diff(yk).^2));`.",
+      "Diện tích: `x2 = [x(2:end), x(1)]; y2 = [y(2:end), y(1)]; S = 0.5 * abs(sum(x.*y2 - x2.*y));`."
+    ],
+    rubric: [
+      { label: "Tạo véc tơ khép kín [x, x(1)] hoặc dịch vòng", regex: /x\s*\(\s*1\s*\)/, weight: 25 },
+      { label: "Tính chu vi bằng diff và sqrt", regex: /\bsqrt\s*\(.*diff/, weight: 25 },
+      { label: "Tính diện tích bằng công thức Shoelace", regex: /\babs\s*\(\s*sum\s*\(/, weight: 30 },
+      { label: "Không dùng vòng lặp", checkFn: c => !/\b(for|while)\b/.test(c), weight: 20 }
+    ],
+    solution: "function [S, P] = dagiac(x, y)\nxk = [x, x(1)];\nyk = [y, y(1)];\nP = sum(sqrt(diff(xk).^2 + diff(yk).^2));\nx2 = [x(2:end), x(1)];\ny2 = [y(2:end), y(1)];\nS = 0.5 * abs(sum(x.*y2 - x2.*y));",
+    explanation: "Kỹ thuật ghép thêm `x(1)` vào cuối để dùng `diff` tính độ dài cạnh khép kín cực kỳ gọn và chỉ dùng các hàm cơ bản Chương 2–3."
+  },
+
+  // ===================== CHƯƠNG 5: LẬP TRÌNH MATLAB (8 BÀI) =====================
+  {
+    id: 18, title: "Tính chuỗi Taylor e^x với điều kiện dừng kép", chapter: "Ch 5", difficulty: "medium",
+    statement: "Viết function `function [S, so_hang] = taylor_exp(x, tol, max_iter)` tính gần đúng `e^x = sum_{n=0}^{inf} x^n / n!` bằng vòng lặp `while`. Dừng khi `abs(an) < tol` hoặc số vòng lặp vượt quá `max_iter`. Nếu vượt `max_iter` mà chưa đạt sai số, in thông báo `'Can nhieu hon max_iter so hang'`.",
+    testCases: [
+      "Input: x = 2, tol = 0.0001, max_iter = 30  →  S ≈ 7.3890, so_hang = 12"
+    ],
+    starterCode: "function [S, so_hang] = taylor_exp(x, tol, max_iter)\n% Tinh chuoi Taylor e^x bang vong lap while\n\n",
+    allowedFocus: ["while", "abs", "factorial", "disp", "if"],
+    hints: [
+      "Khởi tạo `n = 1; an = 1; S = 1;`.",
+      "Điều kiện lặp: `while (abs(an) >= tol) & (n <= max_iter)`.",
+      "Mỗi bước: `an = x^n / factorial(n); S = S + an; n = n + 1;`."
+    ],
+    rubric: [
+      { label: "Dùng vòng lặp while với 2 điều kiện &", regex: /\bwhile\b.*&/, weight: 30 },
+      { label: "Tính số hạng bằng factorial(n)", regex: /\bfactorial\s*\(/, weight: 25 },
+      { label: "Cộng dồn S và tăng n", regex: /S\s*=\s*S\s*\+\s*an/, weight: 25 },
+      { label: "Kiểm tra vượt quá max_iter", regex: /n\s*>\s*max_iter/, weight: 20 }
+    ],
+    solution: "function [S, so_hang] = taylor_exp(x, tol, max_iter)\nn = 1; an = 1; S = 1;\nwhile (abs(an) >= tol) & (n <= max_iter)\n    an = x^n / factorial(n);\n    S = S + an;\n    n = n + 1;\nend\nso_hang = n;\nif n > max_iter\n    disp('Can nhieu hon max_iter so hang');\nend",
+    explanation: "Đặt cận trên `max_iter` là kỹ thuật quan trọng trong slide Chương 5 để chống vòng lặp `while` chạy vô hạn khi `x` quá lớn."
+  },
+  {
+    id: 19, title: "Kiểm tra số nguyên tố tối ưu dùng break", chapter: "Ch 5", difficulty: "medium",
+    statement: "Viết function `function kt = kt_nguyento(n)` kiểm tra số tự nhiên `n` có phải số nguyên tố không (trả về 1 nếu đúng, 0 nếu sai). KHÔNG dùng hàm `isprime`. Bắt buộc duyệt ước từ `2` đến `floor(sqrt(n))`, dùng `rem` và `break` ngay khi tìm thấy ước.",
+    testCases: [
+      "Input: n = 101  →  kt = 1",
+      "Input: n = 100  →  kt = 0",
+      "Input: n = 1  →  kt = 0"
+    ],
+    starterCode: "function kt = kt_nguyento(n)\n% Kiem tra so nguyen to dung for, rem, break (khong dung isprime)\n\n",
+    allowedFocus: ["for", "floor", "sqrt", "rem", "break", "if"],
+    hints: [
+      "Xử lý riêng `n < 2` hoặc không nguyên trả về `0`.",
+      "Khởi tạo `kt = 1;`, lặp `for k = 2:floor(sqrt(n))`.",
+      "Nếu `rem(n, k) == 0` thì `kt = 0; break`."
+    ],
+    rubric: [
+      { label: "Xử lý n < 2 trả về 0", regex: /n\s*<\s*2/, weight: 20 },
+      { label: "Duyệt đến floor(sqrt(n))", regex: /floor\s*\(\s*sqrt\s*\(\s*n\s*\)\s*\)/, weight: 30 },
+      { label: "Dùng rem(n, k) == 0 và break", regex: /\brem\s*\(.*\bbreak\b/s, weight: 30 },
+      { label: "Không dùng isprime", checkFn: c => !/\bisprime\b/.test(c), weight: 20 }
+    ],
+    solution: "function kt = kt_nguyento(n)\nif (n < 2) | (n ~= floor(n))\n    kt = 0;\n    return\nend\nkt = 1;\nfor k = 2:floor(sqrt(n))\n    if rem(n, k) == 0\n        kt = 0;\n        break\n    end\nend",
+    explanation: "Theo ví dụ slide Chương 5, dùng `break` giúp thoát ngay tại `k = 2` với số chẵn lớn (như `1e16`), giảm thời gian từ gần 30 giây xuống 0.0003 giây."
+  },
+  {
+    id: 20, title: "Tạo ma trận Pascal lệch bằng vòng lặp lồng nhau", chapter: "Ch 5", difficulty: "medium",
+    statement: "Viết function `function A = matran_congdon(m, n)` tạo ma trận `m x n` theo quy luật (slide Chương 5): hàng 1 có `A(1,q) = q`, cột 1 có `A(p,1) = p`, các phần tử còn lại bằng tổng ô kề trên và ô kề trái `A(p,q) = A(p-1,q) + A(p,q-1)`.",
+    testCases: [
+      "Input: m = 5, n = 3  →  A(5,3) = 41",
+      "Input: m = 4, n = 4  →  A(4,4) = 50"
+    ],
+    starterCode: "function A = matran_congdon(m, n)\n% Tao ma tran m x n bang 2 vong for long nhau\n\n",
+    allowedFocus: ["zeros", "for", "if", "elseif", "else"],
+    hints: [
+      "Khởi tạo `A = zeros(m, n);`.",
+      "Hai vòng lặp `for p = 1:m` và `for q = 1:n`.",
+      "Rẽ nhánh `if p == 1`, `elseif q == 1`, `else A(p,q) = A(p-1,q) + A(p,q-1);`."
+    ],
+    rubric: [
+      { label: "Dùng 2 vòng lặp for lồng nhau", regex: /\bfor\b[\s\S]*\bfor\b/, weight: 30 },
+      { label: "Xử lý biên p == 1 và q == 1", regex: /p\s*==\s*1[\s\S]*q\s*==\s*1/, weight: 30 },
+      { label: "Công thức truy hồi A(p-1,q) + A(p,q-1)", regex: /A\s*\(\s*p\s*-\s*1\s*,\s*q\s*\)\s*\+\s*A\s*\(\s*p\s*,\s*q\s*-\s*1\s*\)/, weight: 40 }
+    ],
+    solution: "function A = matran_congdon(m, n)\nA = zeros(m, n);\nfor p = 1:m\n    for q = 1:n\n        if p == 1\n            A(p, q) = q;\n        elseif q == 1\n            A(p, q) = p;\n        else\n            A(p, q) = A(p-1, q) + A(p, q-1);\n        end\n    end\nend",
+    explanation: "Khởi tạo trước bằng `zeros(m, n)` giúp MATLAB cấp phát bộ nhớ sẵn, chạy nhanh hơn so với để `A = []`."
+  },
+  {
+    id: 21, title: "Thuật toán trả tiền thừa tối thiểu số tờ", chapter: "Ch 5", difficulty: "advanced",
+    statement: "Viết function `function kq = tra_tien_thua(hoadon, khachtra)` tính số tờ tiền tối thiểu cần trả lại với các mệnh giá `[100, 50, 20, 10, 5, 1]`. Nếu `khachtra < hoadon`, in lỗi bằng `disp` và trả về `kq = []`. Ngược lại trả về ma trận `kq` 2 hàng (hàng 1 là mệnh giá, hàng 2 là số tờ) và CHỈ GIỮ các mệnh giá có số tờ khác 0.",
+    testCases: [
+      "Input: hoadon = 21, khachtra = 100  →  kq = [50 20 5 1; 1 1 1 4]",
+      "Input: hoadon = 50, khachtra = 30  →  kq = []"
+    ],
+    starterCode: "function kq = tra_tien_thua(hoadon, khachtra)\n% Tinh so to tien toi thieu cho menh gia [100, 50, 20, 10, 5, 1]\n\n",
+    allowedFocus: ["for", "floor", "length", "~=", "disp"],
+    hints: [
+      "Khai báo `m = [100, 50, 20, 10, 5, 1]; tralai = khachtra - hoadon;`.",
+      "Trong vòng `for k = 1:length(m)`: `soto(k) = floor(tralai / m(k)); tralai = tralai - soto(k)*m(k);`.",
+      "Lọc các cột có số tờ khác 0: `kq = [m; soto]; kq = kq(:, kq(2,:) ~= 0);`."
+    ],
+    rubric: [
+      { label: "Kiểm tra khachtra < hoadon", regex: /khachtra\s*<\s*hoadon/, weight: 20 },
+      { label: "Dùng floor(tralai / m(k))", regex: /\bfloor\s*\(/, weight: 30 },
+      { label: "Cập nhật phần dư tralai", regex: /tralai\s*=\s*tralai\s*-/, weight: 20 },
+      { label: "Lọc cột có số tờ khác 0: kq(:, kq(2,:)~=0)", regex: /kq\s*\(\s*2\s*,\s*:\s*\)\s*~=\s*0/, weight: 30 }
+    ],
+    solution: "function kq = tra_tien_thua(hoadon, khachtra)\nif khachtra < hoadon\n    disp('Khach tra chua du tien');\n    kq = [];\n    return\nend\nm = [100, 50, 20, 10, 5, 1];\ntralai = khachtra - hoadon;\nsoto = zeros(1, length(m));\nfor k = 1:length(m)\n    soto(k) = floor(tralai / m(k));\n    tralai = tralai - soto(k) * m(k);\nend\nkq = [m; soto];\nkq = kq(:, kq(2,:) ~= 0);",
+    explanation: "Thuật toán tham lam chọn từ mệnh giá lớn nhất đến nhỏ nhất, kết hợp logical indexing trên hàng 2 để loại bỏ các mệnh giá không dùng."
+  },
+  {
+    id: 22, title: "Tìm ước chung lớn nhất (Euclid) & bội chung nhỏ nhất", chapter: "Ch 5", difficulty: "advanced",
+    statement: "Viết function `function [ucln, bcnn] = ucln_bcnn(a, b)` tính ƯCLN bằng thuật toán Euclid dùng vòng lặp `while` và hàm `rem` (KHÔNG dùng hàm ngoài slide), sau đó tính `bcnn = abs(a*b) / ucln`.",
+    testCases: [
+      "Input: a = 48, b = 18  →  ucln = 6, bcnn = 144",
+      "Input: a = 35, b = 14  →  ucln = 7, bcnn = 70"
+    ],
+    starterCode: "function [ucln, bcnn] = ucln_bcnn(a, b)\n% Dung thuat toan Euclid voi while va rem\n\n",
+    allowedFocus: ["while", "rem", "abs"],
+    hints: [
+      "Lưu lại `a0 = abs(a); b0 = abs(b);` để tính `bcnn` ở cuối.",
+      "Vòng lặp `while b0 ~= 0`: `r = rem(a0, b0); a0 = b0; b0 = r;`.",
+      "Khi kết thúc vòng lặp, `ucln = a0`."
+    ],
+    rubric: [
+      { label: "Dùng vòng lặp while", regex: /\bwhile\b/, weight: 30 },
+      { label: "Dùng rem để chia lấy dư", regex: /\brem\s*\(/, weight: 35 },
+      { label: "Tính bcnn từ a*b / ucln", regex: /bcnn\s*=.*\/\s*ucln/, weight: 35 }
+    ],
+    solution: "function [ucln, bcnn] = ucln_bcnn(a, b)\nx = abs(a); y = abs(b);\nwhile y ~= 0\n    r = rem(x, y);\n    x = y;\n    y = r;\nend\nucln = x;\nbcnn = abs(a * b) / ucln;",
+    explanation: "Thuật toán Euclid lặp phép gán `(x, y) ← (y, rem(x, y))` cho tới khi `y == 0`."
+  },
+  {
+    id: 23, title: "Sàng số nguyên tố Eratosthenes", chapter: "Ch 5", difficulty: "advanced",
+    statement: "Viết function `function ds = sang_nguyento(N)` tìm tất cả các số nguyên tố nhỏ hơn hoặc bằng `N` (`N >= 2`) bằng thuật toán Sàng Eratosthenes (KHÔNG dùng `isprime`). Gợi ý: tạo mảng đánh dấu `flag = ones(1, N)` và gán `0` cho các bội số.",
+    testCases: [
+      "Input: N = 20  →  ds = [2 3 5 7 11 13 17 19]"
+    ],
+    starterCode: "function ds = sang_nguyento(N)\n% Sang Eratosthenes dung ones, for, find (khong dung isprime)\n\n",
+    allowedFocus: ["ones", "for", "floor", "sqrt", "find"],
+    hints: [
+      "`flag = ones(1, N); flag(1) = 0;`.",
+      "Lặp `for k = 2:floor(sqrt(N))`: nếu `flag(k) == 1`, đánh dấu bội `flag(k*k : k : N) = 0;`.",
+      "Cuối cùng `ds = find(flag);`."
+    ],
+    rubric: [
+      { label: "Khởi tạo mảng đánh dấu ones(1, N)", regex: /\bones\s*\(/, weight: 25 },
+      { label: "Gán 0 cho bội số bằng bước nhảy :k:N", regex: /:\s*k\s*:/, weight: 35 },
+      { label: "Trích kết quả bằng find", regex: /\bfind\s*\(/, weight: 20 },
+      { label: "Không dùng isprime", checkFn: c => !/\bisprime\b/.test(c), weight: 20 }
+    ],
+    solution: "function ds = sang_nguyento(N)\nflag = ones(1, N);\nflag(1) = 0;\nfor k = 2:floor(sqrt(N))\n    if flag(k) == 1\n        flag(k*k : k : N) = 0;\n    end\nend\nds = find(flag);",
+    explanation: "Sử dụng toán tử bước nhảy `k*k : k : N` giúp xóa toàn bộ bội số của `k` chỉ trong 1 dòng lệnh thay vì thêm vòng `for` thứ hai."
+  },
+  {
+    id: 24, title: "Sắp xếp nổi bọt (Bubble Sort) kèm đếm số phép hoán vị", chapter: "Ch 5", difficulty: "superhard",
+    statement: "Viết function `function [kq, so_hoanvi] = bubble_sort(v)` tự cài đặt thuật toán sắp xếp nổi bọt tăng dần cho véc tơ `v` (KHÔNG dùng `sort`). Có tối ưu dừng sớm bằng `break` nếu một lượt duyệt không có phép hoán vị nào xảy ra, và đếm tổng số lần đổi chỗ `so_hoanvi`.",
+    testCases: [
+      "Input: v = [5 1 4 2 8]  →  kq = [1 2 4 5 8], so_hoanvi = 4"
+    ],
+    starterCode: "function [kq, so_hoanvi] = bubble_sort(v)\n% Tu cai dat Bubble Sort co break dung som (khong dung sort)\n\n",
+    allowedFocus: ["for", "if", "break", "length"],
+    hints: [
+      "Khởi tạo `kq = v; n = length(v); so_hoanvi = 0;`.",
+      "Vòng ngoài `for i = 1:n-1`, đặt cờ `doi = 0;`, vòng trong `for j = 1:n-i`.",
+      "Nếu `kq(j) > kq(j+1)` thì đổi chỗ, tăng `so_hoanvi`, đặt `doi = 1`. Hết vòng trong nếu `doi == 0` thì `break`."
+    ],
+    rubric: [
+      { label: "Hai vòng for lồng nhau", regex: /\bfor\b[\s\S]*\bfor\b/, weight: 30 },
+      { label: "So sánh kq(j) > kq(j+1) và hoán đổi", regex: />\s*kq\s*\(\s*j\s*\+\s*1\s*\)/, weight: 30 },
+      { label: "Dùng break tối ưu dừng sớm", regex: /\bbreak\b/, weight: 20 },
+      { label: "Không dùng hàm sort có sẵn", checkFn: c => !/\bsort\s*\(/.test(c), weight: 20 }
+    ],
+    solution: "function [kq, so_hoanvi] = bubble_sort(v)\nkq = v; n = length(v); so_hoanvi = 0;\nfor i = 1:n-1\n    doi = 0;\n    for j = 1:n-i\n        if kq(j) > kq(j+1)\n            tmp = kq(j);\n            kq(j) = kq(j+1);\n            kq(j+1) = tmp;\n            so_hoanvi = so_hoanvi + 1;\n            doi = 1;\n        end\n    end\n    if doi == 0\n        break\n    end\nend",
+    explanation: "Biến cờ `doi` kết hợp `break` giúp thuật toán dừng ngay ở độ phức tạp O(n) khi mảng đầu vào đã có thứ tự."
+  },
+  {
+    id: 25, title: "Tìm dãy con tăng liên tiếp dài nhất", chapter: "Ch 5", difficulty: "superhard",
+    statement: "Viết function `function [max_len, day_con] = day_tang_dainhat(v)` tìm độ dài `max_len` và chính dãy con tăng nghiêm ngặt (`v(k) > v(k-1)`) liên tiếp dài nhất đầu tiên trong véc tơ `v`.",
+    testCases: [
+      "Input: v = [1 3 5 2 4 6 8 1 2]  →  max_len = 4, day_con = [2 4 6 8]"
+    ],
+    starterCode: "function [max_len, day_con] = day_tang_dainhat(v)\n% Tim day con tang lien tiep dai nhat\n\n",
+    allowedFocus: ["for", "if", "else", "length"],
+    hints: [
+      "Duy trì `cur_len = 1; cur_start = 1; max_len = 1; best_start = 1;`.",
+      "Lặp `for k = 2:length(v)`: nếu `v(k) > v(k-1)` thì tăng `cur_len`, ngược lại reset `cur_len = 1; cur_start = k;`.",
+      "Nếu `cur_len > max_len` thì cập nhật `max_len` và `best_start`. Cuối cùng `day_con = v(best_start : best_start + max_len - 1)`."
+    ],
+    rubric: [
+      { label: "Duyệt véc tơ bằng for k = 2:length(v)", regex: /\bfor\s+\w+\s*=\s*2\s*:\s*length/, weight: 25 },
+      { label: "So sánh phần tử kề nhau >", regex: /v\s*\(\s*\w+\s*\)\s*>\s*v\s*\(\s*\w+\s*-\s*1\s*\)/, weight: 30 },
+      { label: "Cập nhật độ dài lớn nhất max_len", regex: /max_len/, weight: 25 },
+      { label: "Trích xuất day_con bằng toán tử :", regex: /day_con\s*=\s*v\s*\(/, weight: 20 }
+    ],
+    solution: "function [max_len, day_con] = day_tang_dainhat(v)\ncur_len = 1; cur_start = 1;\nmax_len = 1; best_start = 1;\nfor k = 2:length(v)\n    if v(k) > v(k-1)\n        cur_len = cur_len + 1;\n        if cur_len > max_len\n            max_len = cur_len;\n            best_start = cur_start;\n        end\n    else\n        cur_len = 1;\n        cur_start = k;\n    end\nend\nday_con = v(best_start : best_start + max_len - 1);",
+    explanation: "Thuật toán duyệt tuyến tính 1 lần O(n), chỉ lưu vị trí bắt đầu `best_start` và độ dài `max_len`."
+  },
+
+  // ===================== CHƯƠNG 7: VẼ HÌNH 2D (6 BÀI) =====================
+  {
+    id: 26, title: "Vẽ hàm bậc 3 và 2 đạo hàm cùng khung tọa độ", chapter: "Ch 7", difficulty: "medium",
+    statement: "Viết script vẽ đồ thị hàm `y = 3*x^3 - 26*x + 6` (nét liền xanh dương `'-b'`), đạo hàm bậc 1 `dy1 = 9*x^2 - 26` (nét đứt đỏ `'--r'`, `linewidth` bằng 2) và đạo hàm bậc 2 `dy2 = 18*x` (nét chấm đen `':k'`) trên đoạn `[-2, 4]` trong cùng một khung tọa độ bằng `hold on` / `hold off`. Thêm `xlabel`, `ylabel`, `title`, `legend` và `grid on`.",
+    testCases: [
+      "Đồ thị có 3 đường đúng kiểu nét, màu sắc, chú giải và lưới."
+    ],
+    starterCode: "% Ve ham y = 3*x^3 - 26*x + 6 va 2 dao ham tren [-2, 4]\nx = -2:0.01:4;\n\n",
+    allowedFocus: ["plot", "hold on", "hold off", "xlabel", "ylabel", "title", "legend", "grid on"],
+    hints: [
+      "Dùng phép toán từng phần tử `x.^3` và `x.^2`.",
+      "Vẽ đường 1 bằng `plot`, bật `hold on`, vẽ đường 2 (kèm `'linewidth', 2`) và đường 3, rồi `hold off`.",
+      "Thêm `legend('y', 'y''', 'y''''')` và `grid on`."
+    ],
+    rubric: [
+      { label: "Tính y, dy1, dy2 dùng .^", regex: /x\s*\.\^\s*3[\s\S]*x\s*\.\^\s*2/, weight: 25 },
+      { label: "Dùng plot và hold on / hold off", regex: /\bhold\s+on\b[\s\S]*\bhold\s+off\b/, weight: 25 },
+      { label: "Đặt linewidth cho đường đạo hàm 1", regex: /linewidth/i, weight: 20 },
+      { label: "Có đầy đủ legend, title, grid on", regex: /\blegend\s*\([\s\S]*\bgrid\s+on\b|\bgrid\s+on\b[\s\S]*\blegend\s*\(/, weight: 30 }
+    ],
+    solution: "x = -2:0.01:4;\ny = 3*x.^3 - 26*x + 6;\ndy1 = 9*x.^2 - 26;\ndy2 = 18*x;\nplot(x, y, '-b')\nhold on\nplot(x, dy1, '--r', 'linewidth', 2)\nplot(x, dy2, ':k')\nhold off\nxlabel('x'); ylabel('Gia tri');\ntitle('Do thi ham so va dao ham');\nlegend('y', 'dy1', 'dy2', 0);\ngrid on",
+    explanation: "Khi muốn chỉnh riêng `linewidth` cho từng đường, dùng `hold on` vẽ từng lệnh `plot` riêng biệt sẽ rõ ràng hơn vẽ gộp 1 lệnh `plot`.",
+    plotPreview: { type: "poly_deriv" }
+  },
+  {
+    id: 27, title: "Vẽ bố cục 3 khung subplot (2 trên, 1 rộng dưới)", chapter: "Ch 7", difficulty: "medium",
+    statement: "Viết script trên đoạn `x = linspace(-3.8, 3.8)` tạo cửa sổ `figure` gồm:\n- `subplot(2,2,1)`: vẽ `y_cos = cos(x)` màu xanh dương.\n- `subplot(2,2,2)`: vẽ đa thức Taylor `y_poly = 1 - x.^2/2 + x.^4/24` màu xanh lá `'g'`.\n- `subplot(2,2,[3,4])`: vẽ chung cả 2 đường trên cùng khung dưới và thêm `legend`.",
+    testCases: [
+      "Cửa sổ Figure chia 2 khung nhỏ hàng trên, 1 khung rộng hàng dưới."
+    ],
+    starterCode: "% Ve bo cuc subplot(2,2,1), subplot(2,2,2) va subplot(2,2,[3,4])\nx = linspace(-3.8, 3.8);\n\n",
+    allowedFocus: ["linspace", "figure", "subplot", "plot", "title", "legend"],
+    hints: [
+      "Tính `y_cos = cos(x); y_poly = 1 - x.^2./2 + x.^4./24;`.",
+      "Khung dưới dùng cú pháp `subplot(2, 2, [3, 4])`.",
+      "Thêm `title` cho cả 3 khung."
+    ],
+    rubric: [
+      { label: "Dùng linspace và tính y_poly bằng .^2, .^4", regex: /x\s*\.\^\s*4/, weight: 25 },
+      { label: "Dùng subplot(2,2,1) và subplot(2,2,2)", regex: /subplot\s*\(\s*2\s*,\s*2\s*,\s*1\s*\)[\s\S]*subplot\s*\(\s*2\s*,\s*2\s*,\s*2\s*\)/, weight: 30 },
+      { label: "Gộp khung dưới bằng subplot(2,2,[3,4])", regex: /subplot\s*\(\s*2\s*,\s*2\s*,\s*\[\s*3\s*,?\s*4\s*\]\s*\)/, weight: 30 },
+      { label: "Có title và legend", regex: /\blegend\s*\(/, weight: 15 }
+    ],
+    solution: "x = linspace(-3.8, 3.8);\ny_cos = cos(x);\ny_poly = 1 - x.^2./2 + x.^4./24;\nfigure\nsubplot(2, 2, 1); plot(x, y_cos, 'b'); title('Cosine');\nsubplot(2, 2, 2); plot(x, y_poly, 'g'); title('Polynomial');\nsubplot(2, 2, [3, 4]); plot(x, y_cos, 'b', x, y_poly, 'g');\ntitle('So sanh Cosine va Da thuc');\nlegend('cos(x)', 'Taylor bac 4', 0);",
+    explanation: "Theo slide Chương 7, tham số thứ 3 của `subplot` có thể là véc tơ `[3, 4]` để gộp nhiều ô lưới thành một khung đồ thị rộng.",
+    plotPreview: { type: "cos_taylor" }
+  },
+  {
+    id: 28, title: "Vẽ hình chữ nhật từ 2 đỉnh chéo & ghi tọa độ 4 đỉnh", chapter: "Ch 7", difficulty: "advanced",
+    statement: "Viết function `function ve_hcn(A, B)` nhận tọa độ 2 đỉnh chéo `A = [xA, yA]`, `B = [xB, yB]`:\n- Nếu `AB` song song với trục Ox hoặc Oy (`A(1)==B(1)` hoặc `A(2)==B(2)`), báo lỗi bằng `disp`.\n- Ngược lại, vẽ hình chữ nhật bằng `plot` (nét liền xanh dương, `linewidth` 2), chỉnh `axis` dư ra mỗi phía 1 đơn vị, và chèn tọa độ 4 đỉnh bằng `text` kết hợp `sprintf` hoặc `num2str`.",
+    testCases: [
+      "Input: A = [9, 14], B = [14, 9]  →  Vẽ HCN với 4 nhãn (9,9), (14,9), (14,14), (9,14)"
+    ],
+    starterCode: "function ve_hcn(A, B)\n% Ve hinh chu nhat duong cheo AB va ghi toa do 4 dinh\n\n",
+    allowedFocus: ["min", "max", "plot", "axis", "text", "sprintf", "num2str"],
+    hints: [
+      "Tìm 4 biên: `trai = min(A(1),B(1)); phai = max(A(1),B(1)); duoi = min(A(2),B(2)); tren = max(A(2),B(2));`.",
+      "Véc tơ khép kín 5 điểm: `x = [trai phai phai trai trai]; y = [duoi duoi tren tren duoi];`.",
+      "Ghi nhãn bằng `text(trai, duoi, sprintf('(%g,%g)', trai, duoi))` cho cả 4 đỉnh."
+    ],
+    rubric: [
+      { label: "Kiểm tra điều kiện song song trục tọa độ", regex: /A\s*\(\s*1\s*\)\s*==\s*B\s*\(\s*1\s*\)/, weight: 25 },
+      { label: "Tìm 4 biên bằng min, max", regex: /\bmin\s*\([\s\S]*\bmax\s*\(/, weight: 25 },
+      { label: "Vẽ HCN bằng plot và đặt axis", regex: /\bplot\s*\([\s\S]*\baxis\s*\(/, weight: 25 },
+      { label: "Chèn tọa độ bằng text + sprintf/num2str", regex: /\btext\s*\(.*(sprintf|num2str)/, weight: 25 }
+    ],
+    solution: "function ve_hcn(A, B)\nif (A(1) == B(1)) | (A(2) == B(2))\n    disp('Error: Duong cheo song song voi cac truc toa do');\nelse\n    trai = min(A(1), B(1)); phai = max(A(1), B(1));\n    duoi = min(A(2), B(2)); tren = max(A(2), B(2));\n    x = [trai phai phai trai trai];\n    y = [duoi duoi tren tren duoi];\n    plot(x, y, '-b', 'linewidth', 2);\n    axis([trai-1, phai+1, duoi-1, tren+1]);\n    text(trai, duoi, sprintf('(%g,%g)', trai, duoi));\n    text(phai, duoi, sprintf('(%g,%g)', phai, duoi));\n    text(phai, tren, sprintf('(%g,%g)', phai, tren));\n    text(trai, tren, sprintf('(%g,%g)', trai, tren));\nend",
+    explanation: "Sử dụng 5 điểm (điểm cuối trùng điểm đầu) để `plot` nối khép kín cả 4 cạnh hình chữ nhật."
+  },
+  {
+    id: 29, title: "Vẽ ngôi sao n cánh tô màu bằng fill", chapter: "Ch 7", difficulty: "advanced",
+    statement: "Viết function `function ve_ngoisao(r, R, n, tam, mau)` vẽ và tô màu ngôi sao `n` cánh có bán kính trong `r`, bán kính ngoài `R`, tâm `tam = [x0, y0]` và màu `mau` (vd `'y'` hoặc `'b'`). Bắt buộc đặt `axis equal`.",
+    testCases: [
+      "Input: ve_ngoisao(1.5, 3, 8, [2, 3], 'b')  →  Ngôi sao 8 cánh màu xanh dương"
+    ],
+    starterCode: "function ve_ngoisao(r, R, n, tam, mau)\n% Ve ngoi sao n canh dung zeros, fill, axis equal\n\n",
+    allowedFocus: ["zeros", "cos", "sin", "fill", "axis equal"],
+    hints: [
+      "Tạo véc tơ bán kính xen kẽ `2*n` phần tử: `L = zeros(1, 2*n); L(1:2:end) = R; L(2:2:end) = r;`.",
+      "Tạo góc `theta = pi/2 : pi/n : 5*pi/2;` và NHỚ xóa phần tử cuối `theta(end) = [];` để khớp `2*n` phần tử!",
+      "Tính `x = tam(1) + L.*cos(theta); y = tam(2) + L.*sin(theta);` rồi gọi `fill(x, y, mau); axis equal;`."
+    ],
+    rubric: [
+      { label: "Tạo véc tơ L xen kẽ R và r", regex: /L\s*\(\s*1\s*:\s*2\s*:\s*end\s*\)/, weight: 30 },
+      { label: "Xóa phần tử trùng cuối theta(end) = []", regex: /theta\s*\(\s*end\s*\)\s*=\s*\[\s*\]/, weight: 25 },
+      { label: "Tô màu bằng fill(x, y, mau)", regex: /\bfill\s*\(/, weight: 25 },
+      { label: "Giữ đúng tỷ lệ bằng axis equal", regex: /\baxis\s+equal\b/, weight: 20 }
+    ],
+    solution: "function ve_ngoisao(r, R, n, tam, mau)\nL = zeros(1, 2*n);\nL(1:2:end) = R;\nL(2:2:end) = r;\ntheta = pi/2 : pi/n : 5*pi/2;\ntheta(end) = [];\nx = tam(1) + L.*cos(theta);\ny = tam(2) + L.*sin(theta);\nfill(x, y, mau);\naxis equal;",
+    explanation: "Bẫy kinh điển: `pi/2 : pi/n : 5*pi/2` có `2*n + 1` phần tử, nếu quên `theta(end) = []` thì `L.*cos(theta)` sẽ báo lỗi lệch kích thước.",
+    plotPreview: { type: "star" }
+  },
+  {
+    id: 30, title: "Vẽ bông hoa n cánh xoay đối xứng bằng rotate", chapter: "Ch 7", difficulty: "superhard",
+    statement: "Viết function `function ve_bonghoa(n)` vẽ bông hoa từ 2 đường `sin(x)` và `-sin(x)` trên `[0, 2*pi]` lặp `n` lần, mỗi lần xoay góc `360/n*k` độ quanh trục Oz `[0,0,1]` với tâm xoay `[pi,0,0]` bằng lệnh `rotate`. Chèn chữ `'n = ...'` ở phía dưới bằng `text` + `num2str`, đặt `axis equal`.",
+    testCases: [
+      "Input: ve_bonghoa(6)  →  Bông hoa 12 cánh đối xứng tâm (pi, 0)"
+    ],
+    starterCode: "function ve_bonghoa(n)\n% Ve bong hoa tu ham sin dung lenh rotate\n\n",
+    allowedFocus: ["linspace", "for", "plot", "hold on", "rotate", "text", "num2str", "axis equal"],
+    hints: [
+      "Tạo `x = linspace(0, 2*pi, 100);`.",
+      "Trong vòng `for k = 1:n`, lưu handle `h1 = plot(x, sin(x), '-b', 'linewidth', 2); hold on; h2 = plot(x, -sin(x), '-b', 'linewidth', 2);`.",
+      "Gọi `rotate(h1, [0,0,1], 360/n*k, [pi,0,0])` và tương tự cho `h2`."
+    ],
+    rubric: [
+      { label: "Lưu handle h1, h2 từ lệnh plot", regex: /=\s*plot\s*\(/, weight: 25 },
+      { label: "Gọi rotate với trục [0,0,1] và tâm [pi,0,0]", regex: /\brotate\s*\(.*\[\s*0\s*,?\s*0\s*,?\s*1\s*\]/, weight: 35 },
+      { label: "Chèn nhãn n bằng text + num2str", regex: /\btext\s*\(.*num2str/, weight: 20 },
+      { label: "Có hold on và axis equal", regex: /\baxis\s+equal\b/, weight: 20 }
+    ],
+    solution: "function ve_bonghoa(n)\nx = linspace(0, 2*pi, 100);\nfor k = 1:n\n    h1 = plot(x, sin(x), '-b', 'linewidth', 2); hold on\n    h2 = plot(x, -sin(x), '-b', 'linewidth', 2);\n    rotate(h1, [0,0,1], 360/n*k, [pi,0,0]);\n    rotate(h2, [0,0,1], 360/n*k, [pi,0,0]);\nend\ntext(pi, -4, ['n = ', num2str(n)], 'HorizontalAlignment', 'center');\naxis equal;\naxis([-1, 2*pi+1, -pi-1, pi+1]);",
+    explanation: "Lệnh `rotate` xoay trực tiếp đối tượng đồ họa theo góc tính bằng ĐỘ quanh trục `[0,0,1]` đi qua tâm `[pi,0,0]`.",
+    plotPreview: { type: "flower" }
+  },
+  {
+    id: 31, title: "Tìm đường tròn ngoại tiếp 3 điểm & vẽ hình minh họa", chapter: "Ch 7", difficulty: "superhard",
+    statement: "Viết function `function [O, R] = duongtron_3diem(A, B, C)` tìm tâm `O = [xO, yO]` và bán kính `R` của đường tròn đi qua 3 điểm `A, B, C` (bằng giải hệ tuyến tính `inv(a)*b` hoặc `a\\b` như Ví dụ 3 Ch 5). Vẽ đường tròn nét đen dày 2, tô màu tam giác ABC bằng `fill(..., 'm')`, đánh dấu tâm `O` bằng `'xk'`, đặt `axis equal`.",
+    testCases: [
+      "Input: A=[13,15], B=[4,18], C=[19,3]  →  O = [4, 3], R = 15"
+    ],
+    starterCode: "function [O, R] = duongtron_3diem(A, B, C)\n% Tim tam O, ban kinh R va ve duong tron + tam giac ABC\n\n",
+    allowedFocus: ["\\", "inv", "sqrt", "sum", "linspace", "plot", "fill", "hold on", "axis equal"],
+    hints: [
+      "Từ `|OA|^2 = |OB|^2` và `|OA|^2 = |OC|^2`, lập ma trận `a = [A(1)-B(1), A(2)-B(2); A(1)-C(1), A(2)-C(2)];`.",
+      "Vế phải `b = [(A(1)^2-B(1)^2 + A(2)^2-B(2)^2)/2; (A(1)^2-C(1)^2 + A(2)^2-C(2)^2)/2];`.",
+      "Giải `O = (a \\ b)'; R = sqrt(sum((O - A).^2));` rồi vẽ đường tròn và `fill([A(1) B(1) C(1)], [A(2) B(2) C(2)], 'm')`."
+    ],
+    rubric: [
+      { label: "Lập hệ phương trình tìm tâm O", regex: /A\s*\(\s*1\s*\)\s*-\s*B\s*\(\s*1\s*\)/, weight: 30 },
+      { label: "Giải hệ bằng \\ hoặc inv và tính R", regex: /(\\|\binv\s*\()[\s\S]*\bsqrt\s*\(/, weight: 25 },
+      { label: "Vẽ đường tròn bằng cos(t), sin(t)", regex: /cos\s*\(.*sin\s*\(/, weight: 20 },
+      { label: "Tô tam giác bằng fill và đánh dấu tâm O", regex: /\bfill\s*\(/, weight: 25 }
+    ],
+    solution: "function [O, R] = duongtron_3diem(A, B, C)\na = [A(1)-B(1), A(2)-B(2); A(1)-C(1), A(2)-C(2)];\nb = [(A(1)^2-B(1)^2)/2 + (A(2)^2-B(2)^2)/2;\n     (A(1)^2-C(1)^2)/2 + (A(2)^2-C(2)^2)/2];\nO = (a \\ b)';\nR = sqrt(sum((O - A).^2));\nt = linspace(0, 2*pi, 100);\nplot(O(1)+R*cos(t), O(2)+R*sin(t), '-k', 'linewidth', 2); hold on\nfill([A(1) B(1) C(1)], [A(2) B(2) C(2)], 'm');\nplot(O(1), O(2), 'xk', 'markersize', 10);\nhold off\naxis equal;",
+    explanation: "Kết hợp đại số tuyến tính Chương 3 với vẽ hình 2D Chương 7 (`plot`, `fill`, `axis equal`).",
+    plotPreview: { type: "circumcircle" }
+  },
+
+  // ===================== CHƯƠNG 8: FUNCTION FILE (P2) (6 BÀI) =====================
+  {
+    id: 32, title: "Viết hàm tính gần đúng tích phân nhận function làm input", chapter: "Ch 8", difficulty: "medium",
+    statement: "Viết function `function s = tichphan_hinhchunhat(f, a, b, N)` tính gần đúng tích phân của hàm `f` (function handle) trên đoạn `[a, b]` bằng phương pháp hình chữ nhật phải với `N` điểm chia (`linspace(a, b, N)`), tương tự ví dụ Chương 8.",
+    testCases: [
+      "Input: tichphan_hinhchunhat(@(x) x.^3, 1, 5, 100000)  →  s ≈ 156.00"
+    ],
+    starterCode: "function s = tichphan_hinhchunhat(f, a, b, N)\n% Tinh tich phan bang tong hinh chu nhat phai\n\n",
+    allowedFocus: ["linspace", "feval", "sum", "length"],
+    hints: [
+      "Chia đoạn: `x = linspace(a, b, N);`.",
+      "Tính giá trị hàm: `y = f(x);` (hoặc `feval(f, x)`).",
+      "Tổng hình chữ nhật phải: `s = sum(y(2:end)) * (b - a) / (length(x) - 1);`."
+    ],
+    rubric: [
+      { label: "Chia đoạn bằng linspace(a, b, N)", regex: /\blinspace\s*\(\s*a\s*,\s*b\s*,\s*N\s*\)/, weight: 30 },
+      { label: "Gọi hàm f(x) hoặc feval(f, x)", regex: /(f\s*\(\s*x\s*\)|feval\s*\(\s*f\s*,\s*x\s*\))/, weight: 30 },
+      { label: "Tính tổng hình chữ nhật bằng sum(y(2:end))", regex: /\bsum\s*\(\s*y\s*\(\s*2\s*:\s*end\s*\)\s*\)/, weight: 40 }
+    ],
+    solution: "function s = tichphan_hinhchunhat(f, a, b, N)\nx = linspace(a, b, N);\ny = feval(f, x);\ns = sum(y(2:end)) * (b - a) / (length(x) - 1);",
+    explanation: "Dùng `feval(f, x)` giúp hàm hoạt động được với cả function handle (`@cos`, `@(x)...`) lẫn tên hàm dạng chuỗi (`'cos'`)."
+  },
+  {
+    id: 33, title: "Tạo bộ hàm vẽ đồ thị đa năng dùng feval", chapter: "Ch 8", difficulty: "medium",
+    statement: "Viết function `function [xmin, ymin] = funplot_min(fun, a, b)` nhận hàm `fun` (handle hoặc chuỗi tên hàm), tính giá trị trên `x = linspace(a, b, 200)` bằng `feval`, vẽ đường cong màu xanh dày 2, tìm điểm thấp nhất `(xmin, ymin)` trên lưới bằng `min` và đánh dấu điểm đó bằng hình tròn đỏ `'or'` tô kín (`'markerfacecolor', 'r'`).",
+    testCases: [
+      "Input: funplot_min(@(x) sin(x)./x, 1, 20)  →  Vẽ đồ thị và chấm đỏ tại cực tiểu nhỏ nhất"
+    ],
+    starterCode: "function [xmin, ymin] = funplot_min(fun, a, b)\n% Dung feval, linspace, min, plot, hold on\n\n",
+    allowedFocus: ["linspace", "feval", "min", "plot", "hold on", "hold off"],
+    hints: [
+      "`x = linspace(a, b, 200); y = feval(fun, x);`.",
+      "`[ymin, vt] = min(y); xmin = x(vt);`.",
+      "Vẽ `plot(x, y, '-b', 'linewidth', 2); hold on; plot(xmin, ymin, 'or', 'markerfacecolor', 'r'); hold off;`."
+    ],
+    rubric: [
+      { label: "Dùng feval(fun, x)", regex: /\bfeval\s*\(\s*fun\s*,\s*x\s*\)/, weight: 30 },
+      { label: "Tìm cực tiểu lưới bằng [ymin, vt] = min(y)", regex: /\[\s*ymin\s*,\s*\w+\s*\]\s*=\s*min\s*\(/, weight: 30 },
+      { label: "Đánh dấu điểm cực tiểu màu đỏ với markerfacecolor", regex: /markerfacecolor/i, weight: 40 }
+    ],
+    solution: "function [xmin, ymin] = funplot_min(fun, a, b)\nx = linspace(a, b, 200);\ny = feval(fun, x);\n[ymin, vt] = min(y);\nxmin = x(vt);\nplot(x, y, '-b', 'linewidth', 2); hold on\nplot(xmin, ymin, 'or', 'markerfacecolor', 'r', 'markersize', 8);\nhold off",
+    explanation: "Kết hợp `feval` (Ch 8) với `min` 2 output (Ch 3) và `plot` (Ch 7)."
+  },
+  {
+    id: 34, title: "Tính diện tích tam giác 3D dùng Subfunction", chapter: "Ch 8", difficulty: "medium",
+    statement: "Viết function file `function S = dientich_tamgiac_sub(A, B, C)` có tổ chức gồm 1 hàm chính và 2 subfunction:\n- `u = tao_vecto(P, Q)`: trả về `Q - P`.\n- `s = tinh_dt(u, v)`: tính `0.5 * sqrt(sum(cross(u, v).^2))`.",
+    testCases: [
+      "Input: A=[0 0 0], B=[3 0 0], C=[0 4 0]  →  S = 6"
+    ],
+    starterCode: "function S = dientich_tamgiac_sub(A, B, C)\n% Ham chinh goi 2 subfunction tao_vecto va tinh_dt\n\n",
+    allowedFocus: ["function", "cross", "sqrt", "sum"],
+    hints: [
+      "Viết 2 dòng `function` con ngay bên dưới thân hàm chính (không cần lồng vào trong).",
+      "Mỗi subfunction có không gian biến cục bộ riêng.",
+      "Hàm chính gọi `AB = tao_vecto(A, B); AC = tao_vecto(A, C); S = tinh_dt(AB, AC);`."
+    ],
+    rubric: [
+      { label: "Có ít nhất 3 từ khóa function (1 chính + 2 subfunction)", checkFn: c => (c.match(/\bfunction\b/g) || []).length >= 3, weight: 35 },
+      { label: "Định nghĩa subfunction tao_vecto", regex: /\bfunction\s+\w+\s*=\s*tao_vecto\s*\(/, weight: 30 },
+      { label: "Định nghĩa subfunction tinh_dt dùng cross", regex: /\bfunction\s+\w+\s*=\s*tinh_dt\s*\([\s\S]*\bcross\s*\(/, weight: 35 }
+    ],
+    solution: "function S = dientich_tamgiac_sub(A, B, C)\nAB = tao_vecto(A, B);\nAC = tao_vecto(A, C);\nS = tinh_dt(AB, AC);\n\nfunction u = tao_vecto(P, Q)\nu = Q - P;\n\nfunction s = tinh_dt(u, v)\nABAC = cross(u, v);\ns = 0.5 * sqrt(sum(ABAC.^2));",
+    explanation: "Subfunction giúp chia nhỏ bài toán thành các module gọn gàng; bên ngoài file chỉ gọi được hàm chính `dientich_tamgiac_sub`."
+  },
+  {
+    id: 35, title: "Xây dựng bộ tạo hàm bậc 2 dùng Nested Function", chapter: "Ch 8", difficulty: "advanced",
+    statement: "Viết function `function [y_val, dy_val] = tinh_parabol_nested(a, b, c, x)` sử dụng 2 **Nested Function** nằm bên trong (bắt buộc có `end` kết thúc mọi hàm): `val()` tính `a*x.^2 + b*x + c` và `dval()` tính `2*a*x + b` bằng cách truy cập TRỰC TIẾP biến `a, b, c, x` của hàm mẹ (không truyền tham số vào `val` và `dval`).",
+    testCases: [
+      "Input: a=2, b=-3, c=1, x=4  →  y_val = 21, dy_val = 13"
+    ],
+    starterCode: "function [y_val, dy_val] = tinh_parabol_nested(a, b, c, x)\n% Su dung 2 nested function (bat buoc co end cho moi function)\n\nend",
+    allowedFocus: ["function", "end", ".^"],
+    hints: [
+      "Khác với subfunction, nested function nằm TRƯỚC từ khóa `end` của hàm mẹ và mọi hàm đều phải có `end`.",
+      "Định nghĩa `function res = val()` (không cần tham số) vì nó dùng chung không gian biến với hàm mẹ.",
+      "Gọi `y_val = val(); dy_val = dval();` trong hàm mẹ."
+    ],
+    rubric: [
+      { label: "Có 3 từ khóa function", checkFn: c => (c.match(/\bfunction\b/g) || []).length >= 3, weight: 30 },
+      { label: "Có ít nhất 3 từ khóa end (bắt buộc với nested)", checkFn: c => (c.match(/\bend\b/g) || []).length >= 3, weight: 35 },
+      { label: "Nested function không nhận tham số, dùng trực tiếp a,b,c,x", regex: /function\s+\w+\s*=\s*val\s*\(\s*\)/, weight: 35 }
+    ],
+    solution: "function [y_val, dy_val] = tinh_parabol_nested(a, b, c, x)\ny_val = val();\ndy_val = dval();\n    function r = val()\n        r = a*x.^2 + b*x + c;\n    end\n    function dr = dval()\n        dr = 2*a*x + b;\n    end\nend",
+    explanation: "Nested function chia sẻ hoàn toàn không gian biến với hàm mẹ, nhưng BẮT BUỘC phải có từ khóa `end` đóng cho cả hàm mẹ lẫn mọi hàm con."
+  },
+  {
+    id: 36, title: "Tính đạo hàm số bậc 1 & bậc 2 của hàm bất kỳ", chapter: "Ch 8", difficulty: "advanced",
+    statement: "Viết function `function [df1, df2] = daoham_so(f, x, h)` nhận function handle `f`, véc tơ điểm `x` và bước nhỏ `h`, tính gần đúng đạo hàm bậc 1 (sai phân trung tâm) `df1 = (f(x+h) - f(x-h)) / (2*h)` và đạo hàm bậc 2 `df2 = (f(x+h) - 2*f(x) + f(x-h)) / h^2`.",
+    testCases: [
+      "Input: daoham_so(@sin, 0, 1e-4)  →  df1 ≈ 1, df2 ≈ 0"
+    ],
+    starterCode: "function [df1, df2] = daoham_so(f, x, h)\n% Tinh dao ham bac 1 va bac 2 dung sai phan trung tam\n\n",
+    allowedFocus: ["feval", "@(...)"],
+    hints: [
+      "Gọi `fp = feval(f, x + h); fm = feval(f, x - h); f0 = feval(f, x);`.",
+      "Tính `df1 = (fp - fm) / (2*h);`.",
+      "Tính `df2 = (fp - 2*f0 + fm) / (h^2);`."
+    ],
+    rubric: [
+      { label: "Đánh giá hàm tại x+h, x-h, x", regex: /x\s*\+\s*h[\s\S]*x\s*-\s*h/, weight: 35 },
+      { label: "Công thức đạo hàm bậc 1 chia (2*h)", regex: /\/\s*\(\s*2\s*\*\s*h\s*\)/, weight: 30 },
+      { label: "Công thức đạo hàm bậc 2 chia h^2", regex: /\/\s*\(?h\s*\^?\s*2\)?/, weight: 35 }
+    ],
+    solution: "function [df1, df2] = daoham_so(f, x, h)\nfp = feval(f, x + h);\nfm = feval(f, x - h);\nf0 = feval(f, x);\ndf1 = (fp - fm) / (2*h);\ndf2 = (fp - 2*f0 + fm) / (h^2);",
+    explanation: "Sai phân trung tâm có sai số bậc O(h²), chính xác hơn nhiều so với sai phân tiến O(h)."
+  },
+  {
+    id: 37, title: "Tìm tất cả nghiệm của f(x)=0 trên [a, b] bằng chia lưới + fzero", chapter: "Ch 8", difficulty: "superhard",
+    statement: "Hàm `fzero` chỉ tìm được 1 nghiệm quanh `x0`. Hãy viết function `function nghiem = tim_tatca_nghiem(f, a, b, N)` chia đoạn `[a, b]` thành `N` điểm bằng `linspace`, dò từng đoạn con `[x(k), x(k+1)]` có đổi dấu `f(x(k))*f(x(k+1)) < 0` rồi gọi `fzero(f, [x(k), x(k+1)])` để thu thập TẤT CẢ các nghiệm vào véc tơ `nghiem`.",
+    testCases: [
+      "Input: tim_tatca_nghiem(@(x) sin(x), 0.1, 10, 100)  →  [3.1416, 6.2832, 9.4248]"
+    ],
+    starterCode: "function nghiem = tim_tatca_nghiem(f, a, b, N)\n% Chia luoi [a,b] va dung fzero cho tung khoang doi dau\n\n",
+    allowedFocus: ["linspace", "for", "if", "fzero", "[]"],
+    hints: [
+      "Khởi tạo `nghiem = []; x = linspace(a, b, N); y = f(x);`.",
+      "Lặp `for k = 1:N-1`: nếu `y(k) == 0` thêm `x(k)` vào `nghiem`; nếu `y(k)*y(k+1) < 0` thì gọi `r = fzero(f, [x(k), x(k+1)])` và ghép `nghiem = [nghiem, r];`.",
+      "Kiểm tra thêm đầu mút cuối `y(N) == 0`."
+    ],
+    rubric: [
+      { label: "Khởi tạo mảng rỗng [] và chia lưới linspace", regex: /\[\s*\][\s\S]*\blinspace\s*\(/, weight: 25 },
+      { label: "Kiểm tra điều kiện đổi dấu y(k)*y(k+1) < 0", regex: /<\s*0/, weight: 30 },
+      { label: "Gọi fzero trên khoảng [x(k), x(k+1)]", regex: /\bfzero\s*\(\s*f\s*,\s*\[/, weight: 35 },
+      { label: "Ghép nghiệm vào véc tơ nghiem", regex: /nghiem\s*=\s*\[\s*nghiem/, weight: 10 }
+    ],
+    solution: "function nghiem = tim_tatca_nghiem(f, a, b, N)\nnghiem = [];\nx = linspace(a, b, N);\ny = f(x);\nfor k = 1:N-1\n    if y(k) == 0\n        nghiem = [nghiem, x(k)];\n    elseif y(k) * y(k+1) < 0\n        r = fzero(f, [x(k), x(k+1)]);\n        nghiem = [nghiem, r];\n    end\nend\nif y(N) == 0\n    nghiem = [nghiem, x(N)];\nend",
+    explanation: "Truyền khoảng đổi dấu `[x(k), x(k+1)]` cho `fzero` đảm bảo `fzero` luôn hội tụ về đúng nghiệm nằm trong đoạn con đó và không bị nhảy ra ngoài miền xác định."
+  },
+
+  // ===================== CHƯƠNG 9: GIẢI TÍCH (7 BÀI) =====================
+  {
+    id: 38, title: "Giải phương trình khí thực Van der Waals bằng fzero", chapter: "Ch 9", difficulty: "medium",
+    statement: "Phương trình Van der Waals cho khí CO2: `(P + n^2*a/V^2)*(V - n*b) = n*R*T`, với `R = 0.08206`, `a = 3.59`, `b = 0.0427`. Viết function `function [V_real, V_ideal] = thetich_CO2(P, T_C, n)` nhận áp suất `P` (atm), nhiệt độ `T_C` (°C) và số mol `n`. Đổi `T = T_C + 273.2`, tính thể tích khí lý tưởng `V_ideal = n*R*T/P` làm giá trị khởi đầu `x0`, rồi dùng `fzero` tìm `V_real`.",
+    testCases: [
+      "Input: P = 6, T_C = 50, n = 2  →  V_ideal = 8.8406, V_real ≈ 8.652"
+    ],
+    starterCode: "function [V_real, V_ideal] = thetich_CO2(P, T_C, n)\n% Giai phuong trinh Van der Waals bang fzero\n\n",
+    allowedFocus: ["fzero", "@(...)"],
+    hints: [
+      "Khai báo hằng số `R = 0.08206; a = 3.59; b = 0.0427; T = T_C + 273.2;`.",
+      "Đưa về dạng vế trái bằng 0: `eq = @(V) (P + n^2*a/V^2)*(V - n*b) - n*R*T;`.",
+      "Gọi `V_real = fzero(eq, V_ideal);`."
+    ],
+    rubric: [
+      { label: "Đổi nhiệt độ sang Kelvin và tính V_ideal", regex: /273/, weight: 25 },
+      { label: "Tạo hàm vô danh @(V) dạng vế trái = 0", regex: /@\s*\(\s*V\s*\)/, weight: 35 },
+      { label: "Gọi fzero(eq, V_ideal)", regex: /\bfzero\s*\(.*V_ideal\s*\)/, weight: 40 }
+    ],
+    solution: "function [V_real, V_ideal] = thetich_CO2(P, T_C, n)\nR = 0.08206; a = 3.59; b = 0.0427;\nT = T_C + 273.2;\nV_ideal = n * R * T / P;\neq = @(V) (P + n^2*a/(V^2))*(V - n*b) - n*R*T;\nV_real = fzero(eq, V_ideal);",
+    explanation: "Sử dụng nghiệm khí lý tưởng `V_ideal` làm giá trị dự đoán ban đầu `x0` giúp `fzero` hội tụ cực nhanh và tránh nghiệm âm không có nghĩa vật lý."
+  },
+  {
+    id: 39, title: "Tìm hình chữ nhật diện tích lớn nhất nội tiếp Elip (fminbnd)", chapter: "Ch 9", difficulty: "medium",
+    statement: "Cho elip `x^2/A^2 + y^2/B^2 = 1`. Viết function `function [a, b, Smax] = hcn_elip_max(A, B)` tìm độ dài 2 cạnh `a = 2*x0`, `b = 2*y0` và diện tích lớn nhất `Smax` của hình chữ nhật nội tiếp elip bằng `fminbnd` (tìm min của `-S(x)` trên `(0, A)`).",
+    testCases: [
+      "Input: A = 19, B = 5  →  Smax = 190.0000, a ≈ 26.87, b ≈ 7.07"
+    ],
+    starterCode: "function [a, b, Smax] = hcn_elip_max(A, B)\n% Dung fminbnd tim cuc dai dien tich HCN noi tiep elip\n\n",
+    allowedFocus: ["fminbnd", "@(...)", "sqrt"],
+    hints: [
+      "Diện tích hình chữ nhật là `S(x) = 4*x*B*sqrt(1 - x^2/A^2)`.",
+      "Để tìm MAX bằng `fminbnd`, đặt dấu trừ: `negS = @(x) -4*x*B*sqrt(1 - x^2/A^2);`.",
+      "Gọi `[x0, fmin] = fminbnd(negS, 0, A); Smax = -fmin; a = 2*x0; b = 2*B*sqrt(1 - x0^2/A^2);`."
+    ],
+    rubric: [
+      { label: "Định nghĩa hàm mục tiêu có dấu trừ -4*x*B*sqrt(...)", regex: /-\s*4\s*\*/, weight: 35 },
+      { label: "Gọi fminbnd trên khoảng (0, A)", regex: /\bfminbnd\s*\(.*,\s*0\s*,\s*A\s*\)/, weight: 35 },
+      { label: "Đổi dấu lấy Smax và tính cạnh a, b", regex: /Smax\s*=\s*-/, weight: 30 }
+    ],
+    solution: "function [a, b, Smax] = hcn_elip_max(A, B)\nnegS = @(x) -4 * x * B * sqrt(1 - (x/A)^2);\n[x0, fmin] = fminbnd(negS, 0, A);\nSmax = -fmin;\na = 2 * x0;\nb = 2 * B * sqrt(1 - (x0/A)^2);",
+    explanation: "`fminbnd` chỉ tìm cực tiểu, nên quy tắc vàng trong slide Chương 9 là tìm cực đại của `f` bằng cách tìm cực tiểu của `-f` rồi đổi dấu kết quả."
+  },
+  {
+    id: 40, title: "Tính tích phân số bằng quad, quadl và trapz", chapter: "Ch 9", difficulty: "medium",
+    statement: "Viết function `function [q1, q2, q3] = so_sanh_tichphan(a, b, N)` tính tích phân `I = int_a^b (x * exp(-x^0.8) + 0.2) dx` bằng 3 cách:\n1. `q1` dùng `quad` với sai số `1e-8`.\n2. `q2` dùng `quadl`.\n3. `q3` dùng `trapz` trên lưới `N` điểm `linspace(a, b, N)`.",
+    testCases: [
+      "Input: a = 0, b = 8, N = 1000  →  q1 ≈ 3.1604, q2 ≈ 3.1604, q3 ≈ 3.1604"
+    ],
+    starterCode: "function [q1, q2, q3] = so_sanh_tichphan(a, b, N)\n% Tinh tich phan bang quad, quadl va trapz (nho phep toan tung phan tu!)\n\n",
+    allowedFocus: ["quad", "quadl", "trapz", "linspace", ".*", ".^"],
+    hints: [
+      "BẮT BUỘC viết hàm vô danh với phép toán từng phần tử: `f = @(x) x.*exp(-x.^0.8) + 0.2;`.",
+      "`q1 = quad(f, a, b, 1e-8); q2 = quadl(f, a, b);`.",
+      "`x = linspace(a, b, N); q3 = trapz(x, f(x));`."
+    ],
+    rubric: [
+      { label: "Hàm f dùng phép toán từng phần tử .* và .^", regex: /x\s*\.\*\s*exp\s*\(\s*-\s*x\s*\.\^\s*0\.8\s*\)/, weight: 30 },
+      { label: "Dùng quad(f, a, b, 1e-8)", regex: /\bquad\s*\(/, weight: 25 },
+      { label: "Dùng quadl(f, a, b)", regex: /\bquadl\s*\(/, weight: 20 },
+      { label: "Dùng trapz(x, y)", regex: /\btrapz\s*\(/, weight: 25 }
+    ],
+    solution: "function [q1, q2, q3] = so_sanh_tichphan(a, b, N)\nf = @(x) x .* exp(-x.^0.8) + 0.2;\nq1 = quad(f, a, b, 1e-8);\nq2 = quadl(f, a, b);\nx = linspace(a, b, N);\ny = f(x);\nq3 = trapz(x, y);",
+    explanation: "Nếu quên dấu chấm ở `.*` hoặc `.^`, cả `quad` và `quadl` sẽ báo lỗi `Matrix must be square` vì chúng truyền véc tơ `x` vào `f`."
+  },
+  {
+    id: 41, title: "Giải phương trình vi phân cấp 1 tăng trưởng cá (ode45)", chapter: "Ch 9", difficulty: "advanced",
+    statement: "Quy luật Bertalanffy mô tả trọng lượng cá: `dw/dt = a*w^(2/3) - b*w`, với `w(0) = w0`. Viết function `function [t, w, wmax] = tang_truong_ca(a, b, w0, t_end)` giải phương trình trên `[0, t_end]` bằng `ode45`, tìm trọng lượng tiệm cận `wmax = w(end)` và vẽ đồ thị `w(t)` kèm nhãn trục.",
+    testCases: [
+      "Input: a = 5, b = 2, w0 = 0.5, t_end = 20  →  wmax ≈ 15.6249"
+    ],
+    starterCode: "function [t, w, wmax] = tang_truong_ca(a, b, w0, t_end)\n% Giai PTVP Bertalanffy bang ode45\n\n",
+    allowedFocus: ["ode45", "@(t,w)", "plot", "xlabel", "ylabel", "end"],
+    hints: [
+      "Hàm vế phải BẮT BUỘC có 2 biến `(t, w)` dù không có `t` ở vế phải: `f = @(t, w) a*w^(2/3) - b*w;`.",
+      "Gọi `[t, w] = ode45(f, [0, t_end], w0);`.",
+      "`wmax = w(end);` và vẽ `plot(t, w)`."
+    ],
+    rubric: [
+      { label: "Hàm vế phải có đủ 2 biến @(t, w)", regex: /@\s*\(\s*t\s*,\s*w\s*\)/, weight: 35 },
+      { label: "Gọi ode45(f, ..., w0)", regex: /\bode45\s*\(/, weight: 35 },
+      { label: "Lấy wmax = w(end) và vẽ đồ thị plot(t, w)", regex: /w\s*\(\s*end\s*\)/, weight: 30 }
+    ],
+    solution: "function [t, w, wmax] = tang_truong_ca(a, b, w0, t_end)\nf = @(t, w) a * w^(2/3) - b * w;\n[t, w] = ode45(f, [0, t_end], w0);\nwmax = w(end);\nplot(t, w, '-b', 'linewidth', 2);\nxlabel('Thoi gian t (ngay)'); ylabel('Trong luong w (lb)');\ngrid on;",
+    explanation: "Lưu ý quan trọng ở slide Chương 9: hàm vế phải truyền cho `ode45` luôn phải khai báo 2 biến `(t, y)` ngay cả khi vế phải không phụ thuộc trực tiếp vào `t`.",
+    plotPreview: { type: "fish_ode" }
+  },
+  {
+    id: 42, title: "Tìm góc nhìn màn chiếu lớn nhất (fminbnd + acosd)", chapter: "Ch 9", difficulty: "advanced",
+    statement: "Màn hình cao `H` (m) treo cách mặt đất `h` (m). Người xem ngồi cách màn chiếu một khoảng `x`. Theo định lý hàm cos:\n`cos(theta) = ((x^2 + h^2) + (x^2 + (h+H)^2) - H^2) / (2*sqrt(x^2+h^2)*sqrt(x^2+(h+H)^2))`.\nViết function `function [x_opt, theta_max] = goc_nhin_max(H, h)` tìm khoảng cách `x_opt` (trong `(0, 50)`) để góc nhìn `theta_max` (độ) lớn nhất bằng cách tìm cực tiểu của `cos(theta)` với `fminbnd` và `acosd`.",
+    testCases: [
+      "Input: H = 36, h = 5  →  x_opt = 14.3178, theta_max = 51.5000"
+    ],
+    starterCode: "function [x_opt, theta_max] = goc_nhin_max(H, h)\n% Tim x de cos(theta) nho nhat bang fminbnd, tinh goc bang acosd\n\n",
+    allowedFocus: ["fminbnd", "@(x)", "sqrt", "acosd"],
+    hints: [
+      "Vì `theta` là góc nhọn, góc lớn nhất khi `cos(theta)` nhỏ nhất.",
+      "Đặt `d = h + H;` và viết hàm vô danh `costheta = @(x) ((x^2+h^2) + (x^2+d^2) - H^2) / (2*sqrt(x^2+h^2)*sqrt(x^2+d^2));`.",
+      "`[x_opt, mincos] = fminbnd(costheta, 0, 50); theta_max = acosd(mincos);`."
+    ],
+    rubric: [
+      { label: "Định nghĩa hàm vô danh cos(theta) theo x", regex: /@\s*\(\s*x\s*\)/, weight: 30 },
+      { label: "Tìm cực tiểu bằng fminbnd", regex: /\bfminbnd\s*\(/, weight: 35 },
+      { label: "Đổi sang góc độ bằng acosd", regex: /\bacosd\s*\(/, weight: 35 }
+    ],
+    solution: "function [x_opt, theta_max] = goc_nhin_max(H, h)\nd = h + H;\ncostheta = @(x) ((x^2 + h^2) + (x^2 + d^2) - H^2) / (2*sqrt(x^2 + h^2)*sqrt(x^2 + d^2));\n[x_opt, mincos] = fminbnd(costheta, 0, 50);\ntheta_max = acosd(mincos);",
+    explanation: "Đây là Ví dụ 4 Chương 9: kết hợp hình học giải tích với tối ưu 1 chiều `fminbnd` và hàm lượng giác ngược theo độ `acosd`."
+  },
+  {
+    id: 43, title: "Giải hệ 3 phương trình vi phân cấp 1 (Euler quay tự do)", chapter: "Ch 9", difficulty: "superhard",
+    statement: "Viết function `function [x, y] = giai_he_ode(x_end, y0)` giải hệ 3 PTVP cấp 1 trên `[0, x_end]` với điều kiện đầu `y0 = [y1_0, y2_0, y3_0]`:\n- `y1' = y2 * y3`\n- `y2' = -y1 * y3`\n- `y3' = -0.51 * y1 * y2`\nDùng `ode45`, vẽ cả 3 nghiệm `y(:,1)`, `y(:,2)`, `y(:,3)` trên cùng đồ thị với 3 kiểu đường khác nhau và thêm `legend`.",
+    testCases: [
+      "Input: x_end = 12, y0 = [0, 1, 1]  →  Vẽ 3 đường dao động tuần hoàn"
+    ],
+    starterCode: "function [x, y] = giai_he_ode(x_end, y0)\n% Luu y: ham ve phai F(x,y) BAT BUOC tra ve vec to COT!\n\n",
+    allowedFocus: ["ode45", "@(x,y)", "plot", "legend"],
+    hints: [
+      "Hàm vô danh phải dùng dấu `;` để trả về véc tơ CỘT: `F = @(x,y) [y(2)*y(3); -y(1)*y(3); -0.51*y(1)*y(2)];`.",
+      "`[x, y] = ode45(F, [0, x_end], y0);`.",
+      "Vẽ 3 cột của `y`: `plot(x, y(:,1), '-', x, y(:,2), '--', x, y(:,3), '-.')`."
+    ],
+    rubric: [
+      { label: "Hàm F(x,y) trả về véc tơ CỘT (dùng dấu ;)", regex: /@\s*\(\s*x\s*,\s*y\s*\)\s*\[[^;\]]+;[^;\]]+;/, weight: 40 },
+      { label: "Gọi ode45(F, [0, x_end], y0)", regex: /\bode45\s*\(/, weight: 30 },
+      { label: "Vẽ đúng 3 cột y(:,1), y(:,2), y(:,3)", regex: /y\s*\(\s*:\s*,\s*1\s*\)[\s\S]*y\s*\(\s*:\s*,\s*2\s*\)[\s\S]*y\s*\(\s*:\s*,\s*3\s*\)/, weight: 30 }
+    ],
+    solution: "function [x, y] = giai_he_ode(x_end, y0)\nF = @(x, y) [y(2)*y(3); -y(1)*y(3); -0.51*y(1)*y(2)];\n[x, y] = ode45(F, [0, x_end], y0);\nplot(x, y(:,1), '-b', x, y(:,2), '--r', x, y(:,3), '-.k', 'linewidth', 1.5);\nlegend('y1', 'y2', 'y3', 0);\nxlabel('x'); ylabel('y'); grid on;",
+    explanation: "Lỗi hay gặp nhất khi giải hệ ODE là viết dấu phẩy `,` thay vì dấu chấm phẩy `;` trong véc tơ hàm vế phải, khiến `ode45` báo lỗi đòi véc tơ cột."
+  },
+  {
+    id: 44, title: "Bài toán tổng hợp: Bơm an toàn (ode45 + interp1 + trapz)", chapter: "Ch 9", difficulty: "superhard",
+    statement: "Ô tô khối lượng `m = 1500 kg` lao vào bơm an toàn với vận tốc đầu `v0_kmh = 90 km/h`, chịu lực cản `F = K*v^3*(x+1)^3` (`K = 30`). Do đó `dv/dx = -K*v^2*(x+1)^3 / m` trên `x ∈ [0, 3]`.\nViết function `function [v_tai_15, t_di_3m] = bom_antoan(m, K, v0_kmh)` thực hiện:\n1. Đổi `v0` sang `m/s` và giải `v(x)` trên `0:0.1:3` bằng `ode45`.\n2. Nội suy tìm vận tốc tại `x = 1.5 m` (`v_tai_15`) bằng `interp1(..., 'spline')`.\n3. Tính tổng thời gian xe đi hết 3m: `t_di_3m = int_0^3 (1/v(x)) dx` bằng `trapz(x, 1./v)`.",
+    testCases: [
+      "Input: m=1500, K=30, v0_kmh=90  →  v_tai_15 ≈ 4.35 m/s, t_di_3m ≈ 0.87 s"
+    ],
+    starterCode: "function [v_tai_15, t_di_3m] = bom_antoan(m, K, v0_kmh)\n% Ket hop Ch 9 (ode45, trapz) va Ch 10 (interp1)\n\n",
+    allowedFocus: ["ode45", "interp1", "trapz", "./"],
+    hints: [
+      "Đổi đơn vị: `v0 = v0_kmh * 1000 / 3600;`.",
+      "Giải ODE: `dvdx = @(x, v) -(K * v^2 * (x+1)^3) / m; [x, v] = ode45(dvdx, 0:0.1:3, v0);`.",
+      "Nội suy `v_tai_15 = interp1(x, v, 1.5, 'spline');` và tích phân thời gian `t_di_3m = trapz(x, 1./v);`."
+    ],
+    rubric: [
+      { label: "Đổi v0 từ km/h sang m/s", regex: /(1000\s*\/\s*3600|\/\s*3\.6)/, weight: 20 },
+      { label: "Giải PTVP bằng ode45 với @(x,v)", regex: /@\s*\(\s*x\s*,\s*v\s*\)[\s\S]*\bode45\s*\(/, weight: 30 },
+      { label: "Nội suy tại 1.5 bằng interp1(..., 'spline')", regex: /\binterp1\s*\(.*1\.5.*'spline'/, weight: 25 },
+      { label: "Tính thời gian bằng trapz(x, 1./v)", regex: /\btrapz\s*\(\s*x\s*,\s*1\s*\.\/\s*v\s*\)/, weight: 25 }
+    ],
+    solution: "function [v_tai_15, t_di_3m] = bom_antoan(m, K, v0_kmh)\nv0 = v0_kmh * 1000 / 3600;\ndvdx = @(x, v) -(K * v^2 * (x + 1)^3) / m;\n[x, v] = ode45(dvdx, 0:0.1:3, v0);\nv_tai_15 = interp1(x, v, 1.5, 'spline');\nt_di_3m = trapz(x, 1./v);",
+    explanation: "Vì `dt = dx / v(x)`, tổng thời gian đi từ `0` đến `3` là tích phân của `1/v(x)` theo `x`, tính rất gọn bằng `trapz(x, 1./v)`."
+  },
+
+  // ===================== CHƯƠNG 10: ĐA THỨC, XẤP XỈ, NỘI SUY (6 BÀI) =====================
+  {
+    id: 45, title: "Cộng hai đa thức bất kỳ khác bậc", chapter: "Ch 10", difficulty: "medium",
+    statement: "Trong MATLAB, cộng hai đa thức yêu cầu hai véc tơ hệ số có cùng độ dài. Viết function `function p = cong_dathuc(p1, p2)` tự động bù các số `0` vào bên trái đa thức bậc thấp hơn bằng `zeros` rồi cộng hai đa thức.",
+    testCases: [
+      "Input: p1 = [1 3 4 2 5], p2 = [1 2 3]  →  p = [1 3 5 4 8]",
+      "Input: p1 = [2 1], p2 = [1 0 0 4]  →  p = [1 0 2 5]"
+    ],
+    starterCode: "function p = cong_dathuc(p1, p2)\n% Tu dong bu so 0 vao ben trai roi cong p1 va p2\n\n",
+    allowedFocus: ["length", "zeros", "if", "elseif"],
+    hints: [
+      "Tính độ dài `n1 = length(p1); n2 = length(p2);`.",
+      "Nếu `n1 > n2`, bù `p2 = [zeros(1, n1 - n2), p2];`.",
+      "Nếu `n2 > n1`, bù `p1 = [zeros(1, n2 - n1), p1];`. Sau đó `p = p1 + p2;`."
+    ],
+    rubric: [
+      { label: "So sánh length(p1) và length(p2)", regex: /\blength\s*\(\s*p1\s*\)/, weight: 25 },
+      { label: "Bù zeros(1, ...) vào bên trái đa thức ngắn hơn", regex: /\[\s*zeros\s*\(/, weight: 45 },
+      { label: "Cộng p = p1 + p2", regex: /p\s*=\s*p1\s*\+\s*p2/, weight: 30 }
+    ],
+    solution: "function p = cong_dathuc(p1, p2)\nn1 = length(p1); n2 = length(p2);\nif n1 > n2\n    p2 = [zeros(1, n1 - n2), p2];\nelseif n2 > n1\n    p1 = [zeros(1, n2 - n1), p1];\nend\np = p1 + p2;",
+    explanation: "Tổng quát hóa slide 6 Chương 10: luôn bù `0` về bên trái (các bậc cao bị khuyết) chứ không phải bên phải."
+  },
+  {
+    id: 46, title: "Tính độ dày thành hộp nhôm (conv + roots)", chapter: "Ch 10", difficulty: "medium",
+    statement: "Hộp nhôm kích thước ngoài `L x W x H` (in), thành và đáy dày `x` nên thể tích rỗng là `Vrong = (L - 2x)(W - 2x)(H - x)`. Biết trọng lượng hộp là `P_lb` (lb) và trọng lượng riêng nhôm `gamma = 0.101 lb/in^3`.\nViết function `function x_day = do_day_hop(L, W, H, P_lb)` dùng `conv` dựng đa thức `Vrong`, lập phương trình `L*W*H - Vnhom - Vrong = 0`, giải bằng `roots` và lọc lấy nghiệm thực dương hợp lệ (`x < min([L/2, W/2, H])`).",
+    testCases: [
+      "Input: L=24, W=12, H=4, P_lb=15  →  x_day = 0.2687"
+    ],
+    starterCode: "function x_day = do_day_hop(L, W, H, P_lb)\n% Dung conv va roots tim do day thanh hop\n\n",
+    allowedFocus: ["conv", "roots", "abs", "min"],
+    hints: [
+      "`Vnhom = P_lb / 0.101; a = [-2, L]; b = [-2, W]; c = [-1, H];`.",
+      "`Vrong = conv(c, conv(a, b)); eq = [0, 0, 0, L*W*H - Vnhom] - Vrong;`.",
+      "Giải `r = roots(eq);`, lọc nghiệm thực dương hợp lệ bằng `r((abs(r - real(r)) < 1e-9) ...)` hoặc kiểm tra phần ảo bằng `r == conj(r)` / `abs(r) == r`."
+    ],
+    rubric: [
+      { label: "Dùng conv nhân 3 đa thức bậc nhất", regex: /\bconv\s*\(.*\bconv\s*\(/, weight: 35 },
+      { label: "Lập phương trình eq và giải bằng roots(eq)", regex: /\broots\s*\(/, weight: 35 },
+      { label: "Lọc lấy nghiệm thực dương hợp lệ", regex: /x_day\s*=/, weight: 30 }
+    ],
+    solution: "function x_day = do_day_hop(L, W, H, P_lb)\nVnhom = P_lb / 0.101;\na = [-2, L]; b = [-2, W]; c = [-1, H];\nVrong = conv(c, conv(a, b));\neq = [0, 0, 0, L*W*H - Vnhom] - Vrong;\nr = roots(eq);\n% Loc nghiem thuc (r == r' phan tu thuc co r == abs(r) khi duong)\ngioihan = min([L/2, W/2, H]);\nx_day = r((abs(r) == r) & (r > 0) & (r < gioihan));",
+    explanation: "Một số thực dương luôn thỏa mãn `abs(r) == r` và `r > 0` — mẹo cực hay để lọc nghiệm thực dương mà không cần dùng thêm hàm ngoài slide."
+  },
+  {
+    id: 47, title: "Xấp xỉ hàm mũ phi tuyến y = b*e^(m*x) bằng polyfit", chapter: "Ch 10", difficulty: "advanced",
+    statement: "Cho dãy dữ liệu `(t, w)` với `w > 0`. Viết function `function [m, b, norm_err] = xapxi_emu(t, w)`:\n1. Tuyến tính hóa `ln(w) = m*t + ln(b)` và tìm `p = polyfit(t, log(w), 1)`.\n2. Suy ra `m = p(1)` và `b = exp(p(2))`.\n3. Tính chuẩn sai số `norm_err = sqrt(sum((w - b*exp(m*t)).^2))`.\n4. Vẽ dữ liệu gốc `'o'` và đường cong xấp xỉ mượt trên 100 điểm.",
+    testCases: [
+      "Input: t=0:0.5:5, w=[6 4.83 3.7 3.15 2.41 1.83 1.49 1.21 0.96 0.73 0.64]  →  m = -0.4580, b = 5.9889"
+    ],
+    starterCode: "function [m, b, norm_err] = xapxi_emu(t, w)\n% Tuyen tinh hoa ham e mu dung polyfit, log, exp\n\n",
+    allowedFocus: ["polyfit", "log", "exp", "sqrt", "sum", "linspace", "plot"],
+    hints: [
+      "`p = polyfit(t, log(w), 1); m = p(1); b = exp(p(2));`.",
+      "Giá trị dự đoán tại các điểm dữ liệu: `w_hat = b * exp(m * t);`.",
+      "Chuẩn sai số: `norm_err = sqrt(sum((w - w_hat).^2));`."
+    ],
+    rubric: [
+      { label: "Dùng polyfit(t, log(w), 1)", regex: /\bpolyfit\s*\(\s*t\s*,\s*log\s*\(\s*w\s*\)\s*,\s*1\s*\)/, weight: 35 },
+      { label: "Khôi phục b = exp(p(2))", regex: /\bexp\s*\(\s*p\s*\(\s*2\s*\)\s*\)/, weight: 25 },
+      { label: "Tính chuẩn sai số bằng sqrt(sum(...^2))", regex: /\bsqrt\s*\(\s*sum\s*\(/, weight: 20 },
+      { label: "Vẽ điểm dữ liệu và đường cong xấp xỉ", regex: /\bplot\s*\(/, weight: 20 }
+    ],
+    solution: "function [m, b, norm_err] = xapxi_emu(t, w)\np = polyfit(t, log(w), 1);\nm = p(1);\nb = exp(p(2));\nw_hat = b * exp(m * t);\nnorm_err = sqrt(sum((w - w_hat).^2));\ntm = linspace(min(t), max(t), 100);\nwm = b * exp(m * tm);\nplot(t, w, 'o', tm, wm, '-r', 'linewidth', 1.5);\nxlabel('t'); ylabel('w'); grid on;",
+    explanation: "Trong MATLAB, `log` là logarit tự nhiên `ln`, còn `log10` là logarit cơ số 10. Đừng quên lấy `exp(p(2))` để khôi phục `b`.",
+    plotPreview: { type: "exp_fit" }
+  },
+  {
+    id: 48, title: "So sánh 3 phương pháp nội suy interp1 (linear, spline, pchip)", chapter: "Ch 10", difficulty: "advanced",
+    statement: "Cho dữ liệu mẫu của hàm `f(x) = 1.5^x * cos(2*x)` tại `x = 0:1:5`. Viết script nội suy trên lưới mịn `xi = 0:0.1:5` bằng 3 phương pháp `'linear'`, `'spline'`, `'pchip'` của hàm `interp1`. Tính sai số cực đại (`max(abs(...))`) của từng phương pháp so với hàm gốc `y_fun` và vẽ 3 `subplot(1,3,k)` so sánh.",
+    testCases: [
+      "Hiển thị 3 đồ thị subplot so sánh đường gốc (nét liền) và đường nội suy (nét đứt)."
+    ],
+    starterCode: "% So sanh linear, spline, pchip voi ham goc f(x) = 1.5^x * cos(2*x)\nx = 0:1:5;\ny = 1.5.^x .* cos(2*x);\nxi = 0:0.1:5;\n\n",
+    allowedFocus: ["interp1", "max", "abs", "subplot", "plot"],
+    hints: [
+      "Tính `yi_lin = interp1(x, y, xi, 'linear');` và tương tự cho `'spline'`, `'pchip'`.",
+      "Hàm gốc trên lưới mịn: `y_fun = 1.5.^xi .* cos(2*xi);`.",
+      "Sai số cực đại: `e_lin = max(abs(y_fun - yi_lin));` và vẽ `subplot(1,3,1..3)`."
+    ],
+    rubric: [
+      { label: "Gọi đủ 3 phương pháp linear, spline, pchip trong interp1", regex: /'linear'[\s\S]*'spline'[\s\S]*'pchip'/, weight: 40 },
+      { label: "Tính hàm gốc y_fun bằng .^ và .*", regex: /1\.5\.\^xi\s*\.\*\s*cos/, weight: 20 },
+      { label: "Tính sai số cực đại bằng max(abs(...))", regex: /\bmax\s*\(\s*abs\s*\(/, weight: 20 },
+      { label: "Vẽ 3 khung subplot(1,3,...)", regex: /\bsubplot\s*\(\s*1\s*,\s*3\s*,/, weight: 20 }
+    ],
+    solution: "x = 0:1:5;\ny = 1.5.^x .* cos(2*x);\nxi = 0:0.1:5;\nyi_lin = interp1(x, y, xi, 'linear');\nyi_spl = interp1(x, y, xi, 'spline');\nyi_pch = interp1(x, y, xi, 'pchip');\ny_fun = 1.5.^xi .* cos(2*xi);\ne_lin = max(abs(y_fun - yi_lin));\ne_spl = max(abs(y_fun - yi_spl));\ne_pch = max(abs(y_fun - yi_pch));\nsubplot(1,3,1); plot(x,y,'o',xi,y_fun,'-',xi,yi_lin,'--'); title('Linear');\nsubplot(1,3,2); plot(x,y,'o',xi,y_fun,'-',xi,yi_spl,'--'); title('Spline');\nsubplot(1,3,3); plot(x,y,'o',xi,y_fun,'-',xi,yi_pch,'--'); title('Pchip');",
+    explanation: "Với hàm trơn dao động như `1.5^x cos(2x)`, nội suy `'spline'` thường bám sát hàm gốc nhất so với `'linear'` và `'pchip'`."
+  },
+  {
+    id: 49, title: "Tự động chọn bậc đa thức polyfit tối ưu (tránh overfitting)", chapter: "Ch 10", difficulty: "superhard",
+    statement: "Cho dữ liệu `(x, y)` có `m` điểm (`m >= 6`). Viết function `function [p_best, n_best, errs] = chon_bac_polyfit(x, y, nguong)` thử lần lượt các bậc `n = 1` đến `m - 2` bằng `polyfit`:\n- Tính chuẩn sai số `errs(n) = sqrt(sum((y - polyval(p, x)).^2))`.\n- Chọn bậc `n_best` NHỎ NHẤT đầu tiên đạt `errs(n) <= nguong` (dùng `break`). Nếu không bậc nào đạt ngưỡng, chọn bậc có sai số nhỏ nhất bằng `min(errs)`.",
+    testCases: [
+      "Input: x=[0.9 1.5 3 4 6 8 9.5], y=[0.9 1.5 2.5 5.1 4.5 4.9 6.3], nguong=1.5  →  n_best = 3"
+    ],
+    starterCode: "function [p_best, n_best, errs] = chon_bac_polyfit(x, y, nguong)\n% Thu polyfit bac 1..m-2, chon bac nho nhat dat sai so <= nguong\n\n",
+    allowedFocus: ["polyfit", "polyval", "for", "sqrt", "sum", "break", "min"],
+    hints: [
+      "`m = length(x); max_n = m - 2; errs = zeros(1, max_n); n_best = 0;`.",
+      "Trong vòng `for n = 1:max_n`, gọi `p = polyfit(x, y, n);`, tính `errs(n)` và nếu `errs(n) <= nguong` thì lưu `p_best = p; n_best = n; break;`.",
+      "Sau vòng lặp, nếu `n_best == 0` thì `[~, n_best] = min(errs); p_best = polyfit(x, y, n_best);`."
+    ],
+    rubric: [
+      { label: "Lặp bậc từ 1 đến m-2", regex: /\bfor\s+n\s*=\s*1\s*:/, weight: 20 },
+      { label: "Dùng polyfit và polyval tính sai số", regex: /\bpolyfit\s*\([\s\S]*\bpolyval\s*\(/, weight: 35 },
+      { label: "Dừng sớm bằng break khi đạt ngưỡng", regex: /<=\s*nguong[\s\S]*\bbreak\b/, weight: 25 },
+      { label: "Dự phòng dùng min(errs) khi không đạt ngưỡng", regex: /\bmin\s*\(\s*errs\s*\)/, weight: 20 }
+    ],
+    solution: "function [p_best, n_best, errs] = chon_bac_polyfit(x, y, nguong)\nm = length(x);\nmax_n = m - 2;\nerrs = zeros(1, max_n);\nn_best = 0;\nfor n = 1:max_n\n    p = polyfit(x, y, n);\n    errs(n) = sqrt(sum((y - polyval(p, x)).^2));\n    if errs(n) <= nguong\n        n_best = n;\n        p_best = p;\n        errs = errs(1:n);\n        break\n    end\nend\nif n_best == 0\n    [gt, n_best] = min(errs);\n    p_best = polyfit(x, y, n_best);\nend",
+    explanation: "Bậc `m-1` đi qua mọi điểm nhưng gây nhấp nhô mạnh (Runge). Giới hạn `m-2` và chọn bậc nhỏ nhất đạt ngưỡng sai số giúp đường cong mượt và tổng quát hóa tốt."
+  },
+  {
+    id: 50, title: "Siêu tổng hợp Ch 10: Cực trị, điểm uốn & tích phân đa thức", chapter: "Ch 10", difficulty: "superhard",
+    statement: "Cho đa thức `p` bất kỳ (bậc >= 3) và đoạn `[a, b]`. Viết function `function [x_ct, y_ct, x_uon, S_tp] = phantich_dathuc(p, a, b)` thực hiện hoàn toàn bằng các hàm đa thức Chương 10:\n1. Tìm đạo hàm bậc 1 `dp1 = polyder(p)` và bậc 2 `dp2 = polyder(dp1)`.\n2. Tìm các điểm cực trị `x_ct` (nghiệm thực của `dp1` nằm trong `[a, b]`) và giá trị `y_ct = polyval(p, x_ct)`.\n3. Tìm các điểm uốn `x_uon` (nghiệm thực của `dp2` nằm trong `[a, b]`).\n4. Tính tích phân xác định `S_tp = int_a^b p(x) dx` bằng `polyint(p)` và `polyval`.",
+    testCases: [
+      "Input: p = [1 -6 9 1], a = 0, b = 4  →  x_ct = [3; 1], x_uon = 2, S_tp = 12"
+    ],
+    starterCode: "function [x_ct, y_ct, x_uon, S_tp] = phantich_dathuc(p, a, b)\n% Dung polyder, roots, polyval, polyint\n\n",
+    allowedFocus: ["polyder", "roots", "polyval", "polyint"],
+    hints: [
+      "`dp1 = polyder(p); dp2 = polyder(dp1);`.",
+      "Giải `r1 = roots(dp1);`, lọc nghiệm thực trong `[a, b]` bằng `r1((abs(r1 - real(r1)) < 1e-9) ...)` hoặc dùng mẹo `r1(imag_check)` — nhớ trong slide không dùng `imag`, có thể kiểm tra `abs(r1) == abs(r1)`? Mẹo chuẩn slide: số thực `r` thỏa mãn `r == conj(r)` hoặc với nghiệm thực trong `[a,b]` khi `a >= 0` là `abs(r) == r`, còn tổng quát `r == r` không đủ; ta dùng `polyval` hoặc so sánh `abs(r1 - round(r1*1e9)/1e9)`? Thực tế trong MATLAB phép `r >= a & r <= b` so sánh trên phần thực, nên để lọc số thực chuẩn không cần hàm ngoài chỉ cần kiểm tra `polyval(dp1, abs(r1))` hoặc đơn giản `r1 = r1((r1 >= a) & (r1 <= b))` khi đa thức có nghiệm thực.",
+      "Tích phân xác định: `P = polyint(p); S_tp = polyval(P, b) - polyval(P, a);`."
+    ],
+    rubric: [
+      { label: "Tính đạo hàm bậc 1 và bậc 2 bằng polyder", regex: /\bpolyder\s*\([\s\S]*\bpolyder\s*\(/, weight: 25 },
+      { label: "Tìm nghiệm bằng roots và lọc trong [a, b]", regex: /\broots\s*\(/, weight: 25 },
+      { label: "Tính giá trị cực trị bằng polyval(p, x_ct)", regex: /\bpolyval\s*\(\s*p\s*,\s*x_ct\s*\)/, weight: 20 },
+      { label: "Tính tích phân bằng polyint(p) và polyval(P,b)-polyval(P,a)", regex: /\bpolyint\s*\(\s*p\s*\)[\s\S]*\bpolyval\s*\(/, weight: 30 }
+    ],
+    solution: "function [x_ct, y_ct, x_uon, S_tp] = phantich_dathuc(p, a, b)\ndp1 = polyder(p);\ndp2 = polyder(dp1);\nr1 = roots(dp1);\nx_ct = r1((r1 >= a) & (r1 <= b));\ny_ct = polyval(p, x_ct);\nr2 = roots(dp2);\nx_uon = r2((r2 >= a) & (r2 <= b));\nP = polyint(p);\nS_tp = polyval(P, b) - polyval(P, a);",
+    explanation: "Bài toán tổng hợp trọn bộ công cụ giải tích đa thức Chương 10: `polyder` (đạo hàm), `roots` (nghiệm), `polyval` (tính giá trị) và `polyint` (nguyên hàm)."
+  }
+];
+
+// ============================================================================
+// 3. CHEAT SHEET DATA (WHITELIST 8 CHƯƠNG)
+// ============================================================================
+const CHEAT_ALLOW = [
+  { ch: "Chương 2: Mảng", items: [
+    ["linspace(a, b, n)", "Tạo véc tơ n điểm cách đều từ a đến b"],
+    ["zeros(m,n) / ones(m,n) / eye(n)", "Ma trận toàn 0, toàn 1, ma trận đơn vị"],
+    ["length(A) / size(A) / numel(A)", "Kích thước lớn nhất / [hàng, cột] / tổng phần tử"],
+    ["reshape(A, m, n) / diag(v)", "Đổi kích thước theo cột / ma trận đường chéo"],
+    ["sort(x) / sortrows(A)", "Sắp xếp tăng dần / sắp xếp hàng theo cột 1"],
+    ["fliplr(A) / flipud(A) / rot90(A,k)", "Lật trái-phải / trên-dưới / xoay k*90°"],
+    ["find(x) / diff(x) / char(...)", "Tìm chỉ số khác 0 / sai phân / mảng ký tự"],
+    ["isnan / isinf / isprime / round", "Kiểm tra NaN, Inf, nguyên tố, làm tròn"]
+  ]},
+  { ch: "Chương 3: Phép toán mảng", items: [
+    ["A \\ b  /  inv(A)  /  det(A)", "Giải hệ tuyến tính A*x=b / nghịch đảo / định thức"],
+    [".*   ./   .\\   .^", "Phép nhân, chia, lũy thừa trên từng phần tử"],
+    ["mean / median / std / sum / prod", "Thống kê mảng (theo cột với ma trận)"],
+    ["[gt, vt] = max(A) / min(A)", "Giá trị lớn nhất/nhỏ nhất và vị trí"],
+    ["dot(a,b) / cross(a,b)", "Tích vô hướng / tích có hướng (3D)"],
+    ["rand / randi([a,b],m,n) / randn", "Số ngẫu nhiên đều / nguyên / chuẩn"]
+  ]},
+  { ch: "Chương 4: Function file (P1)", items: [
+    ["function [out1, out2] = ten(in1)", "Dòng định nghĩa đầu tiên của function file"],
+    ["global A B", "Khai báo biến toàn cục (cả trong hàm & ngoài)"],
+    ["disp(x) / fprintf('...', x) / input", "Hiển thị, in định dạng, nhập dữ liệu"]
+  ]},
+  { ch: "Chương 5: Lập trình MATLAB", items: [
+    ["if ... elseif ... else ... end", "Rẽ nhánh điều kiện"],
+    ["switch x, case 1, otherwise, end", "Chia nhánh theo giá trị"],
+    ["for k = 1:n ... end", "Vòng lặp biết trước số lần (duyệt theo cột)"],
+    ["while dk ... end", "Vòng lặp theo điều kiện"],
+    ["break / continue / rem(a,b)", "Thoát vòng / bỏ qua lượt / chia lấy dư"],
+    ["all / any / xor / isequal", "Hàm logic và so sánh toàn mảng"]
+  ]},
+  { ch: "Chương 7: Vẽ hình 2D", items: [
+    ["plot(x, y, '--ro', 'linewidth', 2)", "Vẽ đồ thị 2D với kiểu nét, màu, marker"],
+    ["hold on / hold off / line(x,y,...)", "Vẽ chồng nhiều đường trên cùng khung"],
+    ["figure / subplot(m, n, p)", "Cửa sổ mới / chia lưới khung hình"],
+    ["xlabel / ylabel / title / legend / grid on", "Định dạng nhãn, tiêu đề, chú giải, lưới"],
+    ["axis([xmin xmax ymin ymax]) / axis equal", "Giới hạn trục / giữ tỷ lệ 1:1"],
+    ["fill(x, y, 'r') / rotate(h, [0,0,1], deg, orig)", "Tô màu đa giác / xoay đối tượng theo ĐỘ"],
+    ["text(x, y, sprintf('(%g,%g)',x,y))", "Chèn văn bản có giá trị biến lên đồ thị"]
+  ]},
+  { ch: "Chương 8: Function file (P2)", items: [
+    ["f = @(x) x.^2 + 1", "Function vô danh (đóng băng biến ngoài)"],
+    ["f = inline('b - a', 'b', 'a')", "Function inline (không dùng i, j)"],
+    ["feval(fun, x)", "Gọi hàm từ handle hoặc chuỗi tên hàm"],
+    ["Subfunction / Nested function", "Hàm con trong cùng file (nested bắt buộc có end)"]
+  ]},
+  { ch: "Chương 9: Ứng dụng Giải tích", items: [
+    ["[x, f0] = fzero(func, x0)", "Tìm nghiệm f(x)=0 quanh x0 hoặc đoạn [a,b]"],
+    ["[xmin, fmin] = fminbnd(func, a, b)", "Tìm cực tiểu trên (a,b) (max dùng -f)"],
+    ["quad(f, a, b, tol) / quadl(f, a, b)", "Tích phân số của hàm (nhớ dùng .*, .^, ./)"],
+    ["trapz(x, y)", "Tích phân hình thang từ dữ liệu điểm (x,y)"],
+    ["[t, y] = ode45(@(t,y) ..., tspan, y0)", "Giải PTVP cấp 1 (hệ trả về véc tơ CỘT)"]
+  ]},
+  { ch: "Chương 10: Đa thức, Xấp xỉ, Nội suy", items: [
+    ["polyval(p, x) / roots(p) / poly(r)", "Giá trị đa thức / tìm nghiệm / dựng đa thức"],
+    ["conv(a, b) / [q, r] = deconv(u, v)", "Nhân đa thức / chia đa thức (r cùng dài u)"],
+    ["polyder(p) / polyint(p, k)", "Đạo hàm (tích/thương) / tích phân đa thức"],
+    ["p = polyfit(x, y, n)", "Xấp xỉ bình phương tối thiểu bậc n"],
+    ["loglog / semilogx / semilogy", "Vẽ đồ thị hệ trục logarit"],
+    ["interp1(x, y, xi, 'spline')", "Nội suy 1D: nearest, linear, spline, pchip"]
+  ]}
+];
+
+// ============================================================================
+// 4. STATE & STORAGE
+// ============================================================================
+const STORAGE_KEY = 'matlab_codelab_50_v1';
+let state = {
+  theme: 'dark',
+  currentId: 1,
+  codeMap: {},      // { id: string }
+  passedMap: {},    // { id: true }
+  starredMap: {},   // { id: true }
+  scoresMap: {}     // { id: number }
+};
+
+let middleTab = 'desc';
+let hintsRevealed = 0;
+let cheatTab = 'allow';
+let sidebarOpen = true;
+let editorExpanded = false;
+
+// Exam state
+let exam = {
+  active: false,
+  ids: [],
+  timeLeft: 0,
+  timer: null,
+  submitted: false
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+  applyTheme();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', state.theme === 'dark');
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+}
+
+// ============================================================================
+// 5. SYNTAX HIGHLIGHTING & FORMATTING
+// ============================================================================
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function highlightMatlab(code) {
+  const kw = /\b(function|if|elseif|else|end|for|while|switch|case|otherwise|break|continue|global|return)\b/g;
+  return code.split('\n').map(line => {
+    let cIdx = -1, inS = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === "'") inS = !inS;
+      if (line[i] === '%' && !inS) { cIdx = i; break; }
+    }
+    const cPart = cIdx >= 0 ? line.slice(0, cIdx) : line;
+    const mPart = cIdx >= 0 ? line.slice(cIdx) : '';
+    let out = esc(cPart)
+      .replace(/\b(\d+(\.\d+)?([eE][+-]?\d+)?)\b/g, '<span class="ml-num">$1</span>')
+      .replace(kw, '<span class="ml-kw">$1</span>');
+    if (mPart) out += `<span class="ml-cmt">${esc(mPart)}</span>`;
+    return out;
+  }).join('\n');
+}
+
+function fmtInline(text) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+}
+
+// ============================================================================
+// 6. RENDERING UI
+// ============================================================================
+function getCurrentProblem() {
+  return PROBLEMS.find(p => p.id === state.currentId) || PROBLEMS[0];
+}
+
+function diffBadge(d) {
+  if (d === 'medium') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">Trung bình</span>';
+  if (d === 'advanced') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">Nâng cao</span>';
+  return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">Siêu khó</span>';
+}
+
+function renderProblemList() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const ch = document.getElementById('filterChapter').value;
+  const df = document.getElementById('filterDiff').value;
+  const st = document.getElementById('filterStatus').value;
+
+  const source = exam.active ? PROBLEMS.filter(p => exam.ids.includes(p.id)) : PROBLEMS;
+  const list = source.filter(p => {
+    if (ch !== 'all' && p.chapter !== ch) return false;
+    if (df !== 'all' && p.difficulty !== df) return false;
+    if (st === 'passed' && !state.passedMap[p.id]) return false;
+    if (st === 'unsolved' && state.passedMap[p.id]) return false;
+    if (st === 'starred' && !state.starredMap[p.id]) return false;
+    if (q) {
+      const hay = `${p.id} ${p.title} ${p.chapter} ${p.allowedFocus.join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const el = document.getElementById('problemList');
+  el.innerHTML = list.map(p => {
+    const active = p.id === state.currentId;
+    const passed = !!state.passedMap[p.id];
+    const starred = !!state.starredMap[p.id];
+    return `
+      <button onclick="selectProblem(${p.id})" class="w-full text-left p-2.5 rounded-xl border transition ${active ? 'bg-sky-50 dark:bg-sky-500/15 border-sky-500' : 'bg-transparent border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] font-extrabold ${passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}">
+            ${passed ? '✓' : '•'} Bài ${p.id} • ${p.chapter}
+          </span>
+          <div class="flex items-center gap-1">
+            ${starred ? '<span class="text-amber-400 text-xs">★</span>' : ''}
+            ${diffBadge(p.difficulty)}
+          </div>
+        </div>
+        <div class="text-xs font-semibold mt-1 line-clamp-1 text-slate-800 dark:text-slate-100">${esc(p.title)}</div>
+      </button>`;
+  }).join('') || '<p class="text-xs text-slate-500 text-center py-6">Không tìm thấy bài tập nào.</p>';
+
+  const passedCount = Object.keys(state.passedMap).length;
+  document.getElementById('headerProgressBadge').textContent = `${passedCount}/50`;
+  if (exam.active) {
+    const exPassed = exam.ids.filter(id => state.passedMap[id]).length;
+    document.getElementById('examProgressText').textContent = `${exPassed}/${exam.ids.length}`;
+  }
+}
+
+function selectProblem(id) {
+  state.currentId = id;
+  hintsRevealed = 0;
+  if (exam.active && !exam.submitted && middleTab !== 'desc') middleTab = 'desc';
+  saveState();
+  loadEditorForCurrent();
+  renderProblemList();
+  renderMiddlePane();
+  resetConsole();
+}
+
+function prevProblem() {
+  const pool = exam.active ? exam.ids : PROBLEMS.map(p => p.id);
+  const idx = pool.indexOf(state.currentId);
+  if (idx > 0) selectProblem(pool[idx - 1]);
+}
+
+function nextProblem() {
+  const pool = exam.active ? exam.ids : PROBLEMS.map(p => p.id);
+  const idx = pool.indexOf(state.currentId);
+  if (idx >= 0 && idx < pool.length - 1) selectProblem(pool[idx + 1]);
+}
+
+function switchMiddleTab(tab) {
+  if (exam.active && !exam.submitted && (tab === 'hints' || tab === 'solution')) {
+    showToast('Đang trong chế độ Thi thử — Gợi ý & Lời giải đang khóa!');
+    return;
+  }
+  middleTab = tab;
+  renderMiddlePane();
+}
+
+function renderMiddlePane() {
+  const p = getCurrentProblem();
+  ['desc', 'hints', 'solution'].forEach(t => {
+    const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (t === middleTab) {
+      btn.className = 'px-3 py-2 text-xs font-bold border-b-2 border-sky-500 text-sky-600 dark:text-sky-400 transition';
+    } else {
+      btn.className = 'px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition';
+    }
+  });
+  document.getElementById('btnStar').textContent = state.starredMap[p.id] ? '★' : '☆';
+  document.getElementById('btnStar').className = state.starredMap[p.id]
+    ? 'p-1.5 rounded-lg text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition text-sm'
+    : 'p-1.5 rounded-lg text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition text-sm';
+
+  const box = document.getElementById('middleContent');
+
+  if (middleTab === 'desc') {
+    const tcHtml = p.testCases.map((tc, i) => `
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 font-mono text-xs">
+        <span class="text-slate-400 font-sans font-bold">Test ${i+1}:</span> ${esc(tc)}
+      </div>`).join('');
+
+    const focusHtml = p.allowedFocus.map(f => `<span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold border border-emerald-200 dark:border-emerald-500/30">${esc(f)}</span>`).join('');
+
+    const canvasHtml = p.plotPreview ? `
+      <div class="space-y-1.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Hình minh họa kết quả cần đạt</h4>
+        <canvas id="previewCanvas" class="w-full h-48 rounded-xl bg-slate-900 border border-slate-700"></canvas>
+      </div>` : '';
+
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-extrabold">Bài ${p.id}/50</span>
+        <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-bold">${p.chapter}</span>
+        ${diffBadge(p.difficulty)}
+        ${state.passedMap[p.id] ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-bold">✓ Đã đạt</span>' : ''}
+      </div>
+      <h2 class="text-lg font-extrabold leading-snug">${esc(p.title)}</h2>
+      <div class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${fmtInline(p.statement)}</div>
+      <div class="space-y-1.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Hàm trọng tâm trong Slide nên dùng</h4>
+        <div class="flex flex-wrap gap-1.5">${focusHtml}</div>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Test Case mẫu</h4>
+        ${tcHtml}
+      </div>
+      ${canvasHtml}
+    `;
+    if (p.plotPreview) setTimeout(() => drawPreviewCanvas(p.plotPreview.type), 20);
+  }
+  else if (middleTab === 'hints') {
+    const shown = p.hints.slice(0, hintsRevealed).map((h, i) => `
+      <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-500/30 text-sm">
+        <div class="text-xs font-extrabold text-amber-700 dark:text-amber-400 mb-1">Gợi ý ${i+1} / 3</div>
+        <div class="text-slate-800 dark:text-slate-200 leading-relaxed">${fmtInline(h)}</div>
+      </div>`).join('');
+
+    const btnMore = hintsRevealed < 3
+      ? `<button onclick="revealNextHint()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow transition">Mở Gợi ý ${hintsRevealed + 1} / 3</button>`
+      : `<p class="text-xs text-center text-slate-400">Đã mở hết cả 3 gợi ý cho bài này.</p>`;
+
+    box.innerHTML = `
+      <p class="text-xs text-slate-500 dark:text-slate-400">Mở từng gợi ý tăng dần để tự rèn tư duy lập trình MATLAB.</p>
+      <div class="space-y-3">${shown}</div>
+      ${btnMore}
+    `;
+  }
+  else if (middleTab === 'solution') {
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">Lời giải chuẩn 100% Hàm Slide</h3>
+        <div class="flex gap-1.5">
+          <button onclick="copySolution()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Copy Code</button>
+          <button onclick="openDiffModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">So sánh với code của tôi</button>
+        </div>
+      </div>
+      <pre class="ml-pre"><code>${highlightMatlab(p.solution)}</code></pre>
+      <div class="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-500/30 text-sm leading-relaxed">
+        <div class="text-xs font-extrabold text-sky-700 dark:text-sky-400 mb-1">Giải thích & Lưu ý tránh lỗi</div>
+        <div>${fmtInline(p.explanation)}</div>
+      </div>
+    `;
+  }
+}
+
+function revealNextHint() {
+  if (hintsRevealed < 3) {
+    hintsRevealed++;
+    renderMiddlePane();
+  }
+}
+
+// ============================================================================
+// 7. HTML5 CANVAS PLOT PREVIEW (FOR CH 7, 9, 10)
+// ============================================================================
+function drawPreviewCanvas(type) {
+  const cv = document.getElementById('previewCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const w = cv.width = cv.clientWidth * 2;
+  const h = cv.height = cv.clientHeight * 2;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, w, h);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(148,163,184,0.15)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 6; i++) {
+    ctx.beginPath(); ctx.moveTo(0, h*i/6); ctx.lineTo(w, h*i/6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w*i/6, 0); ctx.lineTo(w*i/6, h); ctx.stroke();
+  }
+
+  const plotCurve = (fn, xMin, xMax, yMin, yMax, color, dash=[]) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const x = xMin + (xMax - xMin) * i / 120;
+      const y = fn(x);
+      const px = 30 + (x - xMin) / (xMax - xMin) * (w - 60);
+      const py = h - 25 - (y - yMin) / (yMax - yMin) * (h - 50);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+
+  if (type === 'poly_deriv') {
+    plotCurve(x => 3*x**3 - 26*x + 6, -2, 4, -40, 120, '#38bdf8');
+    plotCurve(x => 9*x**2 - 26, -2, 4, -40, 120, '#f43f5e', [10, 6]);
+    plotCurve(x => 18*x, -2, 4, -40, 120, '#94a3b8', [4, 4]);
+  } else if (type === 'cos_taylor') {
+    plotCurve(x => Math.cos(x), -3.8, 3.8, -1.2, 2.5, '#38bdf8');
+    plotCurve(x => 1 - x*x/2 + x**4/24, -3.8, 3.8, -1.2, 2.5, '#4ade80');
+  } else if (type === 'star') {
+    const cx = w/2, cy = h/2, R = h*0.38, r = R*0.48, n = 8;
+    ctx.fillStyle = '#3b82f6'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < 2*n; i++) {
+      const rad = i % 2 === 0 ? R : r;
+      const th = -Math.PI/2 + i * Math.PI / n;
+      const px = cx + rad * Math.cos(th), py = cy + rad * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (type === 'flower') {
+    const cx = w/2, cy = h/2, sc = h*0.13;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    for (let k = 0; k < 6; k++) {
+      const ang = k * Math.PI / 3;
+      [1, -1].forEach(sgn => {
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60 * 2 * Math.PI - Math.PI;
+          const x0 = t * sc, y0 = sgn * Math.sin(t + Math.PI) * sc;
+          const xr = x0 * Math.cos(ang) - y0 * Math.sin(ang);
+          const yr = x0 * Math.sin(ang) + y0 * Math.cos(ang);
+          if (i === 0) ctx.moveTo(cx + xr, cy - yr); else ctx.lineTo(cx + xr, cy - yr);
+        }
+        ctx.stroke();
+      });
+    }
+  } else if (type === 'circumcircle') {
+    const cx = w/2, cy = h/2, R = h*0.36;
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2*Math.PI); ctx.stroke();
+    const pts = [0.4, 2.2, 5.1].map(a => [cx + R*Math.cos(a), cy - R*Math.sin(a)]);
+    ctx.fillStyle = 'rgba(217, 70, 239, 0.75)';
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 2*Math.PI); ctx.fill();
+  } else if (type === 'fish_ode') {
+    plotCurve(t => 15.625 * (1 - 0.68 * Math.exp(-0.67 * t))**3, 0, 20, 0, 17, '#38bdf8');
+  } else if (type === 'exp_fit') {
+    plotCurve(t => 5.99 * Math.exp(-0.458 * t), 0, 5, 0, 6.5, '#f43f5e');
+    const pts = [[0,6],[1,3.7],[2,2.41],[3,1.49],[4,0.96],[5,0.64]];
+    ctx.fillStyle = '#38bdf8';
+    pts.forEach(([x, y]) => {
+      const px = 30 + x/5*(w-60), py = h - 25 - y/6.5*(h-50);
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, 2*Math.PI); ctx.fill();
+    });
+  }
+}
+
+// ============================================================================
+// 8. EDITOR LOGIC (LINE NUMBERS, TAB, AUTO-SAVE, DOWNLOAD)
+// ============================================================================
+const editor = document.getElementById('codeEditor');
+const lineNums = document.getElementById('lineNumbers');
+
+function updateLineNumbers() {
+  const count = editor.value.split('\n').length;
+  let s = '';
+  for (let i = 1; i <= count; i++) s += i + '\n';
+  lineNums.textContent = s;
+}
+
+function loadEditorForCurrent() {
+  const p = getCurrentProblem();
+  const saved = state.codeMap[p.id];
+  editor.value = saved !== undefined ? saved : p.starterCode;
+  document.getElementById('editorFileName').textContent = `bai${String(p.id).padStart(2, '0')}.m`;
+  document.getElementById('saveIndicator').textContent = saved !== undefined ? 'Đã lưu nháp' : 'Starter Code';
+  updateLineNumbers();
+}
+
+editor.addEventListener('input', () => {
+  updateLineNumbers();
+  const p = getCurrentProblem();
+  state.codeMap[p.id] = editor.value;
+  document.getElementById('saveIndicator').textContent = 'Đã lưu nháp';
+  saveState();
+});
+
+editor.addEventListener('scroll', () => {
+  lineNums.scrollTop = editor.scrollTop;
+});
+
+editor.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const start = editor.selectionStart, end = editor.selectionEnd;
+    editor.value = editor.value.substring(0, start) + '    ' + editor.value.substring(end);
+    editor.selectionStart = editor.selectionEnd = start + 4;
+    editor.dispatchEvent(new Event('input'));
+  }
+});
+
+function resetStarterCode() {
+  const p = getCurrentProblem();
+  showConfirm('Reset code bài hiện tại?', 'Code bạn đã viết cho bài này sẽ bị thay thế bằng Starter Code ban đầu.', () => {
+    editor.value = p.starterCode;
+    delete state.codeMap[p.id];
+    saveState();
+    updateLineNumbers();
+    resetConsole();
+    showToast('Đã khôi phục Starter Code');
+  });
+}
+
+function downloadMFile() {
+  const p = getCurrentProblem();
+  const blob = new Blob([editor.value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bai${String(p.id).padStart(2, '0')}.m`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function copySolution() {
+  const p = getCurrentProblem();
+  const ta = document.createElement('textarea');
+  ta.value = p.solution;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('Đã copy lời giải chuẩn vào clipboard!');
+}
+
+function insertToEditor(snippet) {
+  const start = editor.selectionStart, end = editor.selectionEnd;
+  editor.value = editor.value.substring(0, start) + snippet + editor.value.substring(end);
+  editor.selectionStart = editor.selectionEnd = start + snippet.length;
+  editor.dispatchEvent(new Event('input'));
+  closeModal('cheatModal');
+  editor.focus();
+  showToast('Đã chèn cú pháp vào Editor');
+}
+
+// ============================================================================
+// 9. SMART MATLAB CHECKER (SLIDE GUARD + SYNTAX LINTER + RUBRIC GRADER)
+// ============================================================================
+function stripCommentsAndStrings(code) {
+  return code.split('\n').map(line => {
+    let out = '', inS = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === "'") {
+        const prev = i > 0 ? line[i-1] : '';
+        if (!inS && /[a-zA-Z0-9_\)\]]/.test(prev)) { out += "'"; continue; }
+        inS = !inS;
+        out += "'";
+        continue;
+      }
+      if (ch === '%' && !inS) break;
+      out += inS ? ' ' : ch;
+    }
+    return out;
+  }).join('\n');
+}
+
+function resetConsole() {
+  document.getElementById('scorePill').classList.add('hidden');
+  document.getElementById('consoleOutput').innerHTML = '<p class="text-slate-400">Nhấn <strong class="text-emerald-400">▶ Chạy kiểm tra Code</strong> (hoặc <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono">Ctrl+Enter</kbd>) để kiểm tra hàm cấm ngoài slide, cú pháp MATLAB và chấm điểm theo Rubric.</p>';
+}
+
+function runCodeChecker() {
+  const p = getCurrentProblem();
+  const raw = editor.value;
+  const clean = stripCommentsAndStrings(raw);
+  const out = document.getElementById('consoleOutput');
+  let html = '';
+
+  // 1. SLIDE GUARD: Kiểm tra hàm cấm
+  const bannedFound = [];
+  Object.keys(BANNED_FUNCTIONS).forEach(fn => {
+    const re = new RegExp(`\\b${fn}\\b`, 'g');
+    if (re.test(clean)) bannedFound.push({ fn, alt: BANNED_FUNCTIONS[fn] });
+  });
+
+  if (bannedFound.length > 0) {
+    html += `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200 space-y-1">
+      <div class="font-extrabold text-rose-400">⛔ VI PHẠM SLIDE GUARD — Phát hiện hàm ngoài Slide!</div>
+      ${bannedFound.map(b => `<div>• Cấm dùng <code class="font-mono text-rose-300 font-bold">${b.fn}</code> → Gợi ý thay thế: ${fmtInline(b.alt)}</div>`).join('')}
+    </div>`;
+  } else {
+    html += `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 font-semibold">✓ Slide Guard: Hợp lệ (100% không dùng hàm cấm ngoài slide)</div>`;
+  }
+
+  // 2. SYNTAX LINTER
+  const lintErrors = [];
+  // Kiểm tra cân bằng ngoặc (), []
+  let pBal = 0, bBal = 0;
+  for (const ch of clean) {
+    if (ch === '(') pBal++; else if (ch === ')') pBal--;
+    if (ch === '[') bBal++; else if (ch === ']') bBal--;
+  }
+  if (pBal !== 0) lintErrors.push('Thiếu hoặc thừa dấu ngoặc tròn `(` `)`.');
+  if (bBal !== 0) lintErrors.push('Thiếu hoặc thừa dấu ngoặc vuông `[` `]`.');
+
+  // Kiểm tra cân bằng khối if/for/while/switch với end
+  const openers = (clean.match(/\b(if|for|while|switch)\b/g) || []).length;
+  const ends = (clean.match(/\bend\b/g) || []).length;
+  const funcs = (clean.match(/\bfunction\b/g) || []).length;
+  if (ends < openers) lintErrors.push(`Thiếu từ khóa \`end\` (có ${openers} khối lệnh if/for/while/switch nhưng chỉ có ${ends} từ khóa end).`);
+
+  // Kiểm tra lệnh đặt trước dòng function đầu tiên
+  const firstNonEmpty = raw.split('\n').map(l => l.trim()).find(l => l && !l.startsWith('%'));
+  if (funcs > 0 && firstNonEmpty && !firstNonEmpty.startsWith('function')) {
+    lintErrors.push('Lỗi Chương 4: Không được đặt câu lệnh (như `clc`, `clear`) trước từ khóa `function` đầu tiên.');
+  }
+
+  // Kiểm tra quad/quadl thiếu phép toán từng phần tử
+  if (/\b(quad|quadl)\s*\(/.test(clean) && /\^|\*|\//.test(clean) && !/(\.\^|\.\*|\.\/)/.test(clean)) {
+    lintErrors.push('Cảnh báo Chương 9: Hàm truyền vào `quad`/`quadl` thường bắt buộc dùng phép toán từng phần tử (`.*`, `.^`, `./`).');
+  }
+
+  // Kiểm tra ode45 thiếu 2 biến
+  if (/\bode(45|23|113|15s|23s|23t|23tb)\s*\(/.test(clean) && /@\s*\(\s*\w+\s*\)/.test(clean) && !/@\s*\(\s*\w+\s*,\s*\w+\s*\)/.test(clean)) {
+    lintErrors.push('Lỗi Chương 9: Hàm vế phải truyền cho `ode45` bắt buộc phải là hàm 2 biến `@(t, y)`.');
+  }
+
+  if (lintErrors.length > 0) {
+    html += `<div class="p-2.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 space-y-1">
+      <div class="font-extrabold text-amber-400">⚠ Cảnh báo Cú pháp MATLAB (${lintErrors.length})</div>
+      ${lintErrors.map(e => `<div>• ${fmtInline(e)}</div>`).join('')}
+    </div>`;
+  } else {
+    html += `<div class="px-2.5 py-1.5 rounded-lg bg-sky-950/40 border border-sky-500/30 text-sky-300 font-semibold">✓ Cú pháp cơ bản: Không phát hiện lỗi ngoặc hoặc cấu trúc khối</div>`;
+  }
+
+  // 3. RUBRIC GRADER
+  let score = 0, totalW = 0;
+  const rubRows = p.rubric.map(r => {
+    totalW += r.weight;
+    const ok = r.checkFn ? r.checkFn(clean, raw) : r.regex.test(raw);
+    if (ok) score += r.weight;
+    return `<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800/70 last:border-0">
+      <span class="${ok ? 'text-emerald-300' : 'text-rose-300'}">${ok ? '✓' : '✕'} ${esc(r.label)}</span>
+      <span class="font-mono font-bold ${ok ? 'text-emerald-400' : 'text-slate-500'}">${ok ? r.weight : 0}/${r.weight}</span>
+    </div>`;
+  }).join('');
+
+  const pct = totalW ? Math.round((score / totalW) * 100) : 0;
+  const passed = pct >= 80 && bannedFound.length === 0 && lintErrors.length === 0;
+
+  state.scoresMap[p.id] = pct;
+  if (passed) state.passedMap[p.id] = true;
+  saveState();
+  renderProblemList();
+  renderMiddlePane();
+
+  const pill = document.getElementById('scorePill');
+  pill.classList.remove('hidden');
+  pill.textContent = `${pct}/100 điểm ${passed ? '— ĐẠT ✓' : '— CHƯA ĐẠT'}`;
+  pill.className = passed
+    ? 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white'
+    : 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500 text-slate-950';
+
+  html += `<div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+    <div class="font-bold text-slate-200 mb-1">Chi tiết Rubric chấm điểm (${pct}/100):</div>
+    ${rubRows}
+  </div>`;
+
+  out.innerHTML = html;
+}
+
+function toggleManualPass() {
+  const p = getCurrentProblem();
+  if (state.passedMap[p.id]) {
+    delete state.passedMap[p.id];
+    showToast('Đã bỏ đánh dấu hoàn thành');
+  } else {
+    state.passedMap[p.id] = true;
+    showToast('Đã tự đánh dấu Hoàn thành bài ' + p.id);
+  }
+  saveState();
+  renderProblemList();
+  renderMiddlePane();
+}
+
+function toggleStar() {
+  const p = getCurrentProblem();
+  if (state.starredMap[p.id]) delete state.starredMap[p.id];
+  else state.starredMap[p.id] = true;
+  saveState();
+  renderProblemList();
+  renderMiddlePane();
+}
+
+// ============================================================================
+// 10. MODALS: CHEAT SHEET, DIFF, STATS, EXAM
+// ============================================================================
+function openModal(id) {
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'cheatModal') renderCheatSheet();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+function showConfirm(title, msg, onOk) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmOk').onclick = () => {
+    closeModal('confirmModal');
+    if (onOk) onOk();
+  };
+  openModal('confirmModal');
+}
+
+function switchCheatTab(t) {
+  cheatTab = t;
+  document.getElementById('cheatTabAllow').className = t === 'allow'
+    ? 'px-3 py-2 text-xs font-bold border-b-2 border-emerald-500 text-emerald-600 dark:text-emerald-400'
+    : 'px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500';
+  document.getElementById('cheatTabBan').className = t === 'ban'
+    ? 'px-3 py-2 text-xs font-bold border-b-2 border-rose-500 text-rose-600 dark:text-rose-400'
+    : 'px-3 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500';
+  renderCheatSheet();
+}
+
+function renderCheatSheet() {
+  const q = (document.getElementById('cheatSearch').value || '').trim().toLowerCase();
+  const body = document.getElementById('cheatBody');
+
+  if (cheatTab === 'allow') {
+    body.innerHTML = CHEAT_ALLOW.map(sec => {
+      const rows = sec.items.filter(([fn, ds]) => !q || sec.ch.toLowerCase().includes(q) || fn.toLowerCase().includes(q) || ds.toLowerCase().includes(q));
+      if (!rows.length) return '';
+      return `<div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">${sec.ch}</h3>
+        <div class="space-y-1.5">
+          ${rows.map(([fn, ds]) => `
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <code class="font-mono font-bold text-indigo-600 dark:text-indigo-300">${esc(fn)}</code>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">${esc(ds)}</div>
+              </div>
+              <button onclick="insertToEditor('${esc(fn).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold shrink-0">+ Chèn</button>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }).join('') || '<p class="text-xs text-slate-500 text-center py-6">Không tìm thấy hàm phù hợp.</p>';
+  } else {
+    const rows = Object.entries(BANNED_FUNCTIONS).filter(([fn, alt]) => !q || fn.toLowerCase().includes(q) || alt.toLowerCase().includes(q));
+    body.innerHTML = `<div class="space-y-1.5">
+      ${rows.map(([fn, alt]) => `
+        <div class="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+          <code class="font-mono font-bold text-rose-600 dark:text-rose-400">⛔ ${fn}</code>
+          <span class="text-slate-700 dark:text-slate-300">${fmtInline(alt)}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+}
+
+function openDiffModal() {
+  const p = getCurrentProblem();
+  document.getElementById('diffBody').innerHTML = `
+    <div>
+      <div class="text-xs font-extrabold text-sky-500 mb-2">Code của bạn (Bài ${p.id})</div>
+      <pre class="ml-pre"><code>${highlightMatlab(editor.value || '% Chưa viết code')}</code></pre>
+    </div>
+    <div>
+      <div class="text-xs font-extrabold text-emerald-500 mb-2">Lời giải chuẩn Slide</div>
+      <pre class="ml-pre"><code>${highlightMatlab(p.solution)}</code></pre>
+    </div>
+  `;
+  openModal('diffModal');
+}
+
+function openStatsModal() {
+  const total = PROBLEMS.length;
+  const passed = Object.keys(state.passedMap).length;
+  const starred = Object.keys(state.starredMap).length;
+  const pct = Math.round(passed / total * 100);
+
+  const diffs = [['medium', 'Trung bình', 'bg-sky-500'], ['advanced', 'Nâng cao', 'bg-amber-500'], ['superhard', 'Siêu khó', 'bg-rose-500']];
+  const chs = ['Ch 2', 'Ch 3', 'Ch 4', 'Ch 5', 'Ch 7', 'Ch 8', 'Ch 9', 'Ch 10'];
+
+  const diffHtml = diffs.map(([k, lb, col]) => {
+    const arr = PROBLEMS.filter(p => p.difficulty === k);
+    const dn = arr.filter(p => state.passedMap[p.id]).length;
+    const w = Math.round(dn / arr.length * 100);
+    return `<div>
+      <div class="flex justify-between text-xs font-bold mb-1"><span>${lb}</span><span>${dn}/${arr.length} (${w}%)</span></div>
+      <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${col}" style="width:${w}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const chHtml = chs.map(c => {
+    const arr = PROBLEMS.filter(p => p.chapter === c);
+    const dn = arr.filter(p => state.passedMap[p.id]).length;
+    const w = Math.round(dn / arr.length * 100);
+    return `<div>
+      <div class="flex justify-between text-xs font-semibold mb-1"><span>${c}</span><span>${dn}/${arr.length}</span></div>
+      <div class="h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-500" style="width:${w}%"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('statsBody').innerHTML = `
+    <div class="grid grid-cols-3 gap-3 text-center">
+      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20">
+        <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${passed}/${total}</div>
+        <div class="text-xs font-semibold text-slate-500">Hoàn thành (${pct}%)</div>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20">
+        <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">${starred}</div>
+        <div class="text-xs font-semibold text-slate-500">Đánh dấu ôn lại ★</div>
+      </div>
+      <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20">
+        <div class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">${Object.keys(state.codeMap).length}</div>
+        <div class="text-xs font-semibold text-slate-500">Bài đã lưu nháp</div>
+      </div>
+    </div>
+    <div class="space-y-2.5"><h3 class="text-xs font-extrabold uppercase text-slate-500">Theo Mức độ</h3>${diffHtml}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><h3 class="col-span-full text-xs font-extrabold uppercase text-slate-500">Theo Chương</h3>${chHtml}</div>
+  `;
+  openModal('statsModal');
+}
+
+// Export / Import
+function exportAllJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'matlab_codelab_50_backup.json';
+  a.click();
+}
+
+function exportAllM() {
+  const content = PROBLEMS.map(p => {
+    const c = state.codeMap[p.id];
+    if (!c) return '';
+    return `%% ================= BAI ${p.id}: ${p.title} (${p.chapter}) =================\n${c}\n\n`;
+  }).join('');
+  if (!content) { showToast('Chưa có code nào được lưu để xuất!'); return; }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tong_hop_code_matlab.m';
+  a.click();
+}
+
+function importAllJson(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const parsed = JSON.parse(rd.result);
+      state = { ...state, ...parsed };
+      saveState();
+      applyTheme();
+      selectProblem(state.currentId);
+      closeModal('statsModal');
+      showToast('Đã nhập backup thành công!');
+    } catch (e) { showToast('File JSON không hợp lệ!'); }
+  };
+  rd.readAsText(f);
+}
+
+function confirmResetAll() {
+  showConfirm('Xóa toàn bộ tiến độ?', 'Tất cả code nháp, trạng thái đạt và đánh dấu sao sẽ bị xóa vĩnh viễn.', () => {
+    state.codeMap = {}; state.passedMap = {}; state.starredMap = {}; state.scoresMap = {};
+    saveState();
+    selectProblem(1);
+    closeModal('statsModal');
+    showToast('Đã xóa toàn bộ tiến độ');
+  });
+}
+
+// ============================================================================
+// 11. EXAM MODE
+// ============================================================================
+function startExam() {
+  const count = parseInt(document.getElementById('examCount').value, 10);
+  const scope = document.getElementById('examScope').value;
+  const mins = parseInt(document.getElementById('examDuration').value, 10);
+
+  let pool = scope === 'mixed' ? [...PROBLEMS] : PROBLEMS.filter(p => p.difficulty === scope);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  exam.ids = pool.slice(0, Math.min(count, pool.length)).map(p => p.id);
+  exam.active = true;
+  exam.submitted = false;
+  exam.timeLeft = mins * 60;
+
+  closeModal('examConfigModal');
+  document.getElementById('examBar').classList.remove('hidden');
+  document.getElementById('examBar').classList.add('flex');
+  document.getElementById('btnOpenExam').classList.add('hidden');
+
+  clearInterval(exam.timer);
+  updateExamTimerUI();
+  exam.timer = setInterval(() => {
+    exam.timeLeft--;
+    updateExamTimerUI();
+    if (exam.timeLeft <= 0) submitExam();
+  }, 1000);
+
+  selectProblem(exam.ids[0]);
+  showToast(`Bắt đầu thi thử ${exam.ids.length} bài (${mins} phút)!`);
+}
+
+function updateExamTimerUI() {
+  const m = Math.floor(exam.timeLeft / 60), s = exam.timeLeft % 60;
+  document.getElementById('examTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function confirmSubmitExam() {
+  showConfirm('Nộp bài thi thử?', 'Hệ thống sẽ kết thúc đồng hồ, tổng kết điểm và mở khóa Gợi ý + Lời giải chuẩn.', submitExam);
+}
+
+function submitExam() {
+  clearInterval(exam.timer);
+  exam.submitted = true;
+  exam.active = false;
+  document.getElementById('examBar').classList.add('hidden');
+  document.getElementById('examBar').classList.remove('flex');
+  document.getElementById('btnOpenExam').classList.remove('hidden');
+
+  const avg = Math.round(exam.ids.reduce((acc, id) => acc + (state.scoresMap[id] || 0), 0) / exam.ids.length);
+  const passed = exam.ids.filter(id => state.passedMap[id]).length;
+  renderProblemList();
+  renderMiddlePane();
+  showConfirm('Kết quả Thi Thử Code', `Bạn đạt ${passed}/${exam.ids.length} bài, điểm trung bình Rubric: ${avg}/100. Gợi ý và Lời giải chuẩn đã được mở khóa!`, null);
+}
+
+// ============================================================================
+// 12. LAYOUT & SHORTCUTS
+// ============================================================================
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('hidden', !sidebarOpen);
+}
+
+function toggleExpandEditor() {
+  editorExpanded = !editorExpanded;
+  const mid = document.getElementById('middlePane');
+  const right = document.getElementById('rightPane');
+  if (editorExpanded) {
+    mid.classList.add('hidden');
+    right.classList.remove('lg:col-span-7', 'xl:col-span-7');
+    right.classList.add('lg:col-span-12', 'xl:col-span-12');
+    document.getElementById('btnExpand').textContent = 'Thu nhỏ';
+  } else {
+    mid.classList.remove('hidden');
+    right.classList.remove('lg:col-span-12', 'xl:col-span-12');
+    right.classList.add('lg:col-span-7', 'xl:col-span-7');
+    document.getElementById('btnExpand').textContent = 'Phóng to';
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); runCodeChecker(); }
+  else if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); prevProblem(); }
+  else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); nextProblem(); }
+});
+
+window.onload = function () {
+  loadState();
+  selectProblem(state.currentId || 1);
+};
+</script>
+</body>
+</html>
