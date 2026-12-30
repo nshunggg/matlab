@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UET.MAT1052 — Ôn Thi Cuối Kỳ (Không Máy Tính) | Học kì I, 2026–2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. EDITORIAL SCHOLARLY PAPER — DESIGN TOKENS (LIGHT & MIDNIGHT ESPRESSO)
+       ========================================================================= */
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #FAF8F4;
+      --bg-subtle: #EFECE4;
+      --border-warm: #E5E0D5;
+      --ink-main: #1F2421;
+      --ink-muted: #57534E;
+
+      --emerald: #0F5132;
+      --emerald-pill: #E6F4EA;
+      --emerald-border: #BFE0CA;
+
+      --gold: #9A6700;
+      --gold-soft: #FDF7E7;
+      --gold-border: #EAD6A4;
+
+      --wine: #881337;
+      --wine-soft: #FCEEF2;
+      --wine-border: #F0C6D2;
+
+      --code-bg: #1B1917;
+      --code-ink: #F3EFE6;
+      --watermark: rgba(15, 81, 50, 0.08);
+      --fig-bg: #FAF8F4;
+      --font-scale: 100%;
+    }
+
+    html.dark {
+      --bg-paper: #161412;
+      --bg-card: #211E1B;
+      --bg-card-alt: #282420;
+      --bg-subtle: #302B26;
+      --border-warm: #332E29;
+      --ink-main: #EAE5DC;
+      --ink-muted: #A8A095;
+
+      --emerald: #4ADE80;
+      --emerald-pill: rgba(74, 222, 128, 0.14);
+      --emerald-border: rgba(110, 231, 183, 0.30);
+
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.13);
+      --gold-border: rgba(251, 191, 36, 0.30);
+
+      --wine: #FDA4AF;
+      --wine-soft: rgba(253, 164, 175, 0.13);
+      --wine-border: rgba(253, 164, 175, 0.30);
+
+      --code-bg: #100E0C;
+      --code-ink: #EAE5DC;
+      --watermark: rgba(74, 222, 128, 0.08);
+      --fig-bg: #1B1815;
+    }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-serif-editorial { font-family: 'Lora', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================================================
+       2. PURE HTML/CSS MATH TYPOGRAPHY (NO MATHJAX/KATEX)
+       ========================================================================= */
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-warm);
+      border-left: 3.5px solid var(--emerald);
+      border-radius: 0.7rem;
+      padding: 0.85rem 1.15rem;
+      margin: 0.85rem 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--ink-main);
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      display: block;
+      padding: 0 0.34rem 0.14rem 0.34rem;
+      border-bottom: 1.35px solid var(--ink-main);
+      text-align: center;
+      width: 100%;
+    }
+    .frac .den {
+      display: block;
+      padding: 0.14rem 0.34rem 0 0.34rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .sqrt { display: inline-flex; align-items: center; vertical-align: middle; }
+    .sqrt-rad {
+      border-top: 1.3px solid var(--ink-main);
+      padding: 0.04rem 0.24rem 0 0.16rem;
+      margin-left: 0.04rem;
+    }
+
+    /* =========================================================================
+       3. CARDS, CALLOUTS, TABLES, RIBBON & FIGURES
+       ========================================================================= */
+    .scholar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(31, 36, 33, 0.04);
+    }
+
+    .callout-emerald {
+      background: var(--emerald-pill);
+      border: 1px solid var(--emerald-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+    }
+    .callout-gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+    }
+    .callout-wine {
+      background: var(--wine-soft);
+      border: 1px solid var(--wine-border);
+      border-left: 4px solid var(--wine);
+      border-radius: 10px;
+    }
+
+    .tool-tab, .week-pill {
+      color: var(--ink-muted);
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tool-tab:hover, .week-pill:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+    .tool-tab.active, .week-pill.active {
+      background: var(--emerald-pill);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .subnav-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .subnav-pill:hover { border-color: var(--emerald); color: var(--emerald); }
+    .subnav-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    html.dark .subnav-pill.active { color: #161412; }
+
+    .scholar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .scholar-table th, .scholar-table td {
+      border: 1px solid var(--border-warm);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .scholar-table th {
+      background: var(--bg-card-alt);
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .figure-box {
+      background: var(--fig-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 0.9rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .figure-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .figure-caption {
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .figure-caption strong { font-family: 'Lora', Georgia, serif; color: var(--emerald); }
+
+    /* Lightweight Python Syntax Highlighting */
+    .py-kw { color: #C084FC; font-weight: 600; }
+    .py-fn { color: #60A5FA; }
+    .py-str { color: #86EFAC; }
+    .py-num { color: #FBBF24; }
+    .py-cm { color: #94A3B8; font-style: italic; }
+
+    [data-anchor] { scroll-margin-top: 142px; }
+
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(15, 81, 50, 0.35); border-color: var(--emerald); }
+      70% { box-shadow: 0 0 0 10px rgba(15, 81, 50, 0); border-color: var(--emerald); }
+      100% { box-shadow: 0 1px 3px rgba(31, 36, 33, 0.04); border-color: var(--border-warm); }
+    }
+    .jump-highlight { animation: highlightPulse 1.5s ease-out; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold shadow-xl" style="background: var(--ink-main); color: var(--bg-paper);">
+    <span id="toast-msg">Đã sao chép!</span>
+  </div>
+
+  <!-- =========================================================================
+       STICKY TOP MASTHEAD (2 TIERS)
+       ========================================================================= -->
+  <header class="sticky top-0 z-[100] border-b backdrop-blur-md" style="background: color-mix(in srgb, var(--bg-paper) 95%, transparent); border-color: var(--border-warm);">
+    <!-- Tier 1: Brand + 4 Main Tool Tabs + Utilities -->
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+      <button type="button" id="brand-btn" class="flex items-center gap-2.5 text-left">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-serif-editorial text-lg font-bold text-white" style="background: var(--emerald);">Σ</span>
+        <div class="leading-tight">
+          <div class="font-serif-editorial text-sm font-bold tracking-tight sm:text-base" style="color: var(--ink-main);">UET.MAT1052</div>
+          <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">ÔN THI CUỐI KỲ (KHÔNG MÁY TÍNH)</div>
+        </div>
+      </button>
+
+      <nav class="no-scrollbar flex items-center gap-1 overflow-x-auto" aria-label="Công cụ ôn thi">
+        <button type="button" data-mode="rules" class="tool-tab px-2.5 py-1.5 text-xs font-semibold">Quy chế</button>
+        <button type="button" data-mode="formulas" class="tool-tab px-2.5 py-1.5 text-xs font-semibold">Công thức</button>
+        <button type="button" data-mode="solutions" class="tool-tab px-2.5 py-1.5 text-xs font-semibold">Giải bài mẫu (47)</button>
+        <button type="button" data-mode="pydict" class="tool-tab px-2.5 py-1.5 text-xs font-semibold">Python Ý e</button>
+        <button type="button" data-mode="quiz" class="tool-tab px-2.5 py-1.5 text-xs font-semibold">Trắc nghiệm</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="search-btn" class="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition hover:opacity-85" style="background: var(--bg-card); border-color: var(--border-warm); color: var(--ink-muted);" title="Tìm kiếm nhanh (Ctrl+K)">
+          <span>🔍</span>
+          <span class="font-mono-code text-[11px] font-semibold" style="color: var(--ink-main);">Ctrl+K</span>
+        </button>
+
+        <div class="flex items-center overflow-hidden rounded-lg border" style="background: var(--bg-card); border-color: var(--border-warm);">
+          <button type="button" id="font-dec" class="px-2 py-1.5 font-mono-code text-xs font-semibold hover:opacity-75" title="Giảm cỡ chữ">A−</button>
+          <span class="h-4 w-px" style="background: var(--border-warm);"></span>
+          <button type="button" id="font-inc" class="px-2 py-1.5 font-mono-code text-xs font-semibold hover:opacity-75" title="Tăng cỡ chữ">A+</button>
+        </div>
+
+        <button type="button" id="theme-btn" class="flex h-8 w-8 items-center justify-center rounded-lg border text-sm transition hover:opacity-85" style="background: var(--bg-card); border-color: var(--border-warm);" title="Chuyển Light / Dark Mode">🌗</button>
+
+        <div class="flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono-code text-xs font-bold" style="background: var(--bg-card); border-color: var(--border-warm); color: var(--emerald);" title="Tiến độ ôn tập 15 tuần">
+          <span id="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: 15-Week Grouped Ribbon -->
+    <div class="border-t" style="border-color: var(--border-warm);">
+      <nav id="week-ribbon" class="no-scrollbar mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-1.5 sm:px-6" aria-label="15 Tuần ôn thi"></nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="mx-auto max-w-4xl px-4 pt-6 pb-20 sm:px-6">
+    <div id="app-root"></div>
+  </main>
+
+  <!-- =========================================================================
+       CTRL+K QUICK SEARCH MODAL
+       ========================================================================= -->
+  <div id="search-modal" class="fixed inset-0 z-[110] hidden items-start justify-center bg-black/50 px-4 pt-20 backdrop-blur-[2px]">
+    <div class="scholar-card w-full max-w-xl overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 border-b px-4 py-3" style="border-color: var(--border-warm);">
+        <span class="text-sm">🔍</span>
+        <input id="search-input" type="text" placeholder="Tìm tuần (T12), công thức (RSE, Bayes, OR), hàm Python (sf, ddof, crosstab, argmin)..." class="w-full bg-transparent text-sm focus:outline-none" style="color: var(--ink-main);" />
+        <button type="button" id="search-close" class="font-mono-code rounded border px-1.5 py-0.5 text-[10px]" style="border-color: var(--border-warm); color: var(--ink-muted);">ESC</button>
+      </div>
+      <div id="search-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PURE HTML MATH HELPERS, SYNTAX HIGHLIGHT & COPY UTILITIES
+    // =========================================================================
+    const F = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    const SQ = (expr) => `<span class="sqrt"><span>√</span><span class="sqrt-rad">${expr}</span></span>`;
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightPy(code) {
+      let s = esc(code);
+      s = s.replace(/(#.*)$/gm, '<span class="py-cm">$1</span>');
+      s = s.replace(/(&quot;[^&]*?&quot;|"[^"]*?"|'[^']*?')/g, '<span class="py-str">$1</span>');
+      s = s.replace(/\b(def|return|for|in|if|else|import|from|as|print|sum|min|max)\b/g, '<span class="py-kw">$1</span>');
+      s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="py-num">$1</span>');
+      return s;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toast-msg');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2000);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép mã Python!');
+      } catch {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    const CODE_STORE = {};
+    let codeSeq = 0;
+
+    function renderPyCard(item) {
+      const id = 'py_' + (++codeSeq);
+      CODE_STORE[id] = item.code;
+      return `
+        <div class="rounded-xl border overflow-hidden" style="border-color: var(--border-warm); background: var(--bg-card-alt);">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2" style="background: var(--bg-subtle); border-color: var(--border-warm);">
+            <span class="font-mono-code text-xs font-semibold" style="color: var(--ink-main);">${esc(item.title)}</span>
+            <button type="button" data-copy-id="${id}" class="rounded-md border px-2.5 py-1 text-[11px] font-semibold transition hover:opacity-80" style="background: var(--bg-card); border-color: var(--border-warm); color: var(--emerald);">Sao chép</button>
+          </div>
+          <pre class="font-mono-code overflow-x-auto p-3.5 text-xs leading-relaxed" style="background: var(--code-bg); color: var(--code-ink);"><code>${highlightPy(item.code)}</code></pre>
+          <div class="p-3.5 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--emerald);">Giải thích từng dòng</div>
+            <ul class="space-y-1.5 text-xs">
+              ${item.lines.map(l => `
+                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+                  <code class="font-mono-code shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold" style="background: var(--bg-subtle); color: var(--ink-main);">${esc(l[0])}</code>
+                  <span style="color: var(--ink-muted);">${l[1]}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <div class="callout-emerald p-2.5 text-xs">
+              <strong style="color: var(--emerald);">Công dụng &amp; Kết quả trả về:</strong> ${item.result}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. INLINE SVG DIAGRAMS (ADAPTIVE TO LIGHT & DARK MODE)
+    // =========================================================================
+    function getSVG(key, label, caption) {
+      const map = {
+        t3_axis: `
+          <svg viewBox="0 0 560 140" width="560" height="140" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(20,10)">
+              <line x1="30" y1="100" x2="210" y2="100" stroke="var(--ink-muted)" stroke-width="1.3"/>
+              <line x1="30" y1="100" x2="30" y2="15" stroke="var(--ink-muted)" stroke-width="1.3"/>
+              <rect x="60" y="25" width="42" height="75" fill="var(--emerald)" opacity="0.7"/>
+              <rect x="128" y="22" width="42" height="78" fill="var(--emerald)"/>
+              <text x="120" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Đáy = 0 (Tỷ số 102/98)</text>
+            </g>
+            <g transform="translate(310,10)">
+              <line x1="30" y1="100" x2="210" y2="100" stroke="var(--ink-muted)" stroke-width="1.3"/>
+              <line x1="30" y1="100" x2="30" y2="15" stroke="var(--ink-muted)" stroke-width="1.3"/>
+              <rect x="60" y="85" width="42" height="15" fill="var(--wine)" opacity="0.7"/>
+              <rect x="128" y="25" width="42" height="75" fill="var(--wine)"/>
+              <text x="120" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wine)">Cắt đáy = 97 (Phóng đại 5×)</text>
+            </g>
+          </svg>`,
+        t4_ols: `
+          <svg viewBox="0 0 540 135" width="540" height="135" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="112" x2="500" y2="112" stroke="var(--ink-muted)" stroke-width="1.2"/>
+            <line x1="40" y1="112" x2="40" y2="15" stroke="var(--ink-muted)" stroke-width="1.2"/>
+            <line x1="65" y1="98" x2="475" y2="25" stroke="var(--emerald)" stroke-width="2.3"/>
+            <line x1="210" y1="72" x2="210" y2="45" stroke="var(--wine)" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="210" cy="45" r="4.5" fill="var(--wine)"/>
+            <line x1="350" y1="47" x2="350" y2="74" stroke="var(--wine)" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="350" cy="74" r="4.5" fill="var(--wine)"/>
+            <circle cx="110" cy="92" r="4" fill="var(--emerald)"/>
+            <circle cx="440" cy="31" r="4" fill="var(--emerald)"/>
+            <text x="222" y="58" font-size="11" font-weight="700" fill="var(--wine)">e_i = y_i − ŷ_i</text>
+            <text x="390" y="22" font-size="11" font-weight="700" fill="var(--emerald)">ŷ = b0 + b1·x</text>
+          </svg>`,
+        t5_bayes: `
+          <svg viewBox="0 0 560 130" width="560" height="130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="45" cy="65" r="6" fill="var(--emerald)"/>
+            <line x1="51" y1="62" x2="180" y2="28" stroke="var(--emerald)" stroke-width="1.6"/>
+            <line x1="51" y1="65" x2="180" y2="65" stroke="var(--gold)" stroke-width="1.6"/>
+            <line x1="51" y1="68" x2="180" y2="102" stroke="var(--wine)" stroke-width="1.6"/>
+            <text x="225" y="32" font-size="11" font-weight="700" fill="var(--emerald)">Nguồn A: P(A)·P(F|A)</text>
+            <text x="225" y="69" font-size="11" font-weight="700" fill="var(--gold)">Nguồn B: P(B)·P(F|B)</text>
+            <text x="225" y="106" font-size="11" font-weight="700" fill="var(--wine)">Nguồn C: P(C)·P(F|C)</text>
+            <rect x="395" y="38" width="150" height="52" rx="8" fill="var(--emerald-pill)" stroke="var(--emerald)"/>
+            <text x="470" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">P(A|F) = Nhánh A</text>
+            <text x="470" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink-main)">chia Tổng 3 nhánh</text>
+          </svg>`,
+        t7_clt: `
+          <svg viewBox="0 0 560 135" width="560" height="135" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 105 C115 105, 170 85, 220 35 C255 12, 305 12, 340 35 C390 85, 445 105, 520 105 Z" fill="var(--emerald-pill)" stroke="var(--emerald)" stroke-width="2"/>
+            <line x1="280" y1="18" x2="280" y2="105" stroke="var(--emerald)" stroke-dasharray="3 3"/>
+            <line x1="30" y1="105" x2="530" y2="105" stroke="var(--ink-muted)"/>
+            <text x="280" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--emerald)">M_n ≈ N(μ, σ²/n)</text>
+            <text x="280" y="124" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">CLT: chuẩn hóa Z = (M_n − μ)/(σ/√n) | Chebyshev: cận trên σ²/(n·h²)</text>
+          </svg>`,
+        t11_err: `
+          <svg viewBox="0 0 560 115" width="560" height="115" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="12" width="480" height="90" rx="8" fill="var(--bg-card)" stroke="var(--border-warm)"/>
+            <line x1="40" y1="42" x2="520" y2="42" stroke="var(--border-warm)"/>
+            <line x1="40" y1="72" x2="520" y2="72" stroke="var(--border-warm)"/>
+            <line x1="180" y1="12" x2="180" y2="102" stroke="var(--border-warm)"/>
+            <line x1="350" y1="12" x2="350" y2="102" stroke="var(--border-warm)"/>
+            <text x="110" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Thực tế \\ Quyết định</text>
+            <text x="265" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-main)">Báo động (Bác bỏ H0)</text>
+            <text x="435" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-main)">Không báo động</text>
+            <text x="110" y="61" text-anchor="middle" font-size="11" fill="var(--ink-main)">Bình thường (H0)</text>
+            <text x="265" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wine)">Sai lầm Loại I (α / FP)</text>
+            <text x="435" y="61" text-anchor="middle" font-size="11" fill="var(--emerald)">Đúng (1 − α)</text>
+            <text x="110" y="91" text-anchor="middle" font-size="11" fill="var(--ink-main)">Có lỗi (H_A)</text>
+            <text x="265" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Lực kiểm định (1 − β)</text>
+            <text x="435" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="var(--gold)">Sai lầm Loại II (β / FN)</text>
+          </svg>`,
+        t12_po: `
+          <svg viewBox="0 0 560 110" width="560" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="12" width="480" height="84" rx="8" fill="var(--bg-card)" stroke="var(--border-warm)"/>
+            <line x1="40" y1="40" x2="520" y2="40" stroke="var(--border-warm)"/>
+            <line x1="40" y1="68" x2="520" y2="68" stroke="var(--border-warm)"/>
+            <line x1="160" y1="12" x2="160" y2="96" stroke="var(--border-warm)"/>
+            <line x1="280" y1="12" x2="280" y2="96" stroke="var(--border-warm)"/>
+            <line x1="400" y1="12" x2="400" y2="96" stroke="var(--border-warm)"/>
+            <text x="100" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Cá thể i</text>
+            <text x="220" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Gán Z</text>
+            <text x="340" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Y_i(1)</text>
+            <text x="460" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">Y_i(0)</text>
+            <text x="100" y="58" text-anchor="middle" font-size="11" fill="var(--ink-main)">SV A</text>
+            <text x="220" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">1 (Mới)</text>
+            <text x="340" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">80 (Quan sát)</text>
+            <text x="460" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wine)">70 (Phản thực ?)</text>
+            <text x="100" y="86" text-anchor="middle" font-size="11" fill="var(--ink-main)">SV B</text>
+            <text x="220" y="86" text-anchor="middle" font-size="11" fill="var(--ink-muted)">0 (Cũ)</text>
+            <text x="340" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wine)">76 (Phản thực ?)</text>
+            <text x="460" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">72 (Quan sát)</text>
+          </svg>`,
+        t15_ovf: `
+          <svg viewBox="0 0 580 135" width="580" height="135" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(15,10)">
+              <line x1="25" y1="95" x2="245" y2="95" stroke="var(--ink-muted)"/>
+              <line x1="25" y1="95" x2="25" y2="15" stroke="var(--ink-muted)"/>
+              <path d="M35 35 Q120 75 235 90" fill="none" stroke="var(--emerald)" stroke-width="2"/>
+              <path d="M35 30 Q125 82 155 72 Q195 55 235 16" fill="none" stroke="var(--wine)" stroke-width="2.2"/>
+              <text x="135" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--wine)">Quá khớp: Train giảm, Test tăng vọt</text>
+            </g>
+            <g transform="translate(315,10)">
+              <line x1="25" y1="95" x2="245" y2="95" stroke="var(--ink-muted)"/>
+              <line x1="25" y1="20" x2="245" y2="20" stroke="var(--border-warm)" stroke-dasharray="3 3"/>
+              <path d="M35 92 C100 92, 120 85, 135 58 C150 30, 170 22, 235 22" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>
+              <text x="135" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--emerald)">Sigmoid: p = 1 / (1 + e^−η) ∈ (0, 1)</text>
+            </g>
+          </svg>`
+      };
+      return `
+        <figure class="figure-box">
+          ${map[key] || ''}
+          <figcaption class="figure-caption"><strong>${esc(label)}:</strong> ${esc(caption)}</figcaption>
+        </figure>
+      `;
+    }
+
+    // =========================================================================
+    // 3. COMPLETE 15-WEEK EXAM SYLLABUS DATA (4 PARTS)
+    // =========================================================================
+    const PARTS = [
+      { id: 'P1', name: 'Phần I', sub: 'Dữ liệu & Hồi quy', weeks: ['T01', 'T02', 'T03', 'T04'] },
+      { id: 'P2', name: 'Phần II', sub: 'Xác suất & CLT', weeks: ['T05', 'T06', 'T07', 'T08'] },
+      { id: 'P3', name: 'Phần III', sub: 'CI, Bootstrap & Kiểm định', weeks: ['T09', 'T10', 'T11'] },
+      { id: 'P4', name: 'Phần IV', sub: 'Nhân quả & Mô hình dự đoán', weeks: ['T12', 'T13', 'T14', 'T15'] }
+    ];
+
+    const WEEKS = [
+      {
+        id: 'T01', num: '01', part: 'Phần I: Dữ liệu & Hồi quy',
+        title: 'Câu Hỏi Nghiên Cứu, Dữ Liệu & Khẳng Định',
+        summary: 'Chọn đơn vị quan sát và khung dữ liệu Tidy Data; phân biệt kiểu biến thống kê với kiểu lưu trữ máy tính; phân biệt 5 loại khẳng định thống kê.',
+        topics: [
+          '<strong>Dạng 1 — Đơn vị quan sát & Khung dữ liệu:</strong> Phân biệt một lượt đo với một người tham gia; xác định cột/tổ hợp cột nhận diện duy nhất; tính số hàng bảng gốc vs bảng tóm tắt; so sánh trung bình có trọng số đều theo mức với trung bình gộp trực tiếp.',
+          '<strong>Dạng 2 — Kiểu biến thống kê vs Kiểu lưu trữ:</strong> Phân loại biến phân loại (danh nghĩa / thứ bậc) và biến số (rời rạc / liên tục); phân biệt giá trị <code>0</code> (có đo được) với ô thiếu <code>NaN</code>; đánh giá thiên lệch khi loại bỏ hàng thiếu.',
+          '<strong>Dạng 3 — 5 loại khẳng định thống kê:</strong> Phân biệt khẳng định <em>Mô tả</em>, <em>Khái quát hóa</em> (cần lấy mẫu ngẫu nhiên), <em>Liên hệ</em>, <em>Nhân quả</em> (cần gán ngẫu nhiên) và <em>Dự đoán</em>.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>Trung bình có trọng số: x̄ = ${F('∑ n<sub>i</sub> · x̄<sub>i</sub>', '∑ n<sub>i</sub>')}</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Khi mỗi người có số lượt đo khác nhau ở các mức nhiệt (VD: 5, 5 và 4 lượt → 14 lượt/người), muốn 3 mức có trọng số bằng nhau phải tính trung bình từng mức trước rồi lấy trung bình cộng 3 mức đó.</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 1.1e — Kiểm tra kích thước bảng dữ liệu',
+            code: `df.shape`,
+            lines: [
+              ['df.shape', 'Thuộc tính trả về tuple (số_hàng, số_cột) của DataFrame df (không có ngoặc tròn).']
+            ],
+            result: 'Trả về <code>(560, 5)</code> với 40 người × (5 + 5 + 4) = 560 lượt đo thực có và 5 cột.'
+          },
+          {
+            title: 'Mẫu 1.2e — Kiểm tra kiểu lưu trữ máy tính',
+            code: `df.dtypes`,
+            lines: [
+              ['df.dtypes', 'Liệt kê kiểu dữ liệu lưu trữ trong bộ nhớ (int64, float64, object) của từng cột.']
+            ],
+            result: 'Chỉ cho biết <strong>kiểu lưu trữ máy tính</strong>; vai trò thống kê (như mã người dùng là biến danh nghĩa) phải suy từ mô tả biến.'
+          },
+          {
+            title: 'Mẫu 1.3e — Xem nhanh các hàng đầu tiên',
+            code: `df.head()`,
+            lines: [
+              ['df.head()', 'Hiển thị mặc định 5 hàng đầu tiên của bảng df (hoặc tất cả nếu bảng ít hơn 5 hàng).']
+            ],
+            result: 'Chỉ giúp xem cấu trúc các hàng tóm tắt hiện có; <strong>không</strong> xác định được cơ chế tuyển mẫu hay biến nhiễu bị bỏ sót.'
+          }
+        ],
+        traps: [
+          'Mã người dùng lưu bằng số nguyên (101–104) vẫn là <strong>biến phân loại danh nghĩa</strong>; đổi sang A–D chỉ làm trung bình số học của cột mã không tính được, không đổi tỷ lệ gia hạn.',
+          'Loại bỏ hàng có ô thiếu độ trễ (người có 0 phiên) sẽ bỏ sót nhóm người dùng <strong>không hoạt động</strong>, làm sai lệch số phiên trung bình.',
+          'Bảng khảo sát tự nguyện chỉ hỗ trợ khẳng định <strong>mô tả/liên hệ trên nhóm trả lời</strong>, chưa đủ suy rộng ra toàn trường.'
+        ]
+      },
+
+      {
+        id: 'T02', num: '02', part: 'Phần I: Dữ liệu & Hồi quy',
+        title: 'Tóm Tắt Dữ Liệu',
+        summary: 'Lập bảng tần số 2×2 và chọn đúng mẫu số; tính trung bình, trung vị, phương sai mẫu, IQR; đánh giá tác động của ngoại lai.',
+        topics: [
+          '<strong>Dạng 1 — Bảng tần số & Chọn mẫu số:</strong> Bổ sung tổng hàng, tổng cột, tổng chung; phân biệt tỷ lệ có điều kiện theo hàng P(Được | A) với theo cột P(A | Được); đánh giá tác động khi thay đổi trọng số chương trình.',
+          '<strong>Dạng 2 — Trung tâm & Độ phân tán:</strong> Tính trung bình, trung vị, tổng bình phương độ lệch và phương sai mẫu s² (mẫu số n − 1, ghi đúng đơn vị bình phương); so sánh độ ổn định.',
+          '<strong>Dạng 3 — Ngoại lai (Outlier):</strong> Tính Mean, Median, Range, IQR và hàng rào trên Q₃ + 1.5·IQR trước và sau khi sửa một giá trị cực đoan.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>s<sup>2</sup> = ${F('1', 'n − 1')} ∑ (x<sub>i</sub> − x̄)<sup>2</sup></span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>IQR = Q<sub>3</sub> − Q<sub>1</sub></span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Hàng rào trên = Q<sub>3</sub> + 1.5·IQR</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Nhớ ghi đơn vị của phương sai là bình phương (VD: °C²). Khi tìm giá trị k nhỏ nhất để trung bình 10 số đạt ≥ 8, giải bất phương trình <code>(tổng_9_số + k) / 10 ≥ 8</code>.</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 2.1e — Tính tỷ lệ có điều kiện theo cột từ bảng chéo',
+            code: `t.loc["A", "được"] / t["được"].sum()`,
+            lines: [
+              ['t.loc["A", "được"]', 'Lấy số hồ sơ ở hàng "A" và cột "được".'],
+              ['t["được"].sum()', 'Tính tổng toàn bộ cột "được" (tổng số hồ sơ được học bổng).']
+            ],
+            result: 'Cho <strong>tỷ lệ thuộc chương trình A trong số hồ sơ được học bổng</strong>: P(A | được).'
+          },
+          {
+            title: 'Mẫu 2.2e — Phương sai mẫu theo từng nhóm',
+            code: `df.groupby("may")["nhiet_do"].var(ddof=1)`,
+            lines: [
+              ['df.groupby("may")', 'Chia bảng dạng dài thành từng nhóm theo mã máy.'],
+              ['["nhiet_do"].var(ddof=1)', 'Tính phương sai mẫu của cột nhiệt độ với mẫu số n − 1 (ddof=1; với 5 lần đo mẫu số là 4).']
+            ],
+            result: 'Trả về <strong>phương sai mẫu</strong> riêng của từng máy (mẫu số 4 ở mỗi máy).'
+          },
+          {
+            title: 'Mẫu 2.3e — So sánh độ bền vững của trung vị và trung bình',
+            code: `y = x.copy()\ny[-1] = 30\nprint(np.median(y)-np.median(x), y.mean()-x.mean())`,
+            lines: [
+              ['y = x.copy()', 'Tạo bản sao độc lập của mảng x để không làm thay đổi mảng gốc.'],
+              ['y[-1] = 30', 'Thay phần tử cuối cùng (9) thành ngoại lai 30.'],
+              ['print(...)', 'In ra lần lượt hiệu trung vị và hiệu trung bình (sau trừ trước).']
+            ],
+            result: 'In ra <code>0.0</code> và <code>2.1</code> giây: trung vị không đổi còn trung bình tăng thêm (30 − 9)/10 = 2.1.'
+          }
+        ],
+        traps: [
+          'Đổi mẫu số từ tổng hàng sang tổng cột làm đổi hoàn toàn câu hỏi xác suất có điều kiện.',
+          'Với cỡ mẫu nhỏ (5 điểm mỗi nhóm), nên dùng <strong>hai biểu đồ điểm chung thang đo</strong> thay vì biểu đồ cột trung bình hoặc biểu đồ tròn.',
+          'Trung vị và IQR có thể cùng giữ nguyên dù giá trị lớn nhất tăng vọt làm trung bình tăng mạnh.'
+        ]
+      },
+
+      {
+        id: 'T03', num: '03', part: 'Phần I: Dữ liệu & Hồi quy',
+        title: 'Thiết Kế, Diễn Giải Biểu Đồ & Điều Kiện Hóa',
+        summary: 'Đánh giá tác hại của cắt trục tung; trực quan hóa đa biến; lọc, nhóm, tính tỷ lệ có điều kiện và nhận diện Nghịch lý Simpson.',
+        topics: [
+          '<strong>Dạng 1 — Biểu đồ cột & Cắt trục tung:</strong> Tính % tăng thực tế vs tỷ số chiều cao phần cột nhìn thấy khi trục tung bắt đầu tại h &gt; 0; tìm h để phóng đại gấp k lần; viết đặc tả biểu đồ cột chuẩn.',
+          '<strong>Dạng 2 — Biểu đồ phân tán nhiều biến:</strong> Đặc tả trục, đơn vị, ký hiệu nhóm, chú giải; tính tọa độ trung bình từng nhóm và nêu thông tin bị mất nếu bỏ các điểm cá thể.',
+          '<strong>Dạng 3 — Điều kiện hóa & Nghịch lý Simpson:</strong> Khôi phục dữ liệu tầng bổ sung (ngoài miền Bắc); so sánh tỷ lệ theo từng vùng vs toàn bộ; thiết kế biểu đồ cột so sánh đúng mẫu số.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>Tỷ số nhìn thấy = ${F('y<sub>2</sub> − h', 'y<sub>1</sub> − h')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>% tăng thực = ${F('y<sub>2</sub> − y<sub>1</sub>', 'y<sub>1</sub>')} × 100%</span>
+          </div>
+          ${getSVG('t3_axis', 'Hình 3.1', 'So sánh biểu đồ cột đáy 0 (trung thực) và cắt đáy tại 97 (phóng đại 5 lần).')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 3.1e — Biểu đồ cột bị cắt trục tung',
+            code: `plt.bar([1, 2], [98, 102])\nplt.ylim(97, 103)`,
+            lines: [
+              ['plt.bar([1, 2], [98, 102])', 'Vẽ 2 cột tại x = 1, 2 với chiều cao thực 98 và 102.'],
+              ['plt.ylim(97, 103)', 'Giới hạn trục tung từ 97 đến 103 làm cắt mất phần đáy từ 0 đến 97.']
+            ],
+            result: 'Phần cột nhìn thấy chỉ cao <code>1</code> và <code>5</code> (gấp 5 lần) dù doanh thu thực chỉ tăng 4 tỷ.'
+          },
+          {
+            title: 'Mẫu 3.2e — Tọa độ trung bình theo nhóm',
+            code: `df.groupby("loai")[["canh", "khoi_luong"]].mean()`,
+            lines: [
+              ['df.groupby("loai")', 'Gom các cá thể chim theo cột loài (A, B, C).'],
+              ['[["canh", "khoi_luong"]].mean()', 'Tính trung bình đồng thời 2 biến số cho mỗi loài.']
+            ],
+            result: 'Trả về bảng <strong>3 hàng</strong>, mỗi hàng chứa tọa độ trung bình (cánh, khối lượng) của một loài.'
+          },
+          {
+            title: 'Mẫu 3.3e — Tỷ lệ có điều kiện từ biến nhị phân 0/1',
+            code: `g = ["vung", "thiet_bi"]\ndf.groupby(g)["gian_lan"].mean()`,
+            lines: [
+              ['g = ["vung", "thiet_bi"]', 'Danh sách 2 biến dùng để phân tầng.'],
+              ['df.groupby(g)["gian_lan"].mean()', 'Vì gian_lan nhận 1 (gian lận) / 0 (hợp lệ), .mean() chính là số gian lận chia tổng giao dịch của cặp đó.']
+            ],
+            result: 'Tính đúng <strong>tỷ lệ gian lận</strong> theo từng cặp (vùng, thiết bị) mà không lọc bỏ giao dịch hợp lệ.'
+          }
+        ],
+        traps: [
+          'Đổi đơn vị (tỷ → triệu) <strong>không</strong> khắc phục được lỗi cắt trục tung.',
+          'Không nối các cá thể rời rạc bằng đường thẳng theo thứ tự nhập dữ liệu vì thứ tự nhập không phải quá trình liên tục.',
+          'Nếu lọc bỏ giao dịch hợp lệ trước khi nhóm, bạn chỉ còn đếm được <strong>số vụ gian lận</strong>, mất hoàn toàn mẫu số để tính tỷ lệ.'
+        ]
+      },
+
+      {
+        id: 'T04', num: '04', part: 'Phần I: Dữ liệu & Hồi quy',
+        title: 'Tương Quan & Hồi Quy Tuyến Tính',
+        summary: 'Xây dựng đường OLS đơn; mô hình có biến chỉ báo D (hai đường song song); hiểu bản chất tương quan Pearson và phản ví dụ phi tuyến.',
+        topics: [
+          '<strong>Dạng 1 — Hồi quy tuyến tính đơn OLS:</strong> Tính x̄, ȳ, S_xx, S_xy, b₁, b₀; tính giá trị dự đoán ŷ, phần dư eᵢ và so sánh SSE với đường thẳng khác.',
+          '<strong>Dạng 2 — Hồi quy có biến chỉ báo D:</strong> Viết phần dư cho ŷ = a + bx + cD; lập và giải hệ 3 phương trình chuẩn tắc; so sánh với khớp riêng 2 đường; đổi mã hóa D\' = 1 − D.',
+          '<strong>Dạng 3 — Tương quan Pearson & Phản ví dụ:</strong> Tính r cho y = x² trên miền đối xứng (−2..2 cho r = 0) và trên miền x ≥ 0 (r &gt; 0).'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>b<sub>1</sub> = ${F('S<sub>xy</sub>', 'S<sub>xx</sub>')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>b<sub>0</sub> = ȳ − b<sub>1</sub>x̄</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>r = ${F('S<sub>xy</sub>', SQ('S<sub>xx</sub> · S<sub>yy</sub>'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>SSE = ∑ (y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup></span>
+          </div>
+          ${getSVG('t4_ols', 'Hình 4.1', 'Đường hồi quy OLS tối thiểu hóa tổng bình phương các đoạn phần dư thẳng đứng e_i = y_i − ŷ_i.')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 4.1e — Công thức tổng quát tính hệ số góc OLS',
+            code: `u = x - x.mean()\nv = y - y.mean()\n(u * v).sum() / (u * u).sum()`,
+            lines: [
+              ['u = x - x.mean()', 'Tính vector độ lệch (x_i − x̄).'],
+              ['v = y - y.mean()', 'Tính vector độ lệch (y_i − ȳ).'],
+              ['(u * v).sum() / (u * u).sum()', 'Lấy S_xy chia S_xx để ra hệ số góc b₁.']
+            ],
+            result: 'Tính chính xác <strong>hệ số góc b₁</strong> của đường hồi quy OLS y theo x.'
+          },
+          {
+            title: 'Mẫu 4.2e — Kiểm tra điều kiện chuẩn tắc của biến giả D',
+            code: `e = y - (a + b*x + c*D)\nprint((D * e).sum())`,
+            lines: [
+              ['e = y - (a + b*x + c*D)', 'Tính phần dư e_i của tất cả quan sát.'],
+              ['print((D * e).sum())', 'Tính ∑ D_i·e_i (chỉ cộng phần dư các quan sát có D = 1).']
+            ],
+            result: 'Kiểm tra tính chất OLS: <strong>tổng phần dư của nhóm bìa cứng (D = 1) bằng 0</strong>.'
+          },
+          {
+            title: 'Mẫu 4.3e — Tương quan Pearson giữa x và x²',
+            code: `np.corrcoef(x, x**2)[0, 1]`,
+            lines: [
+              ['np.corrcoef(x, x**2)', 'Tạo ma trận tương quan 2×2 giữa x và x².'],
+              ['[0, 1]', 'Trích phần tử hàng 0, cột 1 chính là hệ số tương quan r.']
+            ],
+            result: 'Trả về <code>0.0</code> trên x = [-2, -1, 0, 1, 2] do đối xứng — minh họa r = 0 <strong>không</strong> có nghĩa là độc lập.'
+          }
+        ],
+        traps: [
+          'Nhân toàn bộ y với 10 làm b₁ tăng 10 lần, SSE tăng 100 lần, nhưng <strong>hệ số tương quan r giữ nguyên</strong>.',
+          'Đổi mã hóa biến giả từ D (bìa cứng = 1) sang D\' (bìa mềm = 1): hệ số chặn mới là <code>a + c</code>, hệ số x vẫn là <code>b</code>, hệ số D\' đổi dấu thành <code>−c</code>.',
+          'Mô hình ŷ = a + bx + cD ép hai nhóm có <strong>cùng hệ số góc b</strong> nên SSE thường lớn hơn hoặc bằng cách khớp riêng từng nhóm.'
+        ]
+      },
+
+      {
+        id: 'T05', num: '05', part: 'Phần II: Xác suất & CLT',
+        title: 'Biến Cố & Xác Suất Có Điều Kiện',
+        summary: 'Phân biệt xung khắc và độc lập; quy tắc cộng, quy tắc nhân và cây xác suất rút có/không hoàn lại; xác suất toàn phần và công thức Bayes.',
+        topics: [
+          '<strong>Dạng 1 — Xung khắc vs Độc lập:</strong> Lập bảng tần số 2×2; tính xác suất đúng 1 biến cố xảy ra; kiểm tra độc lập P(A∩B) = P(A)P(B) và xung khắc P(A∩B) = 0.',
+          '<strong>Dạng 2 — Cây xác suất & Rút không/có hoàn lại:</strong> Vẽ cây 2 lượt rút bi; tính P(đúng 1 trắng), P(cả 2 trắng | ít nhất 1 trắng); so sánh nhánh cây khi hoàn lại.',
+          '<strong>Dạng 3 — Xác suất toàn phần & Bayes (chứa tham số d):</strong> Lập biểu thức P(F), P(A|F) theo chữ số ngày sinh d; so sánh tử số để tìm d thỏa P(A|F) &gt; P(C|F).'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>P(A | B) = ${F('P(A ∩ B)', 'P(B)')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>P(H<sub>k</sub> | F) = ${F('P(H<sub>k</sub>)·P(F | H<sub>k</sub>)', '∑ P(H<sub>i</sub>)·P(F | H<sub>i</sub>)')}</span>
+          </div>
+          ${getSVG('t5_bayes', 'Hình 5.1', 'Sơ đồ cây xác suất cho công thức xác suất toàn phần và Bayes.')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 5.1e — Xác suất giao hai biến cố từ mảng Boolean',
+            code: `print((A & B).mean())`,
+            lines: [
+              ['A & B', 'Phép AND từng phần tử: True chỉ khi cả A và B cùng đánh dấu.'],
+              ['.mean()', 'Tính tỷ lệ giá trị True trên tổng 100 phần tử → P(A ∩ B).']
+            ],
+            result: 'In ra <code>6/100 = 0.06</code> (xác suất mối hàn được cả hai người đánh dấu).'
+          },
+          {
+            title: 'Mẫu 5.2e — Mô phỏng rút 2 bi không hoàn lại',
+            code: `hop = np.arange(15)\nrng.choice(hop, 2, replace=False)`,
+            lines: [
+              ['hop = np.arange(15)', 'Tạo danh sách 15 mã bi duy nhất từ 0 đến 14.'],
+              ['rng.choice(hop, 2, replace=False)', 'Chọn ngẫu nhiên 2 bi; replace=False đảm bảo KHÔNG hoàn lại.']
+            ],
+            result: 'Trả về mảng gồm 2 mã bi khác nhau mô phỏng đúng 2 lượt rút không hoàn lại.'
+          },
+          {
+            title: 'Mẫu 5.3e — Tính xác suất hậu nghiệm Bayes',
+            code: `w = p * q\nprint(w[0] / w.sum())`,
+            lines: [
+              ['w = p * q', 'Nhân tỷ trọng từng nguồn p với xác suất lỗi q → mảng P(H_i ∩ F).'],
+              ['w[0] / w.sum()', 'Lấy nhánh nguồn A (chỉ số 0) chia cho tổng xác suất lỗi P(F).']
+            ],
+            result: 'Trả về <strong>P(A | linh kiện lỗi)</strong> theo đúng công thức Bayes.'
+          }
+        ],
+        traps: [
+          'Hai biến cố có xác suất dương đã <strong>xung khắc</strong> thì biết biến cố này xảy ra làm xác suất biến cố kia bằng 0 → <strong>không thể độc lập</strong>.',
+          'Trong công thức Bayes, vì các nguồn dùng chung mẫu số P(F) &gt; 0, ta có thể <strong>so sánh trực tiếp hai tử số</strong> P(A)P(F|A) và P(C)P(F|C).',
+          'Khi rút không hoàn lại, biết bi đầu trắng làm tỷ lệ bi trắng còn lại giảm xuống.'
+        ]
+      },
+
+      {
+        id: 'T06', num: '06', part: 'Phần II: Xác suất & CLT',
+        title: 'Biến Ngẫu Nhiên Rời Rạc',
+        summary: 'Lập bảng PMF & CDF; nhận diện mô hình Nhị thức, Siêu bội và Poisson; kết hợp mô hình rời rạc với xác suất có điều kiện.',
+        topics: [
+          '<strong>Dạng 1 — Bảng CDF & PMF:</strong> Đếm số cặp xúc xắc thỏa M ≤ k để lập F(k), sau đó suy ra PMF bằng P(M = k) = F(k) − F(k−1); tính P(a &lt; M ≤ b) và P(M = 5 | M ≤ 5).',
+          '<strong>Dạng 2 — Nhị thức, Siêu bội & Poisson:</strong> Phân biệt lấy có hoàn lại (Nhị thức) vs không hoàn lại (Siêu bội); dùng biến cố bù tính P(X ≥ 1); quy đổi tỷ lệ Poisson theo khoảng thời gian (4 lỗi/phút → λ = 2 cho 30 giây).',
+          '<strong>Dạng 3 — Biến rời rạc + Điều kiện:</strong> Tính P(X = 2 | X ≥ 1) và P(X = 2 | X ≥ 2) với Poisson(3); so sánh hai xác suất qua mẫu số.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>Bin(n,p): C(n,k)p<sup>k</sup>(1−p)<sup>n−k</sup></span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Hypergeom: ${F('C(K,k)·C(N−K,n−k)', 'C(N,n)')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Pois(λ): ${F('e<sup>−λ</sup>λ<sup>k</sup>', 'k!')}</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Giữ kết quả chứa tổ hợp C(n,k) hoặc e<sup>−3</sup>. Luôn nhớ P(X ≥ 1) = 1 − P(X = 0).</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 6.1e — Liệt kê 36 cặp xúc xắc tính CDF',
+            code: `F = sum(max(i,j)<=3 for i in range(1,7) for j in range(1,7))/36`,
+            lines: [
+              ['for i in range(1,7) for j in range(1,7)', 'Duyệt toàn bộ 36 cặp kết quả có thứ tự (i, j) từ 1 đến 6.'],
+              ['sum(max(i,j)<=3 ...)/36', 'Đếm số cặp có giá trị lớn nhất ≤ 3 (3×3 = 9 cặp) rồi chia 36.']
+            ],
+            result: 'Lưu giá trị <code>9/36 = 0.25</code> vào F, chính là F_M(3) = P(M ≤ 3).'
+          },
+          {
+            title: 'Mẫu 6.2e — Hàm khối xác suất Siêu bội (SciPy)',
+            code: `hypergeom.pmf(1, 40, 6, 5)`,
+            lines: [
+              ['hypergeom.pmf(k, M, n, N)', 'Thứ tự tham số SciPy: k=1 lỗi, cỡ lô M=40, tổng lỗi n=6, số lượt rút N=5.']
+            ],
+            result: 'Tính xác suất có <strong>đúng 1 lỗi</strong> trong 5 sản phẩm lấy <strong>không hoàn lại</strong>.'
+          },
+          {
+            title: 'Mẫu 6.3e — Xác suất có điều kiện Poisson',
+            code: `poisson.pmf(2, 3) / (1 - poisson.cdf(1, 3))`,
+            lines: [
+              ['poisson.pmf(2, 3)', 'Tử số: P(X = 2) với tham số λ = 3.'],
+              ['1 - poisson.cdf(1, 3)', 'Mẫu số: 1 − P(X ≤ 1) = P(X ≥ 2).']
+            ],
+            result: 'Tính <strong>P(X = 2 | X ≥ 2)</strong>: đúng 2 cuộc gọi khi biết có ít nhất 2 cuộc gọi.'
+          }
+        ],
+        traps: [
+          'Khi đã có thông tin điều kiện (VD: X ≥ 1), <strong>không</strong> dùng nguyên hàm PMF ban đầu mà phải chuẩn hóa lại (chia cho P(X ≥ 1)).',
+          'Trong SciPy, <code>1 - cdf(1)</code> ứng với <code>X ≥ 2</code> (không phải X ≥ 1) vì biến rời rạc nhảy nguyên.',
+          '6 giá trị của M = max(X₁, X₂) không đồng khả năng vì số cặp tạo nên mỗi mức khác nhau (1, 3, 5, 7, 9, 11).'
+        ]
+      },
+
+      {
+        id: 'T07', num: '07', part: 'Phần II: Xác suất & CLT',
+        title: 'Biến Liên Tục, Luật Số Lớn & Định Lý CLT',
+        summary: 'Hàm mật độ PDF, CDF, kỳ vọng, phương sai, trung vị; phân phối Đều & Chuẩn; Bất đẳng thức Chebyshev, Luật số lớn và CLT.',
+        topics: [
+          '<strong>Dạng 1 — PDF, CDF, Kỳ vọng & Trung vị:</strong> Tìm hằng số c từ ∫f(x)dx = 1; viết F(x) trên cả 3 miền (−∞,0), [0,2], (2,+∞); tính E(X), Var(X) và trung vị F(m) = 0.5.',
+          '<strong>Dạng 2 — Phân phối Đều vs Chuẩn:</strong> Tính P(X &gt; 11), P(X &gt; 12), P(9 ≤ X ≤ 11) cho U(8,12) và N(10, 1²); dùng Φ(1), Φ(2) để đánh giá yêu cầu dịch vụ.',
+          '<strong>Dạng 3 — Chebyshev, WLLN & CLT (tham số d):</strong> Tính E(M_n), Var(M_n) dùng tính độc lập; tìm cận trên Chebyshev và cỡ mẫu n; xấp xỉ xác suất bằng CLT theo Φ(z).'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>P(a &lt; X ≤ b) = F(b) − F(a)</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Chebyshev: P(|M<sub>n</sub> − μ| ≥ h) ≤ ${F('σ<sup>2</sup>', 'n·h<sup>2</sup>')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Z = ${F('M<sub>n</sub> − μ', 'σ / ' + SQ('n'))}</span>
+          </div>
+          ${getSVG('t7_clt', 'Hình 7.1', 'Xấp xỉ chuẩn CLT và cận trên Chebyshev cho trung bình mẫu M_n.')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 7.1e — Tính xác suất trên đoạn bằng CDF liên tục',
+            code: `def F(t): return t**2 / 4\nprint(F(1) - F(0.5))`,
+            lines: [
+              ['def F(t): return t**2 / 4', 'Định nghĩa hàm tích lũy F(t) trên [0, 2].'],
+              ['print(F(1) - F(0.5))', 'Tính hiệu F(1) − F(0.5) = 1/4 − 1/16 = 3/16.']
+            ],
+            result: 'Trả về xác suất <strong>P(0.5 &lt; X ≤ 1) = 3/16</strong>.'
+          },
+          {
+            title: 'Mẫu 7.2e — Xác suất phân phối Chuẩn trong đoạn [9, 11]',
+            code: `norm.cdf(11, loc=10, scale=1) - norm.cdf(9, loc=10, scale=1)`,
+            lines: [
+              ['loc=10, scale=1', 'Tham số phân phối chuẩn: trung bình μ = 10, độ lệch chuẩn σ = 1.'],
+              ['norm.cdf(11) - norm.cdf(9)', 'Hiệu hai giá trị tích lũy cho xác suất nằm trong [9, 11].']
+            ],
+            result: 'Tính <strong>P(9 ≤ X ≤ 11)</strong> cho dây chuyền B (xấp xỉ 0.6826).'
+          },
+          {
+            title: 'Mẫu 7.3e — Cận trên Chebyshev cho trung bình mẫu',
+            code: `v = 1\nh = 0.5\nmin(1, v / (n * h**2))`,
+            lines: [
+              ['v / (n * h**2)', 'Tính Var(M_n)/h² = (v/n)/h².'],
+              ['min(1, ...)', 'Chặn trên ở 1 vì xác suất không bao giờ vượt quá 1.']
+            ],
+            result: 'Cho <strong>cận trên Chebyshev</strong> của P(|M_n − μ| ≥ h).'
+          }
+        ],
+        traps: [
+          'Tại x = 2, f(2) = 1 là <strong>giá trị mật độ</strong> ở biên, còn xác suất tại điểm đơn lẻ <strong>P(X = 2) = 0</strong>.',
+          'Chebyshev chỉ cho <strong>cận trên</strong> dựa vào phương sai, không phải xác suất chính xác; CLT cho xấp xỉ sau chuẩn hóa.',
+          'Độ lệch chuẩn của <em>một phép đo đơn lẻ</em> σ không giảm khi tăng n; chỉ có sai số chuẩn của <em>trung bình mẫu</em> σ/√n mới giảm.'
+        ]
+      },
+
+      {
+        id: 'T08', num: '08', part: 'Phần II: Xác suất & CLT',
+        title: 'Ôn Tích Hợp Kiến Thức Tuần 1–7',
+        summary: 'Tích hợp bảng tần số → xác suất thực nghiệm → siêu bội; bảng 2×2 Bayes & tỷ lệ nền; lợi nhuận ngẫu nhiên, độc lập và CLT.',
+        topics: [
+          '<strong>Dạng 1 — Bảng tần số & Xác suất rút thẻ:</strong> Tính cỡ mẫu, trung vị, trung bình từ bảng tần số; tính xác suất có điều kiện; lập bảng PMF cho K khi rút 2 thẻ không hoàn lại có bổ sung d thẻ 0 phút.',
+          '<strong>Dạng 2 — Bảng 2×2 & Bayes với tỷ lệ nền khác nhau:</strong> Lập bảng kỳ vọng trên 10.000 người; so sánh P(bệnh | dương) và P(không bệnh | dương) khi tỷ lệ nền tăng từ 2% lên 10%.',
+          '<strong>Dạng 3 — Phân phối lợi nhuận & CLT:</strong> Lập PMF lợi nhuận 1 máy; biểu diễn tổng lợi nhuận S = 100 − 3K theo số máy lỗi K ~ B(100, 0.1); tính E(S), SD(S) theo 2 cách và xấp xỉ P(S &lt; 61) bằng CLT.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>S = 100 − 3K</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>E(S) = 100 − 3E(K)</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>SD(S) = 3·SD(K) = 3·${SQ('np(1−p)')}</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Nếu lỗi xảy ra theo lô (không độc lập), bước đầu tiên phải xem lại là <strong>phép cộng phương sai</strong> (kỳ vọng vẫn cộng tuyến tính bình thường).</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 8.1e — Tỷ lệ ngày gián đoạn ít nhất 2 phút',
+            code: `f = np.array([5, 2, 2, 1, 0, 2])\nprint(f[2:].sum() / f.sum())`,
+            lines: [
+              ['f[2:]', 'Cắt mảng từ chỉ số 2 trở đi (ứng với số phút gián đoạn 2, 3, 4, 5).'],
+              ['.sum() / f.sum()', 'Tổng số ngày ≥ 2 phút chia cho tổng số ngày quan sát.']
+            ],
+            result: 'Tính <strong>tỷ lệ ngày có ít nhất 2 phút gián đoạn</strong> (5/12).'
+          },
+          {
+            title: 'Mẫu 8.2e — Tỷ lệ không bệnh trong số dương tính',
+            code: `a = 0.02 * 0.96\nb = 0.98 * 0.08\nprint(b / (a + b))`,
+            lines: [
+              ['a = 0.02 * 0.96', 'P(có tình trạng ∩ dương tính).'],
+              ['b = 0.98 * 0.08', 'P(không có tình trạng ∩ dương tính).'],
+              ['b / (a + b)', 'Chia cho tổng xác suất dương tính (a + b).']
+            ],
+            result: 'Tính <strong>P(không có tình trạng | dương tính)</strong> trong quần thể thứ nhất.'
+          },
+          {
+            title: 'Mẫu 8.3e — Mô phỏng Monte Carlo xác suất lợi nhuận < 61',
+            code: `K = rng.binomial(100, 0.1, size=10000)\nprint(((100 - 3*K) < 61).mean())`,
+            lines: [
+              ['rng.binomial(100, 0.1, size=10000)', 'Mô phỏng 10.000 lô, mỗi lô đếm số máy lỗi K ~ B(100, 0.1).'],
+              ['((100 - 3*K) < 61).mean()', 'Tính tỷ lệ lô có tổng lợi nhuận 100 − 3K nhỏ hơn 61 triệu.']
+            ],
+            result: 'Xấp xỉ xác suất <strong>P(S &lt; 61)</strong> (xấp xỉ Φ(−1) = 0.1587).'
+          }
+        ],
+        traps: [
+          'Cùng độ nhạy và độ đặc hiệu, một kết quả dương tính ở hai quần thể có giá trị thông tin khác nhau vì <strong>tỷ lệ nền (prevalence) ban đầu khác nhau</strong>.',
+          'Muốn dùng tỷ lệ quá khứ dự báo tuần tới, cần giả định các ngày quan sát <strong>đại diện hợp lý</strong> cho điều kiện vận hành sắp tới.',
+          'Tính tuyến tính của kỳ vọng luôn đúng, nhưng cộng phương sai <strong>bắt buộc</strong> cần giả định độc lập.'
+        ]
+      },
+
+      {
+        id: 'T09', num: '09', part: 'Phần III: CI, Bootstrap & Kiểm định',
+        title: 'Phân Phối Lấy Mẫu & Khoảng Tin Cậy (CI)',
+        summary: 'Khoảng tin cậy Student-t cho trung bình; khoảng tin cậy chuẩn cho tỷ lệ & cỡ mẫu tối thiểu; phân tích SE và biên sai số.',
+        topics: [
+          '<strong>Dạng 1 — CI cho trung bình μ (chưa biết σ):</strong> Tính n, x̄, s² từ bảng tần số; dùng phân phối Student-t (df = n − 1) lập CI 95%; phân tích tác động khi đổi đơn vị (g → mg).',
+          '<strong>Dạng 2 — CI cho tỷ lệ p & Cỡ mẫu tối thiểu:</strong> Kiểm tra điều kiện xấp xỉ np̂ ≥ 10, n(1−p̂) ≥ 10; lập CI 95% cho p và suy ra CI cho 1 − p; tìm cỡ mẫu tối thiểu n.',
+          '<strong>Dạng 3 — Ảnh hưởng của n và mức tin cậy:</strong> Tính SE và biên sai số ME cho 3 nhóm A, B, C; so sánh tỷ số độ rộng khoảng; suy ra cỡ mẫu khi muốn giảm ME xuống 1/3.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>CI(μ) = x̄ ± t<sup>*</sup><sub>n−1</sub>·${F('s', SQ('n'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>CI(p) = p̂ ± z<sup>*</sup>·${SQ(F('p̂(1−p̂)', 'n'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>n ≥ ⌈${F('(z<sup>*</sup>)<sup>2</sup>p̂(1−p̂)', 'E<sup>2</sup>')}⌉</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Muốn giảm biên sai số xuống 1/3 (giữ nguyên mức tin cậy & p̂), phải tăng cỡ mẫu n lên <strong>3² = 9 lần</strong>.</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 9.1e — Khôi phục mẫu từ bảng tần số & tính SE',
+            code: `x = np.repeat(w, f)\nx.std(ddof=1) / np.sqrt(x.size)`,
+            lines: [
+              ['np.repeat(w, f)', 'Lặp lại mỗi giá trị khối lượng w đúng f lần để ra mảng n quan sát.'],
+              ['x.std(ddof=1) / np.sqrt(x.size)', 'Lấy độ lệch chuẩn mẫu s chia √n để ra sai số chuẩn ước lượng SE.']
+            ],
+            result: 'Tính đúng <strong>sai số chuẩn ước lượng SE = s / √n</strong> của trung bình mẫu.'
+          },
+          {
+            title: 'Mẫu 9.2e — Làm tròn lên khi tính cỡ mẫu tối thiểu',
+            code: `n = np.ceil(1.96**2 * 0.27 * 0.73 / 0.03**2)`,
+            lines: [
+              ['np.ceil(...)', 'Hàm làm tròn LÊN số nguyên gần nhất.']
+            ],
+            result: 'Đảm bảo cỡ mẫu nguyên <strong>đạt yêu cầu biên sai số tối đa ≤ 0.03</strong> theo tỷ lệ dự kiến.'
+          },
+          {
+            title: 'Mẫu 9.3e — Tính đồng thời 3 biên sai số',
+            code: `n = np.array([400, 1600, 1600])\nz = np.array([1.96, 1.96, 2.576])\nprint(z * np.sqrt(0.25 * 0.75 / n))`,
+            lines: [
+              ['np.sqrt(0.25 * 0.75 / n)', 'Tính mảng 3 sai số chuẩn SE cho nhóm A, B, C.'],
+              ['z * ...', 'Nhân từng phần tử với giá trị tới hạn z* → 3 biên sai số ME.']
+            ],
+            result: 'In ra <strong>ba biên sai số</strong> (nửa độ rộng khoảng tin cậy) theo thứ tự A, B, C.'
+          }
+        ],
+        traps: [
+          'Khoảng tin cậy 95% mô tả <strong>trung bình tổng thể μ</strong> (tỷ lệ dài hạn các khoảng chứa tham số), KHÔNG phải khoảng chứa 95% cá thể.',
+          'Nếu mẫu là <strong>tự nguyện tham gia</strong>, công thức biên sai số không lượng hóa được sai lệch tự chọn (Selection Bias).',
+          'Khi cỡ mẫu và p̂ giữ nguyên, <strong>SE không đổi</strong> theo mức tin cậy; chỉ có <strong>biên sai số ME</strong> thay đổi qua z*.'
+        ]
+      },
+
+      {
+        id: 'T10', num: '10', part: 'Phần III: CI, Bootstrap & Kiểm định',
+        title: 'Bootstrap & Mở Đầu Kiểm Định Giả Thuyết',
+        summary: 'Phân phối bootstrap chính xác trên mẫu nhỏ; SE_boot & khoảng phân vị 95%; kiểm định giả thuyết nhị thức và diễn giải p-value.',
+        topics: [
+          '<strong>Dạng 1 — Nguyên lý Bootstrap:</strong> Đếm số dãy có thứ tự n^n khi rút có hoàn lại; lập bảng phân phối trung bình bootstrap trên mẫu (1, 1, 4) và kiểm tra kỳ vọng bằng trung bình mẫu gốc.',
+          '<strong>Dạng 2 — SE_boot & Khoảng phân vị 95%:</strong> Đọc bảng lấy SE_boot và [Q_2.5%, Q_97.5%]; kiểm tra tính đối xứng; chọn đơn vị rút bootstrap đúng khi có cụm (rút 4 máy có hoàn lại, giữ đủ 2 lượt/máy).',
+          '<strong>Dạng 3 — Kiểm định giả thuyết & p-value:</strong> Viết H₀, H_A (1 phía & 2 phía); tính p-value nhị thức chính xác từ tổ hợp; so sánh với mức ý nghĩa α = 0.01.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>CI<sub>percentile 95%</sub> = [Q<sub>2.5%</sub>(T<sup>*</sup>), Q<sub>97.5%</sub>(T<sup>*</sup>)]</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>p-value = P(T ≥ T<sub>obs</sub> | H<sub>0</sub>)</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Với mẫu (1, 1, 4), hai vị trí cùng mang giá trị 1 vẫn phải đếm riêng nên xác suất rút trúng 4 ở mỗi lượt là 1/3 → K ~ B(3, 1/3).</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 10.1e — Sinh 500 mẫu bootstrap & tính 500 trung bình',
+            code: `r = rng.choice([1, 1, 4], size=(500, 3), replace=True)\nr.mean(axis=1)`,
+            lines: [
+              ['size=(500, 3), replace=True', 'Tạo 500 hàng (mỗi hàng là 1 mẫu bootstrap cỡ 3 rút có hoàn lại).'],
+              ['r.mean(axis=1)', 'Tính trung bình theo TỪNG HÀNG (axis=1) → thu 500 trung bình bootstrap.']
+            ],
+            result: 'Trả về mảng 500 trung bình bootstrap (<code>axis=0</code> là sai vì tính theo cột).'
+          },
+          {
+            title: 'Mẫu 10.2e — Lấy hai đầu mút khoảng phân vị 95%',
+            code: `med = np.array([4.0, 5.0, 5.1, 5.5, 7.0])\nnp.quantile(med, [0.025, 0.975])`,
+            lines: [
+              ['np.quantile(med, [0.025, 0.975])', 'Trích phân vị 2.5% và 97.5% của mảng trung vị bootstrap.']
+            ],
+            result: 'Cho <strong>hai đầu mút khoảng tin cậy phân vị 95% cho trung vị tổng thể</strong> (khi số lần lặp đủ lớn).'
+          },
+          {
+            title: 'Mẫu 10.3e — Tính p-value một phía P(X ≥ 16) bằng sf',
+            code: `X = binom(20, 0.5)\nX.sf(15)`,
+            lines: [
+              ['X = binom(20, 0.5)', 'Khởi tạo phân phối nhị thức dưới H₀: n = 20, p = 0.5.'],
+              ['X.sf(15)', 'Hàm survival function tính P(X > 15) = P(X ≥ 16) với biến rời rạc.']
+            ],
+            result: 'Trả về đúng <strong>p-value một phía P(X ≥ 16)</strong> (bẫy: <code>X.sf(16)</code> là P(X ≥ 17)).'
+          }
+        ],
+        traps: [
+          'Tăng số lần mô phỏng bootstrap (1.000 → 1.000.000) chỉ <strong>giảm dao động mô phỏng</strong>, KHÔNG sửa được sai lệch tuyển mẫu hay tăng cỡ mẫu gốc.',
+          'p-value là <strong>P(dữ liệu cực đoan ≥ quan sát | H₀ đúng)</strong>, tuyệt đối không phải xác suất H₀ đúng.',
+          'Khi dữ liệu có cấu trúc cụm (nhiều lượt đo trên cùng máy), phải rút bootstrap theo <strong>đơn vị độc lập (máy)</strong>.'
+        ]
+      },
+
+      {
+        id: 'T11', num: '11', part: 'Phần III: CI, Bootstrap & Kiểm định',
+        title: 'Kiểm Định Một Tham Số, Sai Lầm & Lực Kiểm Định',
+        summary: 'Kiểm định t một trung bình; kiểm định Z một tỷ lệ dùng SE₀; Sai lầm loại I, loại II, lực kiểm định và bài toán tối ưu tổn thất.',
+        topics: [
+          '<strong>Dạng 1 — Kiểm định t một trung bình:</strong> Viết H₀, H_A; tính T = (x̄ − μ₀)/(s/√n) với df = n − 1; so sánh với t tới hạn 1 phía và 2 phía.',
+          '<strong>Dạng 2 — Kiểm định Z một tỷ lệ:</strong> Kiểm tra điều kiện xấp xỉ tại biên p₀; tính SE₀ = √[p₀(1−p₀)/n] và thống kê Z; tìm số hoàn tất nhỏ nhất để bác bỏ H₀.',
+          '<strong>Dạng 3 — Sai lầm Loại I, Loại II & Lực kiểm định:</strong> Tính số báo động giả (FP) và bỏ sót (FN) kỳ vọng trên 1.000 ca; tính tổng tổn thất kỳ vọng theo trọng số chi phí và chọn ngưỡng tối ưu.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>T = ${F('x̄ − μ<sub>0</sub>', 's / ' + SQ('n'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Z = ${F('p̂ − p<sub>0</sub>', SQ(F('p<sub>0</sub>(1−p<sub>0</sub>)', 'n')))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Loss = c<sub>FP</sub>·FP + c<sub>FN</sub>·FN</span>
+          </div>
+          ${getSVG('t11_err', 'Hình 11.1', 'Bảng liên hệ giữa Sai lầm Loại I (α), Sai lầm Loại II (β) và Lực kiểm định (1 − β).')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 11.1e — Tính p-value một phía cho kiểm định t',
+            code: `dfree = 25 - 1\nt.sf(T, dfree)`,
+            lines: [
+              ['dfree = 25 - 1', 'Bậc tự do df = n − 1 = 24.'],
+              ['t.sf(T, dfree)', 'Xác suất đuôi phải P(t_24 > T) cho đối thuyết μ > 50.']
+            ],
+            result: 'Trả về <strong>p-value một phía bên phải</strong> (nếu kiểm định 2 phía mới nhân 2).'
+          },
+          {
+            title: 'Mẫu 11.2e — Thống kê Z kiểm định một tỷ lệ',
+            code: `p_hat = 130 / 200\np0 = 0.60\n(p_hat - p0) / np.sqrt(p0 * (1 - p0) / 200)`,
+            lines: [
+              ['p_hat - p0', 'Chênh lệch giữa tỷ lệ mẫu và tỷ lệ biên dưới H₀.'],
+              ['np.sqrt(p0 * (1 - p0) / 200)', 'Sai số chuẩn SE₀ BẮT BUỘC tính bằng p₀, không dùng p̂.']
+            ],
+            result: 'Tính đúng <strong>thống kê Z</strong> cho kiểm định một tỷ lệ.'
+          },
+          {
+            title: 'Mẫu 11.3e — Tính tổn thất kỳ vọng của hai ngưỡng A, B',
+            code: `fp = 900 * np.array([.05, .10])\nfn = 100 * (1 - np.array([.80, .92]))\nprint(fp + 10 * fn)`,
+            lines: [
+              ['fp = 900 * np.array([.05, .10])', 'Số báo động giả kỳ vọng trên 900 ca bình thường.'],
+              ['fn = 100 * (1 - np.array([.80, .92]))', 'Số ca bỏ sót kỳ vọng trên 100 ca lỗi (1 − lực kiểm định).'],
+              ['fp + 10 * fn', 'Tổng tổn thất kỳ vọng khi FP tốn 1 và FN tốn 10.']
+            ],
+            result: 'In ra <strong>tổn thất kỳ vọng cho từng ngưỡng A, B</strong> để chọn ngưỡng tối ưu.'
+          }
+        ],
+        traps: [
+          'Phải chọn hướng đối thuyết <strong>trước khi xem số liệu</strong> để giữ đúng mức sai lầm loại I α đã định.',
+          'Không bác bỏ H₀ chỉ nghĩa là <strong>bằng chứng chưa đủ</strong> để kết luận H_A, KHÔNG chứng minh H₀ đúng.',
+          'Lực kiểm định 92% nghĩa là <strong>trong các ca lỗi mức vừa, xác suất phát hiện là 92%</strong> (không phải 92% mọi báo động đều là lỗi thật).'
+        ]
+      },
+
+      {
+        id: 'T12', num: '12', part: 'Phần IV: Nhân quả & Mô hình dự đoán',
+        title: 'Kết Quả Tiềm Năng & Thiết Kế Thí Nghiệm Ngẫu Nhiên',
+        summary: 'Tác động cá thể, ATE/ATT/ATC; 3 giả định nhân quả (Positivity, Ignorability, SUTVA); thiết kế RCT và vấn đề không tuân thủ.',
+        topics: [
+          '<strong>Dạng 1 — Kết quả tiềm năng & ATE/ATT/ATC:</strong> Xác định điểm quan sát và điểm phản thực từ Z; tính τᵢ = Yᵢ(1) − Yᵢ(0), ATE, ATT, ATC; kiểm chứng đẳng thức trọng số và so sánh với chênh lệch quan sát.',
+          '<strong>Dạng 2 — Ba giả định nhân quả:</strong> Nhận diện vi phạm <em>Positivity/Chồng lấn</em> (năm nhất chỉ học mới), <em>Ignorability</em> (động cơ chưa đo) và <em>SUTVA</em> (chia sẻ tài liệu giữa 2 nhóm).',
+          '<strong>Dạng 3 — Thiết kế RCT & Không tuân thủ:</strong> So sánh gán theo giờ đến vs bốc thăm ngẫu nhiên; lập bảng 2×2 (được gán × thực dùng) và giải thích vì sao so sánh theo thực dùng làm mất lợi thế ngẫu nhiên hóa.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>τ<sub>i</sub> = Y<sub>i</sub>(1) − Y<sub>i</sub>(0)</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>ATE = P(Z=1)·ATT + P(Z=0)·ATC</span>
+          </div>
+          ${getSVG('t12_po', 'Hình 12.1', 'Bảng Kết quả tiềm năng: mỗi cá thể chỉ quan sát được 1 trạng thái, trạng thái còn lại là phản thực.')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 12.1e — Tính ATT từ mảng kết quả tiềm năng',
+            code: `tau = Y1 - Y0\nprint(tau[Z == 1].mean())`,
+            lines: [
+              ['tau = Y1 - Y0', 'Vector tác động cá thể của từng sinh viên.'],
+              ['tau[Z == 1].mean()', 'Lọc những người được gán Z = 1 rồi lấy trung bình → ATT.']
+            ],
+            result: 'In ra <strong>ATT</strong> (tác động trung bình trên nhóm được gán phương pháp mới).'
+          },
+          {
+            title: 'Mẫu 12.2e — Kiểm tra chồng lấn trong mẫu bằng bảng chéo',
+            code: `pd.crosstab(df["nam_hoc"], df["phuong_phap"])`,
+            lines: [
+              ['pd.crosstab(hàng, cột)', 'Tạo bảng đếm tần số chéo giữa năm học và phương pháp học.']
+            ],
+            result: 'Cho thấy không quan sát thấy phương pháp "cũ" ở năm nhất; cần biết thêm <strong>cơ chế phân bổ</strong> để kết luận về Positivity trong tổng thể.'
+          },
+          {
+            title: 'Mẫu 12.3e — Bốc thăm ngẫu nhiên 40 trong 80 mã',
+            code: `ids = np.arange(80)\nrng.choice(ids, size=40, replace=False)`,
+            lines: [
+              ['ids = np.arange(80)', 'Tạo 80 mã sinh viên duy nhất.'],
+              ['size=40, replace=False', 'Chọn ngẫu nhiên 40 mã KHÔNG hoàn lại vào nhóm mới.']
+            ],
+            result: 'Thực hiện đúng gán ngẫu nhiên (mỗi sinh viên có xác suất 1/2 vào nhóm mới).'
+          }
+        ],
+        traps: [
+          'ATE dương <strong>không</strong> có nghĩa mọi cá thể đều cải thiện; một số cá thể vẫn có thể chịu tác động âm.',
+          'Ngẫu nhiên hóa bảo đảm mỗi cá thể có xác suất được gán bằng 1/2, <strong>không</strong> bảo đảm mọi đặc điểm nền giống hệt nhau trong 1 mẫu cụ thể.',
+          'Chia dữ liệu theo năm học giúp so sánh trong từng năm đủ 2 nhóm nhưng <strong>chưa xử lý được biến nhiễu ẩn chưa đo</strong> (động cơ).'
+        ]
+      },
+
+      {
+        id: 'T13', num: '13', part: 'Phần IV: Nhân quả & Mô hình dự đoán',
+        title: 'Thiết Kế So Sánh & Đánh Giá Bằng Chứng Nhân Quả',
+        summary: 'Hiệu lực nội tại/bên ngoài; chồng lấn & chuẩn hóa; phân khối RBD; kiểm định A/B 2 tỷ lệ; nghiên cứu Thuần tập (Cohort) vs Bệnh chứng (Case-Control).',
+        topics: [
+          '<strong>Dạng 1 — Hiệu lực nội tại vs bên ngoài:</strong> Phân biệt tuyển lớp ngẫu nhiên (bên ngoài) với bốc thăm gán phương pháp (nội tại); phân biệt đơn vị phân bổ (lớp) với đơn vị đo (sinh viên).',
+          '<strong>Dạng 2 — Chồng lấn, cân bằng & Chuẩn hóa trực tiếp:</strong> Kiểm tra chồng lấn và cơ cấu tuổi; tính tỷ lệ thô vs tỷ lệ chuẩn hóa theo cơ cấu 60%/40%.',
+          '<strong>Dạng 3 — Thí nghiệm phân khối (RBD):</strong> Tính chênh lệch trong từng khối (Cao/Thấp) và ước lượng tác động có trọng số theo quần thể tham gia vs quần thể đích mới.',
+          '<strong>Dạng 4 — A/B Testing hai tỷ lệ:</strong> Tính chênh lệch điểm phần trăm vs mức tăng tương đối; tính tỷ lệ gộp p̂, sai số chuẩn gộp và thống kê Z hai phía.',
+          '<strong>Dạng 5 — Thuần tập (Cohort) vs Bệnh chứng (Case-Control):</strong> Lập bảng 2×2; tính nguy cơ, hiệu nguy cơ, RR và OR cho Cohort; tính OR cho Case-Control và giải thích tính bất biến của OR khi nhân đôi số chứng.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>Z = ${F('p̂<sub>B</sub> − p̂<sub>A</sub>', SQ('p̂(1−p̂)(' + F('1','n<sub>A</sub>') + '+' + F('1','n<sub>B</sub>') + ')'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>RR = ${F('a/(a+b)', 'c/(c+d)')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>OR = ${F('a·d', 'b·c')}</span>
+          </div>
+        `,
+        py: [
+          {
+            title: 'Mẫu 13.1e — Đếm số đơn vị phân bổ (số lớp)',
+            code: `df["ma_lop"].nunique()`,
+            lines: [
+              ['.nunique()', 'Đếm số giá trị phân biệt duy nhất trong cột ma_lop.']
+            ],
+            result: 'Trả về <code>8</code> — chính là <strong>số đơn vị phân bổ</strong> (không phải 240 sinh viên).'
+          },
+          {
+            title: 'Mẫu 13.2e — Tỷ lệ hồi phục thô theo nhóm điều trị',
+            code: `g = df.groupby("dieu_tri")\ng["v"].sum() / g["n"].sum()`,
+            lines: [
+              ['g = df.groupby("dieu_tri")', 'Gom các tầng tuổi theo từng nhóm điều trị.'],
+              ['g["v"].sum() / g["n"].sum()', 'Tổng số ca khỏi chia tổng số người của mỗi nhóm điều trị.']
+            ],
+            result: 'Tính <strong>tỷ lệ hồi phục thô (chưa điều chỉnh tuổi)</strong> cho từng nhóm.'
+          },
+          {
+            title: 'Mẫu 13.3e — Trung bình có trọng số theo số lớp mỗi khối',
+            code: `np.average([a, b], weights=[4, 6])`,
+            lines: [
+              ['np.average([a, b], weights=[4, 6])', 'Tính (4a + 6b) / (4 + 6) với a, b là chênh lệch khối cao và thấp.']
+            ],
+            result: 'Nhắm đến quần thể <strong>10 lớp tham gia</strong> (4 lớp khối cao, 6 lớp khối thấp với sĩ số bằng nhau).'
+          },
+          {
+            title: 'Mẫu 13.4e — Chênh lệch tỷ lệ hoàn tất (điểm phần trăm)',
+            code: `k = np.array([90, 126])\nn = np.array([1200, 1200])\nprint(100 * np.diff(k / n)[0])`,
+            lines: [
+              ['k / n', 'Tính mảng tỷ lệ hoàn tất [p_A, p_B] = [0.075, 0.105].'],
+              ['100 * np.diff(k / n)[0]', 'Lấy p_B − p_A nhân 100 → 3.0 điểm phần trăm.']
+            ],
+            result: 'Trả về chênh lệch B trừ A bằng <strong>3 điểm phần trăm</strong> (không phải mức tăng tương đối 40%).'
+          },
+          {
+            title: 'Mẫu 13.5e — Tính Odds Ratio (OR) trong Bệnh chứng',
+            code: `case = [24, 16]\nctrl = [24, 56]\n(case[0] * ctrl[1]) / (case[1] * ctrl[0])`,
+            lines: [
+              ['case = [24, 16]; ctrl = [24, 56]', 'Số người [phơi nhiễm, không phơi nhiễm] của ca bệnh và người chứng.'],
+              ['(case[0]*ctrl[1]) / (case[1]*ctrl[0])', 'Tích chéo (a·d)/(b·c) = (24×56)/(16×24) = 3.5.']
+            ],
+            result: 'Tính đúng <strong>Odds Ratio (OR = 3.5)</strong> của phơi nhiễm ở ca bệnh so với người chứng.'
+          }
+        ],
+        traps: [
+          'Trong thiết kế gán theo lớp, thêm sinh viên vào lớp cũ không tăng số đơn vị phân bổ; phải <strong>bổ sung lớp mới</strong>.',
+          'Nghiên cứu Bệnh chứng <strong>không</strong> cho trực tiếp nguy cơ bệnh tổng thể vì tỷ lệ ca/chứng do nhà nghiên cứu tự chọn khi lấy mẫu.',
+          'Thí nghiệm A/B chỉ đo tỷ lệ hoàn tất thì chỉ kết luận về tỷ lệ hoàn tất, không tự suy ra % tăng doanh thu.'
+        ]
+      },
+
+      {
+        id: 'T14', num: '14', part: 'Phần IV: Nhân quả & Mô hình dự đoán',
+        title: 'Dự Đoán Bằng Hồi Quy Tuyến Tính & Đánh Giá Mô Hình',
+        summary: 'Kiểm định hệ số tương quan tổng thể ρ = 0; tính và diễn giải RSS, TSS, R² và sai số chuẩn phần dư RSE.',
+        topics: [
+          '<strong>Dạng 1 — Kiểm định tương quan ρ = 0:</strong> Tính S_xx, S_yy, S_xy, r từ bảng tần số (n = tổng tần số, không phải số hàng); lập đường OLS và kiểm định t với df = n − 2.',
+          '<strong>Dạng 2 — Hệ số xác định R²:</strong> Lập bảng phần dư, tính RSS, TSS và R² = 1 − RSS/TSS cho 2 mô hình; đánh giá tác động khi đổi đơn vị (kg → g).',
+          '<strong>Dạng 3 — Sai số chuẩn phần dư (RSE):</strong> Tính RSE = √[RSS/(n−2)] (có đơn vị giống y); so sánh hai mẫu có cùng R² nhưng khác RSE và khác thứ tự RSS.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>t = r·${SQ(F('n − 2', '1 − r<sup>2</sup>'))}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>R<sup>2</sup> = 1 − ${F('RSS', 'TSS')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>RSE = ${SQ(F('RSS', 'n − 2'))}</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo tính tay:</strong> Đổi kg → g làm RSS tăng 1000² lần, RSE tăng 1000 lần, nhưng <strong>R² giữ nguyên</strong> (không có đơn vị).</p>
+        `,
+        py: [
+          {
+            title: 'Mẫu 14.1e — Khôi phục dữ liệu cá nhân từ bảng tần số',
+            code: `idx = df.index.repeat(df["f"])\ndf.loc[idx, ["x", "y"]].corr()`,
+            lines: [
+              ['df.index.repeat(df["f"])', 'Lặp lại chỉ số mỗi hàng đúng bằng số người f tương ứng.'],
+              ['df.loc[idx, ["x", "y"]].corr()', 'Tái tạo bảng 12 cá nhân rồi tính tương quan Pearson giữa x và y.']
+            ],
+            result: 'Tính đúng <strong>hệ số tương quan Pearson r trên toàn bộ n = 12 người</strong>.'
+          },
+          {
+            title: 'Mẫu 14.2e — Tính hệ số xác định R²',
+            code: `1 - ((y - pred)**2).sum() / ((y - y.mean())**2).sum()`,
+            lines: [
+              ['((y - pred)**2).sum()', 'Tử số: tổng bình phương phần dư RSS.'],
+              ['((y - y.mean())**2).sum()', 'Mẫu số: tổng bình phương độ lệch quanh trung bình TSS.']
+            ],
+            result: 'Tính <strong>R²</strong> so với mô hình dự đoán hằng bằng trung bình của y.'
+          },
+          {
+            title: 'Mẫu 14.3e — Tính RSE của hai mô hình hồi quy đơn',
+            code: `n = np.array([32, 12])\nrss = np.array([120, 90])\nnu = n - 2\nnp.sqrt(rss / nu)`,
+            lines: [
+              ['nu = n - 2', 'Bậc tự do phần dư của hồi quy tuyến tính đơn có hệ số chặn.'],
+              ['np.sqrt(rss / nu)', 'Tính căn bậc hai của RSS / (n − 2) → RSE theo đơn vị giây.']
+            ],
+            result: 'Trả về <strong>RSE của mẫu A (2 giây) và mẫu B (3 giây)</strong>.'
+          }
+        ],
+        traps: [
+          'Bác bỏ H₀: ρ = 0 chỉ kết luận có bằng chứng về <strong>liên hệ tuyến tính</strong>, không chứng minh quan hệ nhân quả.',
+          'R² cao hơn trên cùng tập dữ liệu chỉ bảo đảm <strong>RSS nhỏ hơn trên chính tập đó</strong>, không chắc chắn dự báo người mới tốt hơn.',
+          'Hai mẫu có <strong>cùng R²</strong> vẫn có thể có RSE hoàn toàn khác nhau do quy mô sai số và bậc tự do khác nhau.'
+        ]
+      },
+
+      {
+        id: 'T15', num: '15', part: 'Phần IV: Nhân quả & Mô hình dự đoán',
+        title: 'Sai Số Dự Đoán, Quá Khớp & Hồi Quy Logistic',
+        summary: 'RMSE huấn luyện vs ngoài mẫu và quá khớp; log-odds, odds, xác suất Sigmoid; ma trận nhầm lẫn, Precision, Recall và tổn thất theo ngưỡng.',
+        topics: [
+          '<strong>Dạng 1 — Sai số ngoài mẫu & Quá khớp:</strong> Tính khoảng cách RMSE ngoài mẫu − huấn luyện; tìm bậc tối ưu và điểm bắt đầu quá khớp; quy đổi RSS = n·RMSE².',
+          '<strong>Dạng 2 — Hồi quy Logistic:</strong> Tính log-odds η, odds = e^η và xác suất p = 1/(1+e^−η); chứng minh tỷ số odds không đổi qua mỗi bước tăng Δx (e^(β₁Δx)) còn chênh lệch xác suất thay đổi; giải ngược tìm x ứng với p ≥ 0.75.',
+          '<strong>Dạng 3 — Phân loại theo ngưỡng & Tổn thất:</strong> Lập ma trận nhầm lẫn 2×2 tại ngưỡng 0.5, 0.4, 0.3; tính Error Rate, Precision, Recall và tổng tổn thất để chọn ngưỡng tối ưu.'
+        ],
+        formulas: `
+          <div class="formula-box">
+            <span>RSS = n·RMSE<sup>2</sup></span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>p = ${F('1', '1 + e<sup>−η</sup>')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Precision = ${F('TP', 'TP+FP')}</span>
+            <span class="mx-2 opacity-40">|</span>
+            <span>Recall = ${F('TP', 'TP+FN')}</span>
+          </div>
+          ${getSVG('t15_ovf', 'Hình 15.1', 'Dấu hiệu quá khớp (Train RMSE giảm nhưng Test RMSE tăng) và hàm Sigmoid.')}
+        `,
+        py: [
+          {
+            title: 'Mẫu 15.1e — Tìm bậc đa thức có lỗi ngoài mẫu nhỏ nhất',
+            code: `bac = np.array([1, 2, 4, 8, 12])\nloi = np.array([.84, .47, .25, 1.90, 9.70])\nprint(bac[loi.argmin()])`,
+            lines: [
+              ['loi.argmin()', 'Trả về CHỈ SỐ (vị trí = 2) của phần tử nhỏ nhất trong mảng loi.'],
+              ['bac[loi.argmin()]', 'Lấy giá trị bậc đa thức tại chỉ số 2 → 4.']
+            ],
+            result: 'In ra <code>4</code> (bẫy: không phải 0.25 vì <code>bac[...]</code> lấy bậc đa thức).'
+          },
+          {
+            title: 'Mẫu 15.2e — Hàm Sigmoid đổi log-odds sang xác suất',
+            code: `eta = -4 + 0.08 * x\n1 / (1 + np.exp(-eta))`,
+            lines: [
+              ['eta = -4 + 0.08 * x', 'Tính tuyến tính log-odds η.'],
+              ['1 / (1 + np.exp(-eta))', 'Áp dụng công thức Sigmoid (chú ý dấu TRỪ trước eta).']
+            ],
+            result: 'Trả về <strong>xác suất hoàn tất p ∈ (0, 1)</strong> theo mô hình hồi quy logistic.'
+          },
+          {
+            title: 'Mẫu 15.3e — Đếm số dương tính giả (FP) tại ngưỡng 0.4',
+            code: `nhan = p >= 0.4\nprint(((nhan == 1) & (y == 0)).sum())`,
+            lines: [
+              ['nhan = p >= 0.4', 'Gán nhãn dự đoán True (1) nếu p ≥ 0.4, ngược lại False (0).'],
+              ['((nhan == 1) & (y == 0)).sum()', 'Đếm số trường hợp dự đoán 1 nhưng nhãn thật y là 0.']
+            ],
+            result: 'Trả về <strong>số dương tính giả (FP)</strong> tại ngưỡng 0.4.'
+          }
+        ],
+        traps: [
+          'Hệ số β₁ = 0.08 nghĩa là tăng 1 điểm làm <strong>log-odds tăng 0.08 và nhân odds với e^0.08</strong>, KHÔNG làm xác suất tăng thêm 8 điểm phần trăm.',
+          'Khi hạ ngưỡng cắt trên cùng tập dữ liệu, điều <strong>luôn đúng</strong> là số quan sát được gán lớp 1 <strong>không giảm</strong> (Precision và tổn thất không nhất thiết tăng/giảm đơn điệu).',
+          'Bậc đa thức có RMSE huấn luyện nhỏ nhất (bậc 12) lại có sai số ngoài mẫu lớn nhất do <strong>quá khớp</strong>.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. PYTHON DICTIONARY (INTERACTIVE FILTERABLE REFERENCE)
+    // =========================================================================
+    const PY_DICT = [
+      { lib: 'Pandas', fn: 'df.shape', use: 'Trả về (số_hàng, số_cột) của bảng.', trap: 'Là thuộc tính, không có ngoặc ().', w: 'T01' },
+      { lib: 'Pandas', fn: 'df.dtypes', use: 'Xem kiểu lưu trữ máy tính của từng cột.', trap: 'Không phản ánh vai trò thống kê (vd: mã số vẫn là danh nghĩa).', w: 'T01' },
+      { lib: 'Pandas', fn: 'df.head()', use: 'Xem 5 hàng đầu tiên của bảng.', trap: 'Không kiểm tra được tính ngẫu nhiên của mẫu.', w: 'T01' },
+      { lib: 'Pandas', fn: 't.loc[r, c] / t[c].sum()', use: 'Tính tỷ lệ có điều kiện theo cột từ bảng chéo.', trap: 'Chú ý mẫu số là tổng hàng hay tổng cột.', w: 'T02' },
+      { lib: 'Pandas', fn: 'df.groupby(...).var(ddof=1)', use: 'Tính phương sai mẫu riêng theo nhóm.', trap: 'ddof=1 chia cho n − 1; ddof=0 chia cho n.', w: 'T02' },
+      { lib: 'Pandas', fn: 'df.groupby(g)["col"].mean()', use: 'Tính trung bình nhóm; với biến 0/1 chính là tỷ lệ.', trap: 'Không lọc bỏ giá trị 0 trước khi tính tỷ lệ.', w: 'T03' },
+      { lib: 'Pandas', fn: 'pd.crosstab(a, b)', use: 'Lập bảng đếm tần số liên hợp 2 chiều.', trap: 'Ô bằng 0 chỉ là không thấy trong mẫu, cần xem cơ chế phân bổ.', w: 'T12' },
+      { lib: 'Pandas', fn: 'df["col"].nunique()', use: 'Đếm số giá trị phân biệt (đếm số cụm/lớp).', trap: 'Khác .count() hay len(df) (đếm số hàng cá thể).', w: 'T13' },
+      { lib: 'Pandas', fn: 'df.index.repeat(df["f"])', use: 'Khôi phục dữ liệu cá nhân từ bảng tần số.', trap: 'Phải dùng .loc[idx] sau đó mới gọi .corr().', w: 'T14' },
+      { lib: 'NumPy', fn: 'x.copy()', use: 'Sao chép mảng độc lập để chỉnh sửa an toàn.', trap: 'Gán y = x sẽ sửa luôn mảng gốc x.', w: 'T02' },
+      { lib: 'NumPy', fn: 'np.corrcoef(x, y)[0, 1]', use: 'Tính hệ số tương quan tuyến tính Pearson r.', trap: 'r = 0 không chứng minh độc lập (vd: y = x²).', w: 'T04' },
+      { lib: 'NumPy', fn: 'rng.choice(a, size, replace=False)', use: 'Chọn mẫu ngẫu nhiên KHÔNG hoàn lại (hoặc True cho Bootstrap).', trap: 'Quên replace=False sẽ thành lấy có hoàn lại.', w: 'T05, T10, T12' },
+      { lib: 'NumPy', fn: 'rng.binomial(n, p, size=...)', use: 'Mô phỏng Monte Carlo biến nhị thức B(n, p).', trap: 'size là số lần lặp mô phỏng, không phải n phép thử.', w: 'T08' },
+      { lib: 'NumPy', fn: 'np.repeat(w, f)', use: 'Lặp từng giá trị w theo tần số f để khôi phục mẫu.', trap: 'Khác np.tile (lặp cả mảng).', w: 'T09' },
+      { lib: 'NumPy', fn: 'np.ceil(x)', use: 'Làm tròn LÊN số nguyên gần nhất (cỡ mẫu tối thiểu).', trap: 'Không dùng round() vì làm tròn xuống sẽ vi phạm biên sai số.', w: 'T09' },
+      { lib: 'NumPy', fn: 'r.mean(axis=1)', use: 'Tính trung bình theo TỪNG HÀNG (mỗi hàng 1 mẫu bootstrap).', trap: 'axis=0 tính theo cột là sai mục đích.', w: 'T10' },
+      { lib: 'NumPy', fn: 'np.quantile(a, [0.025, 0.975])', use: 'Lấy phân vị 2.5% và 97.5% lập CI phân vị 95%.', trap: 'Cần số lần lặp bootstrap đủ lớn mới đáng tin cậy.', w: 'T10' },
+      { lib: 'NumPy', fn: 'np.average(a, weights=w)', use: 'Tính trung bình có trọng số theo quần thể đích.', trap: 'Thứ tự weights phải khớp thứ tự phần tử trong a.', w: 'T13' },
+      { lib: 'NumPy', fn: 'np.diff(k / n)[0]', use: 'Tính hiệu phần tử sau trừ trước (p_B − p_A).', trap: 'Nhân 100 ra điểm phần trăm, không phải % tăng tương đối.', w: 'T13' },
+      { lib: 'NumPy', fn: 'bac[loi.argmin()]', use: 'argmin() trả về VỊ TRÍ nhỏ nhất, dùng để tra bậc tương ứng.', trap: 'argmin() không trả về giá trị min (0.25).', w: 'T15' },
+      { lib: 'SciPy', fn: 'hypergeom.pmf(k, M, n, N)', use: 'Xác suất siêu bội (rút không hoàn lại).', trap: 'Thứ tự SciPy: k lỗi, M cỡ lô, n tổng lỗi, N lượt rút.', w: 'T06' },
+      { lib: 'SciPy', fn: 'poisson.pmf(k, mu) / (1 - poisson.cdf(m, mu))', use: 'Xác suất có điều kiện Poisson P(X=k | X>m).', trap: '1 - cdf(1) là P(X ≥ 2), không phải P(X ≥ 1).', w: 'T06' },
+      { lib: 'SciPy', fn: 'norm.cdf(b, loc, scale)', use: 'Hàm tích lũy chuẩn P(X ≤ b) với μ=loc, σ=scale.', trap: 'scale là độ lệch chuẩn σ, không phải phương sai σ².', w: 'T07' },
+      { lib: 'SciPy', fn: 'binom(n, p).sf(k)', use: 'Xác suất đuôi phải P(X > k).', trap: 'Muốn tính P(X ≥ 16) phải truyền sf(15).', w: 'T10' },
+      { lib: 'SciPy', fn: 't.sf(T, df)', use: 'p-value một phía bên phải cho kiểm định t.', trap: 'Kiểm định hai phía phải nhân 2: 2 * t.sf(|T|, df).', w: 'T11' },
+      { lib: 'Matplotlib', fn: 'plt.ylim(97, 103)', use: 'Giới hạn trục tung của biểu đồ.', trap: 'Cắt trục tung trên biểu đồ cột gây phóng đại thị giác.', w: 'T03' }
+    ];
+
+    // =========================================================================
+    // 5. 30-QUESTION EXAM QUIZ BANK (15 Ý d + 15 Ý e)
+    // =========================================================================
+    const QUIZ_BANK = [
+      { id: 1, w: 'T01', p: 'P1', type: 'd', q: '[T01 • Ý d] Nếu đổi cột mã người dùng 101–104 thành A–D, kết quả nào thay đổi?', opts: ['Số người dùng pro', 'Tỷ lệ gia hạn', 'Giá trị trung bình số học của cột mã không còn tính được', 'Số hàng của bảng'], ans: 2, exp: 'Mã người dùng là biến phân loại danh nghĩa; đổi sang chữ chỉ làm phép tính trung bình vô nghĩa trước đó không chạy được.' },
+      { id: 2, w: 'T01', p: 'P1', type: 'e', q: '[T01 • Ý e] Bảng df có 40 người × (5 + 5 + 4) lượt đo thực có và 5 cột. Lệnh df.shape trả về:', opts: ['(120, 5)', '(560, 5)', '(40, 5)', '(600, 5)'], ans: 1, exp: '40 × 14 = 560 hàng và 5 cột → (560, 5).' },
+      { id: 3, w: 'T02', p: 'P1', type: 'd', q: '[T02 • Ý d] Khi sửa giá trị lớn nhất của mẫu từ 9 thành 30, nhận định nào đúng?', opts: ['Trung vị tăng vì tổng tăng', 'IQR tăng cùng lượng với khoảng biến thiên', 'Trung vị và IQR có thể cùng giữ nguyên dù trung bình tăng', 'Phương sai không đổi'], ans: 2, exp: 'Trung vị và IQR bền vững trước ngoại lai, còn trung bình bị kéo mạnh.' },
+      { id: 4, w: 'T02', p: 'P1', type: 'e', q: '[T02 • Ý e] Bảng chéo t có hàng A, B và cột "được", "không được". Biểu thức t.loc["A", "được"] / t["được"].sum() tính:', opts: ['Tỷ lệ được học bổng trong A', 'Tỷ lệ thuộc A trong số hồ sơ được học bổng', 'Tỷ lệ thuộc A trong toàn bộ hồ sơ', 'Tỷ lệ chung được học bổng'], ans: 1, exp: 'Mẫu số là tổng cột "được" → P(A | được).' },
+      { id: 5, w: 'T03', p: 'P1', type: 'd', q: '[T03 • Ý d] Lọc bỏ toàn bộ giao dịch hợp lệ trước khi nhóm theo (vùng, thiết bị). Đại lượng nào còn tính được trực tiếp?', opts: ['Nguy cơ gian lận theo thiết bị', 'Tỷ lệ gian lận của mỗi vùng', 'Số vụ gian lận theo thiết bị và vùng', 'Tỷ lệ gian lận toàn quốc'], ans: 2, exp: 'Mất giao dịch hợp lệ làm mất mẫu số, chỉ còn đếm được tử số (số vụ gian lận).' },
+      { id: 6, w: 'T03', p: 'P1', type: 'e', q: '[T03 • Ý e] Với plt.bar([1, 2], [98, 102]); plt.ylim(97, 103), biểu đồ thể hiện thế nào?', opts: ['Dữ liệu chuẩn hóa về %', 'Phần cột nhìn thấy có chiều cao 1 và 5 dù doanh thu chỉ tăng 4 tỷ', 'Tỷ số chiều cao nhìn thấy là 102/98', 'Đổi dữ liệu thành 97 và 103'], ans: 1, exp: 'Đáy bị cắt ở 97 nên chiều cao hiển thị là 98−97=1 và 102−97=5.' },
+      { id: 7, w: 'T04', p: 'P1', type: 'd', q: '[T04 • Ý d] Nhân mọi giá trị của y với 10 trong hồi quy OLS đơn. Đại lượng nào giữ nguyên?', opts: ['Tổng bình phương phần dư SSE', 'Hệ số góc b1', 'Hệ số tương quan Pearson r', 'Hệ số chặn b0'], ans: 2, exp: 'Pearson r bất biến với biến đổi tuyến tính dương.' },
+      { id: 8, w: 'T04', p: 'P1', type: 'e', q: '[T04 • Ý e] Với u = x - x.mean(); v = y - y.mean(), công thức tổng quát tính hệ số góc OLS y theo x là:', opts: ['(u*v).sum() / (v*v).sum()', '(u*v).sum() / (u*u).sum()', 'u.mean() * v.mean()', '(v*v).sum() / (u*u).sum()'], ans: 1, exp: 'b1 = S_xy / S_xx = (u*v).sum() / (u*u).sum().' },
+      { id: 9, w: 'T05', p: 'P2', type: 'd', q: '[T05 • Ý d] Với hai biến cố có xác suất dương, khi chúng xung khắc thì:', opts: ['Hai biến cố độc lập', 'Xác suất hợp luôn bằng 1', 'Biết một biến cố xảy ra làm xác suất biến cố kia bằng 0', 'P(A|B) = P(A)'], ans: 2, exp: 'Xung khắc nghĩa là P(A∩B) = 0 nên P(B|A) = 0 ≠ P(B).' },
+      { id: 10, w: 'T05', p: 'P2', type: 'e', q: '[T05 • Ý e] p là mảng tỷ trọng 3 nguồn, q là xác suất lỗi theo nguồn. Lệnh w = p * q; print(w[0]/w.sum()) trả về:', opts: ['P(lỗi)', 'P(lỗi | A)', 'P(A | linh kiện lỗi)', 'P(A ∩ lỗi)'], ans: 2, exp: 'Theo công thức Bayes: P(A|F) = P(A)P(F|A) / ∑P(H_i)P(F|H_i).' },
+      { id: 11, w: 'T06', p: 'P2', type: 'd', q: '[T06 • Ý d] Biết giờ đó có ít nhất 1 cuộc gọi (X ≥ 1), có dùng nguyên PMF của Poisson(3) cho X được không?', opts: ['Có vì tham số nguyên', 'Có vì độ dài giờ không đổi', 'Không, phải chuẩn hóa lại trên các giá trị còn có thể xảy ra', 'Có vì Poisson không nhớ'], ans: 2, exp: 'Phải chia lại cho P(X ≥ 1) để tổng xác suất có điều kiện bằng 1.' },
+      { id: 12, w: 'T06', p: 'P2', type: 'e', q: '[T06 • Ý e] Với X ~ Poisson(3), biểu thức poisson.pmf(2, 3) / (1 - poisson.cdf(1, 3)) tính:', opts: ['P(X = 2)', 'P(X = 2 | X ≥ 2)', 'P(X = 2 | X ≥ 1)', 'P(X ≥ 2 | X = 1)'], ans: 1, exp: '1 - cdf(1) = P(X > 1) = P(X ≥ 2).' },
+      { id: 13, w: 'T07', p: 'P2', type: 'd', q: '[T07 • Ý d] Với biến liên tục có f(x) = x/2 trên [0, 2], giá trị f(2) = 1 có ý nghĩa gì?', opts: ['Mọi quan sát đều bằng 2', 'Một nửa quan sát bằng 2', 'Là giá trị mật độ ở biên, còn P(X = 2) = 0', 'Xác suất X = 2 là 100%'], ans: 2, exp: 'Biến liên tục luôn có P(X = c) = 0 tại mọi điểm đơn lẻ.' },
+      { id: 14, w: 'T07', p: 'P2', type: 'e', q: '[T07 • Ý e] v là phương sai mỗi phép đo, n là cỡ mẫu i.i.d. Biểu thức nào cho cận trên Chebyshev của P(|M_n − μ| ≥ h)?', opts: ['min(1, v / h**2)', 'min(1, v / (n * h**2))', 'min(1, v * h**2 / n)', 'min(1, v / (n**2 * h**2))'], ans: 1, exp: 'Var(M_n) = v/n nên cận Chebyshev là min(1, v / (n*h²)).' },
+      { id: 15, w: 'T08', p: 'P2', type: 'd', q: '[T08 • Ý d] Nếu lỗi điện thoại xuất hiện cùng nhau theo lô (phụ thuộc), bước nào phải xem lại trước tiên?', opts: ['Tính tuyến tính của kỳ vọng', 'Phép cộng phương sai dựa trên độc lập', 'Công thức S = 100 − 3K', 'Đơn vị triệu đồng'], ans: 1, exp: 'Kỳ vọng luôn cộng tuyến tính, còn phương sai chỉ cộng khi độc lập.' },
+      { id: 16, w: 'T08', p: 'P2', type: 'e', q: '[T08 • Ý e] K = rng.binomial(100, 0.1, size=10000); print(((100 - 3*K) < 61).mean()) xấp xỉ:', opts: ['Lợi nhuận trung bình 1 máy', 'Xác suất đúng 61 máy lỗi', 'Xác suất tổng lợi nhuận một lô dưới 61 triệu', 'Số máy lỗi kỳ vọng'], ans: 2, exp: '100 − 3K là tổng lợi nhuận; .mean() tính tỷ lệ lô < 61.' },
+      { id: 17, w: 'T09', p: 'P3', type: 'd', q: '[T09 • Ý d] Qua nhiều mẫu ngẫu nhiên lặp lại, mức tin cậy 95% nói về điều gì?', opts: ['95% người nằm trong khoảng', 'Mọi khoảng đều chứa tham số', 'Tỷ lệ dài hạn các khoảng do quy trình tạo ra chứa tham số', 'Sai số chuẩn bằng 5%'], ans: 2, exp: '95% là độ phủ dài hạn của quy trình dựng khoảng.' },
+      { id: 18, w: 'T09', p: 'P3', type: 'e', q: '[T09 • Ý e] Sau x = np.repeat(w, f), công thức nào tính sai số chuẩn ước lượng SE của trung bình mẫu?', opts: ['x.std(ddof=0) / x.size', 'x.std(ddof=1) / np.sqrt(x.size)', 'w.std(ddof=1) / np.sqrt(w.size)', 'x.var(ddof=1) / x.size'], ans: 1, exp: 'SE = s / √n với s có ddof=1 và n = x.size.' },
+      { id: 19, w: 'T10', p: 'P3', type: 'd', q: '[T10 • Ý d] Tăng số lần mô phỏng bootstrap từ 1.000 lên 1.000.000 cải thiện điều gì?', opts: ['Loại bỏ sai lệch tuyển sinh viên', 'Tăng số sinh viên độc lập trong mẫu gốc', 'Giảm dao động mô phỏng khi xấp xỉ phân phối bootstrap', 'Làm mẫu gốc chuẩn hơn'], ans: 2, exp: 'Tăng B chỉ giảm sai số Monte Carlo của quy trình bootstrap.' },
+      { id: 20, w: 'T10', p: 'P3', type: 'e', q: '[T10 • Ý e] Với X = binom(20, 0.5), lệnh nào cho đúng p-value một phía P(X ≥ 16)?', opts: ['X.sf(16)', 'X.pmf(16)', 'X.sf(15)', 'X.cdf(15)'], ans: 2, exp: 'Với biến rời rạc, sf(15) = P(X > 15) = P(X ≥ 16).' },
+      { id: 21, w: 'T11', p: 'P3', type: 'd', q: '[T11 • Ý d] Lực kiểm định bằng 92% đối với lỗi mức vừa có nghĩa là:', opts: ['92% mọi báo động là lỗi thật', 'Trong các ca lỗi mức vừa, xác suất phát hiện là 92%', '92% mọi ca đều phân loại đúng', 'Sai lầm loại I là 8%'], ans: 1, exp: 'Power = 1 − β = P(Báo động | Có lỗi).' },
+      { id: 22, w: 'T11', p: 'P3', type: 'e', q: '[T11 • Ý e] Kiểm định Z một tỷ lệ tại biên p0 = 0.60, n = 200. Biểu thức nào tính đúng Z?', opts: ['(p_hat - p0) / np.sqrt(p_hat*(1-p_hat)/200)', '(p_hat - p0) / np.sqrt(p0*(1-p0)/200)', '(p0 - p_hat) / np.sqrt(p0*(1-p0)/200)', '(p_hat - p0) / (p0*(1-p0))'], ans: 1, exp: 'Trong kiểm định giả thuyết 1 tỷ lệ, mẫu số bắt buộc dùng p0.' },
+      { id: 23, w: 'T12', p: 'P4', type: 'd', q: '[T12 • Ý d] Nếu ATE dương, kết luận nào vẫn có thể xảy ra?', opts: ['Mọi cá thể đều cải thiện đúng bằng ATE', 'Chênh lệch quan sát luôn bằng ATE', 'Một số cá thể chịu tác động âm', 'ATC chắc chắn bằng 0'], ans: 2, exp: 'ATE chỉ là trung bình của các tác động cá thể τ_i.' },
+      { id: 24, w: 'T12', p: 'P4', type: 'e', q: '[T12 • Ý e] Với tau = Y1 - Y0, lệnh print(tau[Z == 1].mean()) tính đại lượng nào?', opts: ['ATE', 'ATT', 'ATC', 'Chênh lệch quan sát'], ans: 1, exp: 'Trung bình tác động cá thể trên nhóm được gán Z = 1 là ATT.' },
+      { id: 25, w: 'T13', p: 'P4', type: 'd', q: '[T13 • Ý d] Vì sao tỷ lệ ca bệnh trong mẫu Bệnh chứng (Case-Control) không cho trực tiếp nguy cơ bệnh tổng thể?', opts: ['Vì OR luôn bằng 1', 'Vì số chứng lớn hơn số ca', 'Vì số ca và số chứng được xác định qua cơ chế chọn mẫu', 'Vì không có phơi nhiễm'], ans: 2, exp: 'Nhà nghiên cứu chủ động chọn số ca và số chứng nên tỷ lệ ca trong mẫu bị cố định sẵn.' },
+      { id: 26, w: 'T13', p: 'P4', type: 'e', q: '[T13 • Ý e] Với case = [24, 16], ctrl = [24, 56], lệnh nào tính đúng Odds Ratio (OR)?', opts: ['(24/40) / (24/80)', '(case[0] * ctrl[1]) / (case[1] * ctrl[0])', '(24+24) / (16+56)', '(case[1] * ctrl[0]) / (case[0] * ctrl[1])'], ans: 1, exp: 'OR = (a·d) / (b·c) = (case[0]*ctrl[1]) / (case[1]*ctrl[0]).' },
+      { id: 27, w: 'T14', p: 'P4', type: 'd', q: '[T14 • Ý d] Hai mẫu hồi quy đơn có cùng R² có bảo đảm cùng sai số chuẩn phần dư RSE không?', opts: ['Có vì đều là hồi quy đơn', 'Có nếu cùng đơn vị đo', 'Không, R² đo tỷ phần biến thiên còn RSE phụ thuộc quy mô sai số và bậc tự do', 'Có nếu cùng hệ số chặn'], ans: 2, exp: 'R² không đơn vị, còn RSE = √[RSS/(n−2)] phụ thuộc quy mô sai số và n.' },
+      { id: 28, w: 'T14', p: 'P4', type: 'e', q: '[T14 • Ý e] Với nu = n - 2, biểu thức nào tính RSE cho hai mô hình hồi quy đơn?', opts: ['1 - rss / nu', 'np.sqrt(rss / n)', 'rss / nu', 'np.sqrt(rss / nu)'], ans: 3, exp: 'RSE = √(RSS / (n − 2)) = np.sqrt(rss / nu).' },
+      { id: 29, w: 'T15', p: 'P4', type: 'd', q: '[T15 • Ý d] Điều gì LUÔN đúng khi hạ ngưỡng phân loại trên cùng một tập dữ liệu?', opts: ['Precision luôn tăng', 'Tổng tổn thất luôn giảm', 'Số giao dịch được gán lớp 1 không giảm', 'Recall luôn giảm'], ans: 2, exp: 'Hạ ngưỡng giúp nhiều (hoặc bằng) quan sát thỏa p ≥ ngưỡng nên số dự đoán lớp 1 không giảm.' },
+      { id: 30, w: 'T15', p: 'P4', type: 'e', q: '[T15 • Ý e] Với nhan = p >= 0.4, lệnh print(((nhan == 1) & (y == 0)).sum()) đếm đại lượng nào?', opts: ['Tỷ lệ sai', 'Số âm tính giả (FN)', 'Số dương tính thật (TP)', 'Số dương tính giả (FP)'], ans: 3, exp: 'Dự đoán 1 (dương) nhưng nhãn thật y = 0 (âm) là dương tính giả (FP).' }
+    ];
+
+    // =========================================================================
+    // 5B. COMPLETE 47 SAMPLE SOLUTIONS (MẪU 1.1 – MẪU 15.3)
+    // =========================================================================
+    const SAMPLE_SOLUTIONS = [
+      // --- TUẦN 1 ---
+      {
+        id: 'M1.1', w: 'T01', p: 'P1', title: 'Mẫu 1.1 (Dạng 1): Phản xạ của 40 người ở 3 mức nhiệt độ',
+        prompt: '40 người đo thời gian phản xạ ở 20°C (5 lượt), 24°C (5 lượt) và 28°C (4 lượt thực có).',
+        a: 'Đề xuất khung dữ liệu gồm 4–5 cột: <code>ma_nguoi</code> (mã người tham gia), <code>nhiet_do</code> (20, 24, 28°C), <code>luot_do</code> (1..5), <code>thoi_gian_phan_xa</code> (giây/ms). Khóa nhận diện duy nhất mỗi hàng là tổ hợp <code>(ma_nguoi, nhiet_do, luot_do)</code>. Phân biệt: 1 người tham gia tương ứng với 14 hàng (14 lượt đo).',
+        b: 'Số hàng bảng gốc: 40 × (5 + 5 + 4) = <strong>560 hàng</strong>. Bảng tóm tắt mỗi hàng là 1 cặp (người, mức nhiệt) có: 40 × 3 = <strong>120 hàng</strong>.',
+        c: 'Tính trung bình riêng cho từng mức nhiệt (thu 3 số: TB<sub>20</sub>, TB<sub>24</sub>, TB<sub>28</sub>) rồi lấy trung bình cộng 3 số đó: (TB<sub>20</sub> + TB<sub>24</sub> + TB<sub>28</sub>)/3 (mỗi mức trọng số 1/3). Khác với trung bình gộp trực tiếp 14 lượt vì khi gộp mức 28°C chỉ chiếm trọng số 4/14 thay vì 1/3.',
+        d: '<strong>Chọn C</strong> (Số lượt ở ba mức khác nhau làm thay đổi trọng số khi gộp trực tiếp).',
+        e: '<strong>Chọn B: <code>(560, 5)</code></strong>. Thuộc tính <code>df.shape</code> trả về tuple <code>(số_hàng, số_cột)</code> của bảng gốc có 560 lượt đo và 5 cột.'
+      },
+      {
+        id: 'M1.2', w: 'T01', p: 'P1', title: 'Mẫu 1.2 (Dạng 2): 4 người dùng ứng dụng tháng 11 (101–104)',
+        prompt: 'Bảng 4 user: 101(free, 3 phiên, 120ms, có), 102(pro, 8, 80ms, có), 103(pro, 0, thiếu, không), 104(free, 1, 150ms, không).',
+        a: 'Phân loại: <strong>Mã</strong> (phân loại danh nghĩa), <strong>Gói</strong> (phân loại thứ bậc/danh nghĩa), <strong>Số phiên</strong> (số rời rạc), <strong>Độ trễ</strong> (số liên tục), <strong>Gia hạn</strong> (danh nghĩa nhị phân). Số 0 ở cột số phiên là giá trị đo được thực sự (không mở app), còn ô trống ở độ trễ là dữ liệu thiếu (không đo được độ trễ khi không có phiên nào).',
+        b: 'Tỷ lệ gia hạn: gói free = 1/2 = <strong>50%</strong>; gói pro = 1/2 = <strong>50%</strong>. Số phiên trung bình của pro: trước khi loại = (8 + 0)/2 = <strong>4 phiên</strong>; sau khi loại hàng 103 = 8/1 = <strong>8 phiên</strong>.',
+        c: 'Loại hàng thiếu sẽ bỏ sót nhóm người dùng <strong>pro không hoạt động</strong> (0 phiên, không gia hạn như mã 103), làm phóng đại mức độ hoạt động trung bình và tỷ lệ gia hạn của gói pro.',
+        d: '<strong>Chọn C</strong> (Đổi mã 101–104 thành A–D chỉ làm trung bình số học vô nghĩa của cột mã không còn tính được; số user pro và tỷ lệ gia hạn giữ nguyên).',
+        e: '<strong>Chọn A</strong>. <code>df.dtypes</code> chỉ cho biết kiểu lưu trữ máy tính của từng cột; vai trò thống kê của cột mã phải suy từ ý nghĩa biến.'
+      },
+      {
+        id: 'M1.3', w: 'T01', p: 'P1', title: 'Mẫu 1.3 (Dạng 3): Khảo sát tự nguyện giờ tự học & GPA',
+        prompt: 'Dưới 8h: 80 SV (GPA 2.7); 8–15h: 100 SV (GPA 3.0); Trên 15h: 60 SV (GPA 3.2).',
+        a: 'Tổng số SV = 80 + 100 + 60 = 240. GPA trung bình có trọng số = (80×2.7 + 100×3.0 + 60×3.2) / 240 = (216 + 300 + 192) / 240 = 708 / 240 = <strong>2.95</strong>.',
+        b: '<strong>Mô tả:</strong> Trong 240 SV trả lời, GPA TB lần lượt là 2.7, 3.0 và 3.2. <strong>Liên hệ:</strong> Nhóm có giờ tự học cao hơn gắn với GPA TB cao hơn. <strong>Dự đoán:</strong> Một SV mới tự học 10 giờ/tuần sẽ có GPA dự đoán khoảng bao nhiêu?',
+        c: 'Cần bổ sung dữ liệu từ <strong>mẫu ngẫu nhiên</strong> chọn từ khung danh sách toàn trường. Bảng tự nguyện hiện có chưa đủ vì bị <em>thiên lệch tự chọn</em> (người học tốt/chăm chỉ thường dễ trả lời hơn).',
+        d: '<strong>Chọn B</strong> (Trong số người trả lời, GPA trung bình tăng qua ba nhóm).',
+        e: '<strong>Chọn B</strong>. <code>df.head()</code> chỉ hiển thị các hàng tóm tắt đầu bảng, không xác định được cơ chế tuyển mẫu hay biến nhiễu.'
+      },
+
+      // --- TUẦN 2 ---
+      {
+        id: 'M2.1', w: 'T02', p: 'P1', title: 'Mẫu 2.1 (Dạng 1): Xét học bổng 2 chương trình A & B',
+        prompt: 'Chương trình A: 72 được, 48 không. Chương trình B: 98 được, 182 không.',
+        a: 'Tổng A = 120, Tổng B = 280; Tổng Được = 170, Tổng Không = 230; Tổng toàn khoa = 400. Tỷ lệ được trong A = 72/120 = <strong>60%</strong>; trong B = 98/280 = <strong>35%</strong>.',
+        b: 'Trong số người được học bổng, tỷ lệ thuộc A = 72/170 = <strong>36/85 ≈ 42.35%</strong>. Khác với 60% vì mẫu số ở đây là tổng số người được học bổng (170), còn 60% dùng mẫu số là tổng hồ sơ A (120).',
+        c: 'Nếu số hồ sơ A và B bằng nhau (trọng số 50%–50%), tỷ lệ chung = (60% + 35%)/2 = <strong>47.5%</strong>.',
+        d: '<strong>Chọn C</strong> (Trọng số của các chương trình thay đổi; ban đầu tỷ lệ chung là 170/400 = 42.5% vì B chiếm tới 70% hồ sơ).',
+        e: '<strong>Chọn C</strong>. <code>t.loc["A", "được"] / t["được"].sum()</code> chia số hồ sơ A được học bổng cho tổng cột "được" → tỷ lệ thuộc A trong số được học bổng.'
+      },
+      {
+        id: 'M2.2', w: 'T02', p: 'P1', title: 'Mẫu 2.2 (Dạng 2): Nhiệt độ 5 lần đo của Máy A & Máy B',
+        prompt: 'Máy A: 68, 70, 71, 72, 74 (°C). Máy B: 62, 64, 66, 80, 88 (°C).',
+        a: '<strong>Máy A:</strong> TB = 355/5 = 71°C, TV = 71°C, SS = (−3)²+(−1)²+0²+1²+3² = <strong>20</strong>. <strong>Máy B:</strong> TB = 360/5 = 72°C, TV = 66°C, SS = (−10)²+(−8)²+(−6)²+8²+16² = <strong>520</strong>.',
+        b: 'Phương sai mẫu (mẫu số n−1 = 4): s²<sub>A</sub> = 20/4 = <strong>5 (°C²)</strong>; s²<sub>B</sub> = 520/4 = <strong>130 (°C²)</strong>. Máy A ổn định hơn nhiều vì phương sai nhỏ hơn hẳn.',
+        c: '<strong>Chọn B</strong> (Chỉ giữ trung bình gộp 10 lần đo thì không khôi phục được trung bình và phương sai mẫu riêng của từng máy).',
+        d: '<strong>Chọn B</strong> (Hai biểu đồ điểm dùng chung thang đo thể hiện rõ cả vị trí và độ phân tán khi chỉ có 5 điểm/nhóm).',
+        e: '<strong>Chọn C</strong>. <code>df.groupby("may")["nhiet_do"].var(ddof=1)</code> tính phương sai mẫu với mẫu số n − 1 = 4 cho riêng từng máy.'
+      },
+      {
+        id: 'M2.3', w: 'T02', p: 'P1', title: 'Mẫu 2.3 (Dạng 3): Thời gian xử lý & Ngoại lai 9 → 30',
+        prompt: 'Mẫu ban đầu (10 số): 4, 5, 5, 6, 6, 7, 7, 8, 8, 9. Sau sửa: giá trị 9 thành 30.',
+        a: '<strong>Trước sửa:</strong> TB = 65/10 = 6.5, TV = (6+7)/2 = 6.5, Range = 9−4 = 5, Q1 = 5, Q3 = 8, IQR = 3. <strong>Sau sửa:</strong> TB = 86/10 = 8.6, TV = 6.5, Range = 30−4 = 26, Q1 = 5, Q3 = 8, IQR = 3.',
+        b: 'Hàng rào trên (cả 2 trường hợp): Q3 + 1.5·IQR = 8 + 1.5×3 = <strong>12.5</strong>. Ban đầu: 9 ≤ 12.5 (không phải ngoại lai). Sau sửa: 30 &gt; 12.5 (<strong>là ngoại lai</strong>).',
+        c: 'Tổng 9 số đầu là 56. Để trung bình ≥ 8: (56 + k)/10 ≥ 8 ⇔ 56 + k ≥ 80 ⇔ k ≥ <strong>24</strong>. Vậy k nhỏ nhất là 24.',
+        d: '<strong>Chọn A</strong> (Trung vị và IQR có thể cùng giữ nguyên dù trung bình tăng mạnh).',
+        e: '<strong>Chọn A</strong>. <code>np.median(y)-np.median(x)</code> = 0.0 và <code>y.mean()-x.mean()</code> = 8.6 − 6.5 = 2.1 giây.'
+      },
+
+      // --- TUẦN 3 ---
+      {
+        id: 'M3.1', w: 'T03', p: 'P1', title: 'Mẫu 3.1 (Dạng 1): Doanh thu 98 & 102 tỷ với trục tung cắt tại 97',
+        prompt: 'Doanh thu hai năm là 98 và 102 tỷ đồng; biểu đồ cột đặt đáy ở 97 tỷ.',
+        a: 'Phần trăm tăng thực: (102 − 98)/98 = 4/98 = <strong>2/49 ≈ 4.08%</strong>. Tỷ số chiều cao phần cột nhìn thấy: (102 − 97)/(98 − 97) = 5/1 = <strong>5 lần</strong>.',
+        b: 'Đặc tả chuẩn: Trục hoành là Năm (Năm 1, Năm 2); trục tung là Doanh thu (tỷ đồng) <strong>bắt đầu từ 0</strong>; hai cột cao 98 và 102; chú thích mức tăng thực 4 tỷ đồng (~4.08%).',
+        c: 'Giải (102 − h)/(98 − h) = 3 ⇔ 102 − h = 294 − 3h ⇔ 2h = 192 ⇒ <strong>h = 96 tỷ đồng</strong>.',
+        d: '<strong>Chọn A</strong> (Cắt trục làm thay đổi phần chiều cao dùng làm mẫu số).',
+        e: '<strong>Chọn A</strong>. <code>plt.ylim(97, 103)</code> cắt phần đáy dưới 97 làm phần cột nhìn thấy chỉ còn cao 1 và 5.'
+      },
+      {
+        id: 'M3.2', w: 'T03', p: 'P1', title: 'Mẫu 3.2 (Dạng 2): Biểu đồ phân tán 6 cá thể chim (3 loài A, B, C)',
+        prompt: 'A:(181,3750),(190,3800); B:(196,3900),(202,4100); C:(215,5000),(225,5400).',
+        a: 'Đặc tả Scatterplot: Trục hoành = Chiều dài cánh (mm), trục tung = Khối lượng (g); ký hiệu phân biệt 3 loài (tròn = A, vuông = B, tam giác = C) kèm chú giải và đúng 6 tọa độ trên.',
+        b: 'Bảng trung bình: <strong>Loài A</strong> (185.5 mm; 3775 g), <strong>Loài B</strong> (199.0 mm; 4000 g), <strong>Loài C</strong> (220.0 mm; 5200 g).',
+        c: 'Bỏ 6 điểm cá thể sẽ không trả lời được câu hỏi về <strong>độ biến thiên nội bộ trong từng loài</strong> (VD: ở loài C, chiều dài cánh chênh 10 mm và khối lượng chênh 400 g).',
+        d: '<strong>Chọn C</strong> (Không nên nối đường vì thứ tự nhập dữ liệu không biểu thị một quá trình liên tục).',
+        e: '<strong>Chọn C</strong>. <code>df.groupby("loai")[["canh", "khoi_luong"]].mean()</code> trả về 3 hàng, mỗi hàng là tọa độ trung bình của một loài.'
+      },
+      {
+        id: 'M3.3', w: 'T03', p: 'P1', title: 'Mẫu 3.3 (Dạng 3): Gian lận giao dịch theo Vùng & Thiết bị (Simpson)',
+        prompt: 'Toàn bộ: ĐT 24/800, MT 4/400. Miền Bắc: ĐT 2/200, MT 2/100.',
+        a: 'Khôi phục Ngoài miền Bắc (lấy Toàn bộ trừ Miền Bắc): Điện thoại = <strong>22/600</strong>; Máy tính = <strong>2/300</strong>.',
+        b: 'Tỷ lệ gian lận: <strong>Toàn bộ</strong>: ĐT 3% &gt; MT 1%. <strong>Ngoài MB</strong>: ĐT 22/600 = 11/300 (≈3.67%) &gt; MT 2/300 (≈0.67%). <strong>Miền Bắc</strong>: ĐT 2/200 = 1% &lt; MT 2/100 = 2% (<strong>đảo chiều so sánh!</strong>).',
+        c: '<strong>Chọn C</strong> (Giữ toàn bộ giao dịch; chia số gian lận cho tổng giao dịch của từng cặp (vùng, thiết bị); vẽ 2 ô theo vùng chung thang từ 0).',
+        d: '<strong>Chọn B</strong> (Lọc bỏ giao dịch hợp lệ làm mất mẫu số, chỉ còn tính được số vụ gian lận).',
+        e: '<strong>Chọn C</strong>. Với biến 0/1, <code>df.groupby(g)["gian_lan"].mean()</code> tính đúng tỷ lệ gian lận theo từng cặp (vùng, thiết bị).'
+      },
+
+      // --- TUẦN 4 ---
+      {
+        id: 'M4.1', w: 'T04', p: 'P1', title: 'Mẫu 4.1 (Dạng 1): Hồi quy OLS đơn trên 5 cặp (x, y)',
+        prompt: 'x = [1, 2, 3, 4, 5], y = [2, 3, 5, 4, 6].',
+        a: 'x̄ = 3, ȳ = 4. S<sub>xx</sub> = (−2)²+(−1)²+0²+1²+2² = <strong>10</strong>; S<sub>xy</sub> = (−2)(−2)+(−1)(−1)+0+(1)(0)+(2)(2) = <strong>9</strong>. Suy ra b<sub>1</sub> = 9/10 = 0.9, b<sub>0</sub> = 4 − 0.9(3) = 1.3 ⇒ <strong>ŷ = 1.3 + 0.9x</strong>.',
+        b: 'Tại x = 3: ŷ = 4.0, e = 5 − 4.0 = <strong>+1.0</strong>. Tại x = 4: ŷ = 4.9, e = 4 − 4.9 = <strong>−0.9</strong>.',
+        c: 'SSE(OLS) = (−0.2)² + (−0.1)² + 1² + (−0.9)² + 0.2² = <strong>1.9</strong>. Với đường y = x + 1: e = [0, 0, 1, −1, 0] ⇒ SSE = <strong>2.0</strong>. Đường OLS có SSE nhỏ hơn (1.9 &lt; 2.0).',
+        d: '<strong>Chọn C</strong> (Nhân y với 10 giữ nguyên hệ số tương quan Pearson r).',
+        e: '<strong>Chọn A</strong>. <code>(u*v).sum()/(u*u).sum()</code> tính S<sub>xy</sub>/S<sub>xx</sub> = b<sub>1</sub>.'
+      },
+      {
+        id: 'M4.2', w: 'T04', p: 'P1', title: 'Mẫu 4.2 (Dạng 2): 4 cuốn sách & Biến chỉ báo bìa cứng D',
+        prompt: 'I:(x=1,y=2,D=0), II:(x=3,y=4,D=0), III:(x=1,y=3,D=1), IV:(x=3,y=9,D=1).',
+        a: 'Phần dư: e<sub>1</sub>=2−a−b, e<sub>2</sub>=4−a−3b, e<sub>3</sub>=3−a−b−c, e<sub>4</sub>=9−a−3b−c. Thay vào 3 điều kiện chuẩn tắc thu hệ: (1) <code>4a + 8b + 2c = 18</code>; (2) <code>8a + 20b + 4c = 44</code>; (3) <code>2a + 4b + 2c = 12</code>.',
+        b: 'Giải hệ: trừ (1) cho 2×(3) ⇒ −2c = −6 ⇒ <strong>c = 3</strong>; thay lại tìm được <strong>b = 2, a = −1</strong>. Bìa mềm: <strong>ŷ = −1 + 2x</strong>; Bìa cứng: <strong>ŷ = 2 + 2x</strong>. Diễn giải: cùng thể tích, sách bìa cứng nặng hơn bìa mềm <strong>300 g</strong>. Phần dư e = [1, −1, −1, 1] ⇒ SSE = <strong>4</strong>.',
+        c: 'Khớp riêng: Bìa mềm qua (1,2),(3,4) có ŷ = 1 + x (b=1); Bìa cứng qua (1,3),(3,9) có ŷ = 3x (b=3) ⇒ SSE = <strong>0</strong>. Mô hình chung ép hai nhóm có cùng hệ số góc b nên SSE lớn hơn (4 &gt; 0).',
+        d: '<strong>Chọn B</strong> (Đổi D\'=1 cho bìa mềm: chặn mới a+c, góc vẫn b, hệ số D\' là −c).',
+        e: '<strong>Chọn A</strong>. <code>(D*e).sum()</code> kiểm tra điều kiện chuẩn tắc ∑D<sub>i</sub>e<sub>i</sub> = 0 (tổng phần dư sách bìa cứng bằng 0).'
+      },
+      {
+        id: 'M4.3', w: 'T04', p: 'P1', title: 'Mẫu 4.3 (Dạng 3): Phản ví dụ phi tuyến y = x² trên x = −2..2',
+        prompt: 'x = −2, −1, 0, 1, 2 và y = x².',
+        a: '5 cặp: (−2,4), (−1,1), (0,0), (1,1), (2,4). x̄ = 0, ȳ = 2. S<sub>xy</sub> = (−2)(2)+(−1)(−1)+0+(1)(−1)+(2)(2) = <strong>0</strong> ⇒ <strong>r = 0</strong>.',
+        b: 'Đường OLS: b<sub>1</sub> = 0, b<sub>0</sub> = 2 ⇒ <strong>ŷ = 2</strong>. Phần dư: e(0) = 0 − 2 = <strong>−2</strong>; e(2) = 4 − 2 = <strong>+2</strong>.',
+        c: 'Chỉ giữ x ≥ 0: (0,0), (1,1), (2,4) → dự đoán <strong>r &gt; 0</strong>. Tính: x̄ = 1, ȳ = 5/3; S<sub>xy</sub> = (−1)(−5/3) + 0 + (1)(7/3) = <strong>4 &gt; 0</strong> (khớp dự đoán).',
+        d: '<strong>Chọn C</strong> (Quan hệ phi tuyến chữ U đối xứng có thể cho tương quan tuyến tính bằng 0).',
+        e: '<strong>Chọn A</strong>. <code>np.corrcoef(x, x**2)[0, 1]</code> tính tương quan tuyến tính giữa x và x², bằng 0 do đối xứng.'
+      },
+
+      // --- TUẦN 5 ---
+      {
+        id: 'M5.1', w: 'T05', p: 'P2', title: 'Mẫu 5.1 (Dạng 1): 100 mối hàn — Xung khắc vs Độc lập',
+        prompt: '100 mối hàn: A đánh dấu 20, B đánh dấu 30, cả hai đánh dấu 6.',
+        a: 'Bảng 2×2: A có &amp; B có = 6, A có &amp; B không = 14 (tổng 20); A không &amp; B có = 24, A không &amp; B không = 56 (tổng 80); tổng cột B có = 30, B không = 70. P(đúng 1 người) = (14 + 24)/100 = <strong>38/100 = 0.38</strong>.',
+        b: 'P(A)P(B) = 0.2 × 0.3 = 0.06 = P(A∩B) ⇒ <strong>Độc lập</strong>. Vì P(A∩B) = 0.06 ≠ 0 ⇒ <strong>Không xung khắc</strong>.',
+        c: 'Nếu không có mối hàn nào được cả 2 đánh dấu (P(A∩B) = 0): P(A∪B) = 0.2 + 0.3 = <strong>0.5</strong>. Khi đó 0 ≠ 0.06 nên <strong>không còn độc lập</strong>.',
+        d: '<strong>Chọn B</strong> (Xung khắc với xác suất dương thì biết biến cố này xảy ra làm xác suất biến cố kia bằng 0).',
+        e: '<strong>Chọn C</strong>. <code>(A &amp; B).mean()</code> trả về tỷ lệ cả 2 cùng True = <strong>6/100</strong>.'
+      },
+      {
+        id: 'M5.2', w: 'T05', p: 'P2', title: 'Mẫu 5.2 (Dạng 2): Rút 2 bi từ hộp 6 trắng, 9 đen',
+        prompt: '6 bi trắng, 9 bi đen. Rút 2 bi liên tiếp không hoàn lại (và so sánh với có hoàn lại).',
+        a: 'Cây xác suất: Lượt 1 (T: 6/15, Đ: 9/15); Lượt 2 (nếu T→ T:5/14, Đ:9/14; nếu Đ→ T:6/14, Đ:8/14). P(đúng 1 trắng) = (6/15)(9/14) + (9/15)(6/14) = <strong>18/35</strong>.',
+        b: 'P(2 trắng) = (6/15)(5/14) = 30/210. P(≥1 trắng) = 1 − (9/15)(8/14) = 138/210. Suy ra P(2 trắng | ≥1 trắng) = 30/138 = <strong>5/23</strong>.',
+        c: 'Nếu hoàn lại: xác suất lượt 2 giữ nguyên 6/15 và 9/15. P(đúng 1 trắng) = 2×(6/15)(9/15) = <strong>12/25</strong>; P(2 trắng | ≥1 trắng) = (36/225)/(1 − 81/225) = 36/144 = <strong>1/4</strong>.',
+        d: '<strong>Chọn C</strong> (Giảm từ 6/15 xuống 5/14 vì tỷ lệ trắng còn lại giảm).',
+        e: '<strong>Chọn B</strong>. <code>rng.choice(hop, 2, replace=False)</code> rút 2 bi không hoàn lại.'
+      },
+      {
+        id: 'M5.3', w: 'T05', p: 'P2', title: 'Mẫu 5.3 (Dạng 3): Kho 20 phiếu & Công thức Bayes theo tham số d',
+        prompt: 'Nguồn A: d+1 phiếu (lỗi 1/2); B: 9 phiếu (lỗi 1/3); C: 10−d phiếu (lỗi 1/4).',
+        a: 'Ba biến cố xung khắc hợp thành F là A∩F, B∩F, C∩F. Xác suất: P(A∩F) = (d+1)/20 × 1/2 = <strong>(d+1)/40</strong>; P(B∩F) = 9/20 × 1/3 = <strong>3/20</strong>; P(C∩F) = (10−d)/20 × 1/4 = <strong>(10−d)/80</strong>.',
+        b: 'P(F) = [2(d+1) + 12 + (10−d)]/80 = <strong>(d + 24)/80</strong>. P(A|F) = [(d+1)/40] / [(d+24)/80] = <strong>2(d+1)/(d+24)</strong>. Mẫu số phải là P(F) toàn phần để chuẩn hóa lại không gian xác suất khi đã biết F xảy ra.',
+        c: 'Vì P(A|F) và P(C|F) có cùng mẫu số P(F) &gt; 0, ta chỉ cần so sánh 2 tử số: 2(d+1) &gt; 10 − d ⇔ 3d &gt; 8 ⇔ <strong>d ∈ {3, 4, 5, 6, 7, 8, 9}</strong>.',
+        d: '<strong>Chọn C</strong> (Xác suất hậu nghiệm tỷ lệ với tích tỷ trọng nguồn và xác suất lỗi tại nguồn đó).',
+        e: '<strong>Chọn C</strong>. <code>w[0]/w.sum()</code> tính P(A | linh kiện lỗi).'
+      },
+
+      // --- TUẦN 6 ---
+      {
+        id: 'M6.1', w: 'T06', p: 'P2', title: 'Mẫu 6.1 (Dạng 1): M = max hai xúc xắc (CDF & PMF)',
+        prompt: 'Gieo 2 xúc xắc cân đối độc lập, M là giá trị lớn nhất của 2 mặt.',
+        a: 'Số cặp thỏa M ≤ k là k² (1, 4, 9, 16, 25, 36). Vậy F<sub>M</sub>(k) = <strong>k²/36</strong> với k = 1..6.',
+        b: 'P(M = k) = F(k) − F(k−1) = <strong>(2k − 1)/36</strong> → lần lượt 1/36, 3/36, 5/36, 7/36, 9/36, 11/36 (tổng = 36/36 = 1).',
+        c: 'P(2 &lt; M ≤ 5) = F(5) − F(2) = 25/36 − 4/36 = <strong>21/36 = 7/12</strong>. P(M = 5 | M ≤ 5) = (9/36)/(25/36) = <strong>9/25</strong>.',
+        d: '<strong>Chọn A</strong> (Sáu giá trị không đồng khả năng vì số cặp kết quả tạo nên chúng khác nhau).',
+        e: '<strong>Chọn C: <code>9/36</code></strong> (Đếm số cặp có max ≤ 3 chia 36).'
+      },
+      {
+        id: 'M6.2', w: 'T06', p: 'P2', title: 'Mẫu 6.2 (Dạng 2): Lô 40 SP có 6 lỗi — Nhị thức, Siêu bội & Poisson',
+        prompt: 'Lô 40 SP (6 lỗi), kiểm tra 5 lượt (có hoàn lại vs không hoàn lại) và dây chuyền Poisson 4 lỗi/phút.',
+        a: '<strong>Có hoàn lại:</strong> X ~ B(5, 6/40), P(X=1) = <strong>5·(3/20)·(17/20)⁴</strong>. <strong>Không hoàn lại:</strong> X ~ H(40, 6, 5), P(X=1) = <strong>C(6,1)C(34,4)/C(40,5)</strong>.',
+        b: 'P(X ≥ 1) = 1 − P(X = 0): Có hoàn lại = <strong>1 − (17/20)⁵</strong>; Không hoàn lại = <strong>1 − C(34,5)/C(40,5)</strong>.',
+        c: '30 giây = 0.5 phút ⇒ λ = 4 × 0.5 = 2 ⇒ P(≥1 lỗi) = <strong>1 − e⁻²</strong>. Khác biệt: hai quy trình đầu cố định số lượt thử (n=5), còn Poisson đếm sự kiện trên khoảng thời gian liên tục không giới hạn trên.',
+        d: '<strong>Chọn C</strong> (Tỷ lệ lỗi còn lại giảm từ 6/40 xuống 5/39).',
+        e: '<strong>Chọn A</strong>. <code>hypergeom.pmf(1, 40, 6, 5)</code> là xác suất đúng 1 lỗi khi lấy không hoàn lại.'
+      },
+      {
+        id: 'M6.3', w: 'T06', p: 'P2', title: 'Mẫu 6.3 (Dạng 3): Số cuộc gọi Poisson(3) & Xác suất có điều kiện',
+        prompt: 'X ~ Pois(3). Xét 2 bản tin: X ≥ 1 và X ≥ 2.',
+        a: 'P(X = 2) = <strong>(9/2)e⁻³</strong>. P(X ≥ 2) = 1 − P(X=0) − P(X=1) = <strong>1 − 4e⁻³</strong>.',
+        b: 'P(X = 2 | X ≥ 1) = <strong>4.5e⁻³ / (1 − e⁻³)</strong>. P(X = 2 | X ≥ 2) = <strong>4.5e⁻³ / (1 − 4e⁻³)</strong>.',
+        c: 'Vì 0 &lt; 1 − 4e⁻³ &lt; 1 − e⁻³ nên mẫu số thứ hai nhỏ hơn ⇒ <strong>P(X=2 | X≥2) &gt; P(X=2 | X≥1)</strong>.',
+        d: '<strong>Chọn B</strong> (Phải chuẩn hóa lại trên các giá trị còn có thể xảy ra).',
+        e: '<strong>Chọn B</strong>. <code>1 - poisson.cdf(1, 3)</code> là P(X ≥ 2), nên biểu thức tính P(X = 2 | X ≥ 2).'
+      },
+
+      // --- TUẦN 7 ---
+      {
+        id: 'M7.1', w: 'T07', p: 'P2', title: 'Mẫu 7.1 (Dạng 1): Mật độ f(x) = cx trên [0, 2]',
+        prompt: 'f(x) = cx trên [0, 2] và bằng 0 ngoài [0, 2].',
+        a: '∫₀² cx dx = 2c = 1 ⇒ <strong>c = 1/2</strong>. Hàm CDF: F(x) = 0 nếu x &lt; 0; <strong>x²/4</strong> nếu 0 ≤ x ≤ 2; 1 nếu x &gt; 2.',
+        b: 'P(0.5 &lt; X ≤ 1) = F(1) − F(0.5) = 1/4 − 1/16 = <strong>3/16</strong>. E(X) = ∫₀² (x²/2)dx = <strong>4/3</strong>. E(X²) = ∫₀² (x³/2)dx = 2 ⇒ Var(X) = 2 − 16/9 = <strong>2/9</strong>.',
+        c: 'Trung vị m: m²/4 = 1/2 ⇒ <strong>m = √2 ≈ 1.414 &gt; E(X) ≈ 1.333</strong> (phân phối lệch trái).',
+        d: '<strong>Chọn A</strong> (f(2) = 1 là mật độ tại biên, còn P(X = 2) = 0).',
+        e: '<strong>Chọn D</strong>. <code>F(1) - F(0.5)</code> tính P(0.5 &lt; X ≤ 1) = 3/16.'
+      },
+      {
+        id: 'M7.2', w: 'T07', p: 'P2', title: 'Mẫu 7.2 (Dạng 2): Dây chuyền Đều U(8, 12) vs Chuẩn N(10, 1²)',
+        prompt: 'A ~ U(8, 12), B ~ N(10, 1²). Cho Φ(1) = 0.8413, Φ(2) = 0.9772.',
+        a: '<strong>A:</strong> P(&gt;11) = (12−11)/4 = <strong>0.25</strong>; P(&gt;12) = <strong>0</strong>. <strong>B:</strong> P(&gt;11) = 1 − Φ(1) = <strong>0.1587</strong>; P(&gt;12) = 1 − Φ(2) = <strong>0.0228</strong>.',
+        b: '<strong>A:</strong> P(9 ≤ A ≤ 11) = 2/4 = <strong>0.50</strong>. <strong>B:</strong> P(9 ≤ B ≤ 11) = 2Φ(1) − 1 = <strong>0.6826</strong>.',
+        c: 'Cả hai đều nhỏ hơn 70% (0.50 &lt; 0.70 và 0.6826 &lt; 0.70) nên <strong>không dây chuyền nào đạt yêu cầu</strong>.',
+        d: '<strong>Chọn B</strong> (Hai phân phối có miền giá trị khác nhau: U(8,12) bị chặn trên tại 12 còn Chuẩn trải dài tới +∞).',
+        e: '<strong>Chọn B</strong>. Hiệu 2 hàm <code>norm.cdf</code> cho xác suất nằm trong [9, 11] của dây chuyền B.'
+      },
+      {
+        id: 'M7.3', w: 'T07', p: 'P2', title: 'Mẫu 7.3 (Dạng 3): Chebyshev, LLN & CLT theo tham số d',
+        prompt: 'X ∈ {d+1, d+3} với xác suất 1/2 mỗi giá trị; M_n là trung bình n phép đo i.i.d.',
+        a: 'E(X) = <strong>d + 2</strong>, Var(X) = <strong>1</strong>. E(M<sub>n</sub>) = <strong>d + 2</strong>; do độc lập nên Var(M<sub>n</sub>) = Var(∑X<sub>i</sub>)/n² = n·1/n² = <strong>1/n</strong>.',
+        b: 'Chebyshev: P(|M<sub>n</sub> − (d+2)| ≥ 1/2) ≤ (1/n)/(1/4) = <strong>4/n</strong>. Khi n = 64: cận là 4/64 = <strong>1/16</strong>. Để ≤ 1/100 cần 4/n ≤ 1/100 ⇒ <strong>n ≥ 400</strong>. Theo LLN, xác suất tiến về <strong>0</strong> khi n → ∞.',
+        c: 'Với n = 64: SE = 1/8. Chuẩn hóa z = [(d−4)/16] / (1/8) = (d−4)/2 ⇒ xấp xỉ <strong>Φ((d−4)/2)</strong>. Khi d = 2: Φ(−1) &lt; 1/2; khi d = 8: Φ(2) &gt; 1/2.',
+        d: '<strong>Chọn B</strong> (CLT cho xấp xỉ sau chuẩn hóa, Chebyshev cho cận trên từ phương sai).',
+        e: '<strong>Chọn B</strong>. <code>min(1, v/(n*h**2))</code> tính cận trên Chebyshev cho trung bình mẫu.'
+      },
+
+      // --- TUẦN 8 ---
+      {
+        id: 'M8.1', w: 'T08', p: 'P2', title: 'Mẫu 8.1 (Dạng 1): Gián đoạn dịch vụ & Rút thẻ theo tham số d',
+        prompt: 'Số phút 0,1,2,3,4,5 tương ứng số ngày 5,2,2,1,0,2. Bổ sung d thẻ 0 phút rồi rút 2 thẻ không hoàn lại.',
+        a: 'Cỡ mẫu n = <strong>12</strong>. Trung vị (giữa vị trí 6 và 7) = (1+1)/2 = <strong>1 phút</strong>. Trung bình = (0×5+1×2+2×2+3×1+5×2)/12 = <strong>19/12 phút</strong>.',
+        b: 'P(≥2 phút) = 5/12. Biết có gián đoạn (&gt;0 phút, có 7 ngày): P(≥2 | &gt;0) = <strong>5/7</strong>.',
+        c: 'Tổng 12+d thẻ (5 thẻ ≥2 phút, 7+d thẻ &lt;2 phút). K ∈ {0, 1, 2}: P(K=0) = <strong>C(7+d,2)/C(12+d,2)</strong>; P(K=1) = <strong>5(7+d)/C(12+d,2)</strong>; P(K=2) = <strong>10/C(12+d,2)</strong>. F<sub>K</sub>(1) = 1 − 10/C(12+d,2). Không độc lập vì rút không hoàn lại.',
+        d: '<strong>Chọn B</strong> (Các ngày quan sát phải đại diện hợp lý cho điều kiện vận hành sắp tới).',
+        e: '<strong>Chọn A</strong>. <code>f[2:].sum()/f.sum()</code> tính tỷ lệ ngày có ít nhất 2 phút gián đoạn.'
+      },
+      {
+        id: 'M8.2', w: 'T08', p: 'P2', title: 'Mẫu 8.2 (Dạng 2): Bảng 2×2 Bayes với tỷ lệ nền 2% vs 10%',
+        prompt: 'Nhạy 96%, dương tính giả 8%. So sánh quần thể 1 (tỷ lệ nền 2%) và quần thể 2 (10%).',
+        a: 'Trên 10.000 người (QT1): Có bệnh (200: TP=192, FN=8); Không bệnh (9.800: FP=784, TN=9.016); Tổng dương = 976. P(bệnh | +) = 192/976 = <strong>12/61 ≈ 19.67%</strong>.',
+        b: 'QT2 (10%): TP = 960, FP = 720, Tổng dương = 1.680 ⇒ P(bệnh | +) = 960/1680 = <strong>4/7 ≈ 57.14%</strong>.',
+        c: 'P(không bệnh | +): QT1 = 49/61 (≈80.33%) &gt; QT2 = 3/7 (≈42.86%). Mẫu số là tổng người dương tính, khác mẫu số của 8% là tổng người không bệnh.',
+        d: '<strong>Chọn A</strong> (Tỷ lệ nền ban đầu khác nhau làm thay đổi giá trị thông tin của kết quả dương tính).',
+        e: '<strong>Chọn B</strong>. <code>b/(a+b)</code> là tỷ lệ người không có tình trạng trong số người dương tính.'
+      },
+      {
+        id: 'M8.3', w: 'T08', p: 'P2', title: 'Mẫu 8.3 (Dạng 3): Lợi nhuận 100 điện thoại & CLT',
+        prompt: 'Máy tốt +1tr (0.9), máy lỗi −2tr (0.1). 100 máy độc lập. Cho Φ(−1) = 0.1587.',
+        a: 'PMF: X = +1 (0.9), X = −2 (0.1). E(X) = 0.9 − 0.2 = <strong>0.7 triệu</strong>; E(X²) = 0.9 + 0.4 = 1.3 ⇒ Var(X) = 1.3 − 0.49 = <strong>0.81 (triệu²)</strong>.',
+        b: 'S = 1(100−K) − 2K = <strong>100 − 3K</strong>. Cách 1 (tổng 100 máy): E(S) = 70 triệu, Var(S) = 81 ⇒ SD(S) = <strong>9 triệu</strong>. Cách 2 (từ K~B(100,0.1)): E(S)=100−3(10)=70, SD(S)=3√9=9 triệu.',
+        c: 'CLT: Z = (61 − 70)/9 = −1 ⇒ P(S &lt; 61) ≈ Φ(−1) = <strong>0.1587</strong>.',
+        d: '<strong>Chọn A</strong> (Nếu lỗi theo lô không độc lập, phải xem lại phép cộng phương sai trước tiên).',
+        e: '<strong>Chọn B</strong>. Mô phỏng 10.000 lô để xấp xỉ xác suất tổng lợi nhuận một lô dưới 61 triệu.'
+      },
+
+      // --- TUẦN 9 ---
+      {
+        id: 'M9.1', w: 'T09', p: 'P3', title: 'Mẫu 9.1 (Dạng 1): Khoảng tin cậy Student-t cho khối lượng chuột',
+        prompt: 'Khối lượng 20, 22, 24, 26, 28 g với tần số 1, 2, 4, 2, 1. Cho t*(df=9) = 2.262.',
+        a: 'n = <strong>10</strong>; x̄ = 240/10 = <strong>24 g</strong>; SS = 1(16)+2(4)+4(0)+2(4)+1(16) = 48 ⇒ s² = 48/9 = <strong>16/3 g²</strong>.',
+        b: 'Chưa biết σ, tổng thể chuẩn → dùng <strong>Student-t (df = 9)</strong>. SE = √(16/30) = 4/√30 g. CI 95%: <strong>24 ± 2.262·(4/√30) ≈ [22.35; 25.65] g</strong>.',
+        c: 'Đổi sang mg (nhân 1000): trung bình và hai đầu mút nhân <strong>1000</strong>; phương sai nhân <strong>10⁶</strong>.',
+        d: '<strong>Chọn B</strong> (Khoảng tin cậy mô tả trung bình khối lượng tổng thể μ).',
+        e: '<strong>Chọn B</strong>. <code>x.std(ddof=1)/np.sqrt(x.size)</code> tính SE = s/√n.'
+      },
+      {
+        id: 'M9.2', w: 'T09', p: 'P3', title: 'Mẫu 9.2 (Dạng 2): Khoảng tin cậy tỷ lệ (135 Có / 500) & Cỡ mẫu',
+        prompt: 'n = 500, 135 Có, 365 Không. Dùng z = 1.96.',
+        a: 'p̂ = 135/500 = <strong>0.27</strong>. Điều kiện: np̂ = 135 ≥ 10, n(1−p̂) = 365 ≥ 10 (đạt). CI 95%: <strong>0.27 ± 1.96√(0.27×0.73/500) ≈ [0.231; 0.309]</strong>.',
+        b: 'Tỷ lệ Không = 1 − p ⇒ CI 95% là [1 − 0.309; 1 − 0.231] = <strong>[0.691; 0.769]</strong> (trùng khớp tính trực tiếp với p̂ = 0.73).',
+        c: 'n ≥ ⌈1.96² × 0.27 × 0.73 / 0.03²⌉ = ⌈841.31⌉ = <strong>842 người</strong>.',
+        d: '<strong>Chọn B</strong> (Công thức biên sai số không lượng hóa được sai lệch tự chọn).',
+        e: '<strong>Chọn A</strong>. <code>np.ceil</code> làm tròn lên để cỡ mẫu nguyên đảm bảo biên sai số ≤ 0.03.'
+      },
+      {
+        id: 'M9.3', w: 'T09', p: 'P3', title: 'Mẫu 9.3 (Dạng 3): So sánh SE và ME của 3 nhóm A, B, C',
+        prompt: 'p̂ = 0.25. A(n=400, 95%, z=1.96), B(n=1600, 95%, z=1.96), C(n=1600, 99%, z=2.576).',
+        a: 'SE<sub>A</sub> = √(3/16)/20 = <strong>√3/80</strong>; SE<sub>B</sub> = SE<sub>C</sub> = <strong>√3/160</strong>. ME<sub>A</sub> = 1.96√3/80; ME<sub>B</sub> = 1.96√3/160; ME<sub>C</sub> = 2.576√3/160. Chỉ <strong>ME</strong> phụ thuộc mức tin cậy.',
+        b: 'Độ rộng B/A = <strong>1/2</strong> (ảnh hưởng của cỡ mẫu: tăng n 4 lần giảm độ rộng đi 2 lần). Độ rộng C/B = <strong>2.576/1.96 ≈ 1.314</strong> (ảnh hưởng của mức tin cậy: tăng mức tin cậy làm khoảng rộng hơn).',
+        c: 'Muốn ME giảm còn 1/3 của A (cùng mức 95% và p̂) ⇒ tăng n lên 3² = 9 lần ⇒ n = 9 × 400 = <strong>3.600</strong>.',
+        d: '<strong>Chọn A</strong> (Tỷ lệ dài hạn các khoảng do quy trình tạo ra chứa tham số).',
+        e: '<strong>Chọn A</strong>. <code>z * np.sqrt(0.25*0.75/n)</code> in ra 3 biên sai số ME của A, B, C.'
+      },
+
+      // --- TUẦN 10 ---
+      {
+        id: 'M10.1', w: 'T10', p: 'P3', title: 'Mẫu 10.1 (Dạng 1): Phân phối Bootstrap chính xác mẫu (1, 1, 4)',
+        prompt: 'Mẫu gốc (1, 1, 4), rút có hoàn lại 3 vị trí.',
+        a: 'Có 3³ = <strong>27 dãy có thứ tự</strong>. Phải đếm riêng hai vị trí mang giá trị 1 vì mỗi vị trí có xác suất 1/3 (tổng xác suất rút được số 1 là 2/3, số 4 là 1/3).',
+        b: 'K ~ B(3, 1/3): <strong>K=0</strong> (TB=1, P=8/27); <strong>K=1</strong> (TB=2, P=12/27); <strong>K=2</strong> (TB=3, P=6/27); <strong>K=3</strong> (TB=4, P=1/27).',
+        c: 'E(TB<sub>boot</sub>) = (1×8 + 2×12 + 3×6 + 4×1)/27 = 54/27 = <strong>2</strong> (bằng đúng trung bình mẫu gốc (1+1+4)/3 = 2).',
+        d: '<strong>Chọn A</strong> (Tăng số lần mô phỏng chỉ giảm dao động mô phỏng bootstrap).',
+        e: '<strong>Chọn D</strong>. <code>r.mean(axis=1)</code> tính trung bình theo từng hàng (mỗi hàng 1 mẫu bootstrap).'
+      },
+      {
+        id: 'M10.2', w: 'T10', p: 'P3', title: 'Mẫu 10.2 (Dạng 2): Đọc bảng Bootstrap & Rút theo cụm máy',
+        prompt: 'Mẫu gốc: TB=5.8, TV=5.1. Bootstrap TB(SD=0.8, [4.5; 7.7]); TV(SD=0.6, [4.1; 6.4]).',
+        a: '<strong>Trung bình:</strong> SE<sub>boot</sub> = 0.8, CI phân vị 95% = <strong>[4.5; 7.7]</strong>. <strong>Trung vị:</strong> SE<sub>boot</sub> = 0.6, CI phân vị 95% = <strong>[4.1; 6.4]</strong>.',
+        b: 'TB: độ rộng <strong>3.2</strong>, khoảng cách hai phía 5.8−4.5 = 1.3 và 7.7−5.8 = 1.9. TV: độ rộng <strong>2.3</strong>, khoảng cách 5.1−4.1 = 1.0 và 6.4−5.1 = 1.3. <strong>Cả hai đều không đối xứng</strong> (lệch phải).',
+        c: '<strong>Chọn B</strong> (Rút 4 máy có hoàn lại và giữ nguyên cả 2 lượt đo của mỗi máy để bảo toàn cấu trúc phụ thuộc trong máy).',
+        d: '<strong>Chọn A</strong> (Khoảng cho trung vị hẹp hơn ở mẫu này; hai tham số có ý nghĩa riêng).',
+        e: '<strong>Chọn A</strong>. <code>np.quantile(med, [0.025, 0.975])</code> lấy hai đầu mút khoảng phân vị 95% cho trung vị tổng thể.'
+      },
+      {
+        id: 'M10.3', w: 'T10', p: 'P3', title: 'Mẫu 10.3 (Dạng 3): Kiểm định tung xu 20 lần (16 ngửa)',
+        prompt: '20 lượt độc lập, 16 mặt ngửa. Số dãy 16..20 ngửa: 4845, 1140, 190, 20, 1 trên 1.048.576.',
+        a: 'H<sub>0</sub>: p = 1/2, H<sub>A</sub>: p &gt; 1/2. Thống kê T = số mặt ngửa ~ <strong>B(20, 0.5)</strong> dưới H<sub>0</sub>.',
+        b: 'p<sub>1 phía</sub> = (4845 + 1140 + 190 + 20 + 1)/1.048.576 = <strong>6196 / 1.048.576 ≈ 0.00591</strong>.',
+        c: 'Hai phía (|X−10| ≥ 6 ⇒ X ≤ 4 hoặc X ≥ 16): p<sub>2 phía</sub> = 2 × 6196/1.048.576 = <strong>12392 / 1.048.576 ≈ 0.01182</strong>. Ở α = 0.01: kiểm định 1 phía <strong>bác bỏ H<sub>0</sub></strong> (0.00591 &lt; 0.01), kiểm định 2 phía <strong>chưa bác bỏ H<sub>0</sub></strong> (0.01182 &gt; 0.01).',
+        d: '<strong>Chọn A</strong> (Xác suất thu ít nhất 16 mặt ngửa nếu đồng xu cân đối).',
+        e: '<strong>Chọn C</strong>. <code>X.sf(15)</code> = P(X &gt; 15) = P(X ≥ 16).'
+      },
+
+      // --- TUẦN 11 ---
+      {
+        id: 'M11.1', w: 'T11', p: 'P3', title: 'Mẫu 11.1 (Dạng 1): Kiểm định t một trung bình (n=25, x̄=52, s=5)',
+        prompt: 'Mục tiêu μ ≤ 50s. n=25, x̄=52, s=5. Cho t*(1 phía)=1.711, t*(2 phía)=2.064.',
+        a: 'H<sub>0</sub>: μ ≤ 50 (biên μ = 50), H<sub>A</sub>: μ &gt; 50. Thống kê T = (52 − 50)/(5/√25) = <strong>2.0</strong> (df = 24).',
+        b: 'Vì T = 2.0 &gt; 1.711 ⇒ <strong>Bác bỏ H<sub>0</sub></strong> ở mức 5%: có bằng chứng thời gian trung bình vượt quá 50 giây.',
+        c: 'Nếu đặt trước đối thuyết 2 phía H<sub>A</sub>: μ ≠ 50: |T| = 2.0 &lt; 2.064 ⇒ <strong>Chưa bác bỏ H<sub>0</sub></strong> ở mức 5% (khác quyết định ý b).',
+        d: '<strong>Chọn B</strong> (Để hướng kiểm định phản ánh câu hỏi đặt ra và giữ đúng mức sai lầm đã chọn).',
+        e: '<strong>Chọn D</strong>. <code>t.sf(T, dfree)</code> trả về p-value đuôi phải cho H<sub>A</sub>: μ &gt; 50.'
+      },
+      {
+        id: 'M11.2', w: 'T11', p: 'P3', title: 'Mẫu 11.2 (Dạng 2): Kiểm định Z một tỷ lệ (130/200, p0=0.60)',
+        prompt: 'n=200, k=130, p0=0.60, ngưỡng 1 phía 1.645, √48 ≈ 6.93.',
+        a: 'p̂ = 130/200 = <strong>0.65</strong>. Điều kiện: np<sub>0</sub> = 120 ≥ 10, n(1−p<sub>0</sub>) = 80 ≥ 10 (đạt). SE<sub>0</sub> = √(0.6×0.4/200) = <strong>√48/200 ≈ 0.03464</strong>.',
+        b: 'Z = (0.65 − 0.60) / (√48/200) = <strong>10/√48 ≈ 1.443 &lt; 1.645</strong> ⇒ <strong>Chưa bác bỏ H<sub>0</sub></strong> ở mức 5%.',
+        c: 'Để bác bỏ: (k/200 − 0.60)/(√48/200) ≥ 1.645 ⇔ k − 120 ≥ 1.645 × 6.93 ≈ 11.4 ⇒ <strong>k<sub>min</sub> = 132 người</strong>.',
+        d: '<strong>Chọn C</strong> (Bằng chứng chưa đủ để kết luận tỷ lệ vượt 60%).',
+        e: '<strong>Chọn A</strong>. Mẫu số bắt buộc dùng <code>p0</code> dưới H<sub>0</sub>.'
+      },
+      {
+        id: 'M11.3', w: 'T11', p: 'P3', title: 'Mẫu 11.3 (Dạng 3): Sai lầm Loại I, Loại II, Lực & Tối ưu tổn thất',
+        prompt: 'Ngưỡng A (α=5%, Power=80%); Ngưỡng B (α=10%, Power=92%). 900 ca bình thường, 100 ca lỗi.',
+        a: 'Loại I: báo động khi bình thường (A: 5%, B: 10%). Loại II: bỏ sót khi có lỗi (A: 20%, B: 8%). Lực kiểm định: <strong>A = 80%, B = 92%</strong>.',
+        b: 'Trên 1.000 ca: <strong>Ngưỡng A</strong> có FP = 45, FN = 20. <strong>Ngưỡng B</strong> có FP = 90, FN = 8.',
+        c: 'Chi phí bỏ sót = 10: Loss<sub>A</sub> = 45 + 200 = 245; Loss<sub>B</sub> = 90 + 80 = <strong>170 (Chọn B)</strong>. Chi phí bỏ sót = 2: Loss<sub>A</sub> = 45 + 40 = <strong>85 (Chọn A)</strong>; Loss<sub>B</sub> = 90 + 16 = 106.',
+        d: '<strong>Chọn B</strong> (Trong các ca lỗi mức vừa, xác suất phát hiện là 92%).',
+        e: '<strong>Chọn A</strong>. <code>fp + 10*fn</code> tính tổn thất kỳ vọng của A và B khi bỏ sót tốn 10.'
+      },
+
+      // --- TUẦN 12 ---
+      {
+        id: 'M12.1', w: 'T12', p: 'P4', title: 'Mẫu 12.1 (Dạng 1): Kết quả tiềm năng của 5 sinh viên A–E',
+        prompt: 'A(80,70,Z=1), B(76,72,Z=0), C(68,70,Z=1), D(84,76,Z=0), E(78,72,Z=1).',
+        a: 'Quan sát Y (Phản thực): A = 80 (70), B = 72 (76), C = 68 (70), D = 76 (84), E = 78 (72).',
+        b: 'τ = [+10, +4, −2, +8, +6]. <strong>ATE</strong> = 26/5 = <strong>5.2</strong>; <strong>ATT</strong> = (10−2+6)/3 = <strong>14/3</strong>; <strong>ATC</strong> = (4+8)/2 = <strong>6</strong>. Kiểm tra: (3/5)(14/3) + (2/5)(6) = 2.8 + 2.4 = 5.2 = ATE.',
+        c: 'TB quan sát nhóm Z=1: 226/3 ≈ 75.33; nhóm Z=0: 74 ⇒ Chênh lệch = <strong>4/3 ≈ 1.33 ≠ 5.2</strong> (khác ATE do thiên lệch chọn). Thực tế không quan sát được điểm phản thực.',
+        d: '<strong>Chọn C</strong> (ATE dương vẫn có thể có cá thể chịu tác động âm, như SV C có τ = −2).',
+        e: '<strong>Chọn B</strong>. <code>tau[Z == 1].mean()</code> tính <strong>ATT</strong>.'
+      },
+      {
+        id: 'M12.2', w: 'T12', p: 'P4', title: 'Mẫu 12.2 (Dạng 2): Ba giả định nhân quả (Positivity, Ignorability, SUTVA)',
+        prompt: 'Năm nhất bắt buộc PP mới; động cơ học tập không ghi; chia sẻ tài liệu giữa 2 nhóm.',
+        a: 'Quy định năm nhất → đe dọa <strong>Positivity/Chồng lấn</strong> (không có nhóm đối chứng năm 1). Động cơ không ghi → đe dọa <strong>Ignorability</strong> (nhiễu ẩn). Chia sẻ tài liệu → đe dọa <strong>SUTVA</strong> (hiệu ứng lan truyền giữa các đơn vị).',
+        b: '<strong>Chọn B</strong> (Cho phép cả 2 PP, ngẫu nhiên hóa trong từng năm, chặn trao đổi tài liệu; nếu buộc loại năm 1 thì quần thể đích chỉ gồm các năm sau).',
+        c: 'Trong tầng mẫu 5 SV đó <strong>không quan sát thấy</strong> cả 2 PP; nhưng <strong>chưa thể kết luận</strong> xác suất tổng thể bằng 0 vì cỡ mẫu nhỏ (n=5) có thể ngẫu nhiên rơi vào cùng 1 PP.',
+        d: '<strong>Chọn C</strong> (Cho phép so sánh trong từng năm đủ 2 nhóm nhưng chưa xử lý được động cơ chưa đo).',
+        e: '<strong>Chọn C</strong>. <code>pd.crosstab</code> chỉ cho thấy không quan sát thấy 1 PP trong tầng mẫu; cần biết cơ chế phân bổ để kết luận về Positivity tổng thể.'
+      },
+      {
+        id: 'M12.3', w: 'T12', p: 'P4', title: 'Mẫu 12.3 (Dạng 3): Thiết kế RCT 80 SV & Vấn đề không tuân thủ',
+        prompt: 'PA I: 40 người đến sớm học mới; PA II: bốc thăm 40/80. Trong PA II có 5 người gán mới lại dùng cũ.',
+        a: 'Đơn vị gán: từng sinh viên; Can thiệp: PP mới; Đối chứng: PP cũ; Kết quả: điểm bài kiểm tra chuẩn hóa sau 4 tuần (cùng quy trình chấm ở cả 2 nhóm).',
+        b: 'PA I gây thiên lệch chọn (đặc điểm như tính kỷ luật/động cơ gắn với cả việc đến sớm lẫn điểm cao); PA II gán ngẫu nhiên cân bằng biến nền.',
+        c: 'Bảng 2×2 (Được gán × Thực dùng): Mới → (35, 5 | 40); Cũ → (0, 40 | 40); Tổng cột → (35, 45 | 80). So sánh theo thực dùng đẩy 5 người không tuân thủ sang nhóm cũ, làm phá vỡ cân bằng ngẫu nhiên ban đầu.',
+        d: '<strong>Chọn B</strong> (Mỗi sinh viên có xác suất được gán cách mới bằng 1/2).',
+        e: '<strong>Chọn B</strong>. <code>rng.choice(ids, size=40, replace=False)</code> bốc thăm 40 mã không hoàn lại.'
+      },
+
+      // --- TUẦN 13 (5 BÀI MẪU) ---
+      {
+        id: 'M13.1', w: 'T13', p: 'P4', title: 'Mẫu 13.1 (Dạng 1): Hiệu lực nội tại vs bên ngoài (Thiết kế A & B)',
+        prompt: 'A: 8 lớp tự nguyện, bốc thăm 4 mới/4 cũ. B: 8 lớp chọn ngẫu nhiên, GV tự chọn PP. Mỗi lớp 30 SV.',
+        a: '<strong>A:</strong> tuyển tự nguyện (hiệu lực bên ngoài thấp) nhưng gán ngẫu nhiên lớp (hiệu lực nội tại cao). <strong>B:</strong> chọn lớp ngẫu nhiên (hiệu lực bên ngoài cao) nhưng GV tự chọn (hiệu lực nội tại thấp).',
+        b: 'Ở A có 8 × 30 = <strong>240 điểm quan sát</strong> nhưng chỉ có <strong>8 đơn vị phân bổ</strong> (8 lớp). SV cùng lớp nhận chung 1 phân bổ nên không độc lập.',
+        c: '<strong>Chọn B</strong> (Giữ chọn 8 lớp ngẫu nhiên và bốc thăm gán 4 mới/4 cũ để đạt cả 2 hiệu lực).',
+        d: '<strong>Chọn B</strong> (Phải bổ sung một lớp mới và gán ở cấp lớp mới tăng số đơn vị phân bổ).',
+        e: '<strong>Chọn D</strong>. <code>df["ma_lop"].nunique()</code> đếm số đơn vị phân bổ = 8 lớp.'
+      },
+      {
+        id: 'M13.2', w: 'T13', p: 'P4', title: 'Mẫu 13.2 (Dạng 2): Hồi phục theo tuổi & Chuẩn hóa 60%/40%',
+        prompt: '<50 tuổi: Mới 72/80, Cũ 171/190. ≥50 tuổi: Mới 40/120, Cũ 22/60.',
+        a: 'Tỷ lệ &lt;50 tuổi: Mới = 80/200 = <strong>40%</strong>; Cũ = 190/250 = <strong>76%</strong>. Có chồng lấn ở cả 2 tầng nhưng <strong>mất cân bằng tuổi rất mạnh</strong>.',
+        b: 'Tỷ lệ thô: Mới = 112/200 = 56%, Cũ = 193/250 = 77.2% ⇒ Chênh thô = <strong>−21.2 điểm %</strong>. Theo tầng: &lt;50 tuổi (90% − 90% = <strong>0%</strong>); ≥50 tuổi (33.33% − 36.67% = <strong>−3.33 điểm %</strong>).',
+        c: 'Chuẩn hóa (60% &lt;50, 40% ≥50): Mới = 0.6(90%) + 0.4(33.33%) = 67.33%; Cũ = 0.6(90%) + 0.4(36.67%) = 68.67% ⇒ Chênh chuẩn hóa = <strong>−1.33 điểm %</strong> (giảm mạnh sai lệch do nhiễu tuổi).',
+        d: '<strong>Chọn A</strong> (Có thể so sánh trong cả hai tầng nhưng vẫn có thể còn biến nhiễu khác).',
+        e: '<strong>Chọn B</strong>. <code>g["v"].sum()/g["n"].sum()</code> tính tỷ lệ hồi phục thô theo nhóm điều trị.'
+      },
+      {
+        id: 'M13.3', w: 'T13', p: 'P4', title: 'Mẫu 13.3 (Dạng 3): Thí nghiệm phân khối 10 lớp (Cao & Thấp)',
+        prompt: 'Cao (4 lớp): Mới 84,86; Cũ 80,82. Thấp (6 lớp): Mới 72,74,76; Cũ 66,68,70.',
+        a: 'Đơn vị phân bổ: lớp (10 lớp); đơn vị đo: điểm TB lớp. Chênh lệch: Khối Cao = 85 − 81 = <strong>+4</strong>; Khối Thấp = 74 − 68 = <strong>+6</strong>.',
+        b: 'Trọng số sinh viên tham gia (4/10 và 6/10): 0.4(4) + 0.6(6) = <strong>5.2 điểm</strong> (khác TB cộng không trọng số 5.0).',
+        c: 'Quần thể mới (70% cao, 30% thấp): 0.7(4) + 0.3(6) = <strong>4.6 điểm</strong>.',
+        d: '<strong>Chọn C</strong> (Cơ cấu quần thể đích thay đổi trong khi tác động ở hai khối khác nhau).',
+        e: '<strong>Chọn D</strong>. <code>np.average([a,b], weights=[4,6])</code> nhắm đến 10 lớp tham gia có sĩ số bằng nhau.'
+      },
+      {
+        id: 'M13.4', w: 'T13', p: 'P4', title: 'Mẫu 13.4 (Dạng 4): Kiểm định A/B Testing (1200 người/nhóm)',
+        prompt: 'A: 90/1200; B: 126/1200. Ngưỡng 2 phía 5% là 1.96; √0.0001365 ≈ 0.01168.',
+        a: 'p̂<sub>A</sub> = 7.5%, p̂<sub>B</sub> = 10.5%. Chênh lệch = <strong>+3 điểm phần trăm</strong>; Mức tăng tương đối = 3/7.5 = <strong>+40%</strong>.',
+        b: 'H<sub>0</sub>: p<sub>A</sub> = p<sub>B</sub>, H<sub>A</sub>: p<sub>A</sub> ≠ p<sub>B</sub>. Tỷ lệ gộp p̂ = 216/2400 = <strong>0.09</strong>. Kỳ vọng mỗi nhóm: 108 hoàn tất và 1092 không (đều ≥ 10, thỏa điều kiện chuẩn).',
+        c: 'SE<sub>pool</sub> ≈ 0.01168 ⇒ Z = 0.03/0.01168 ≈ <strong>2.568 &gt; 1.96</strong> ⇒ <strong>Bác bỏ H<sub>0</sub></strong> ở mức 5% (giao diện B có tỷ lệ hoàn tất cao hơn có ý nghĩa).',
+        d: '<strong>Chọn A</strong> (Chỉ diễn giải tác động của giao diện lên tỷ lệ hoàn tất trong thử nghiệm).',
+        e: '<strong>Chọn A</strong>. <code>100 * np.diff(k/n)[0]</code> trả về chênh lệch B trừ A = 3 điểm phần trăm.'
+      },
+      {
+        id: 'M13.5', w: 'T13', p: 'P4', title: 'Mẫu 13.5 (Dạng 5): Thuần tập (Cohort) vs Bệnh chứng (Case-Control)',
+        prompt: 'NC I: 100 phơi nhiễm (20 mắc), 200 không (20 mắc). NC II: 40 bệnh (24 phơi nhiễm), 80 chứng (24 phơi nhiễm).',
+        a: '<strong>NC I: Thuần tập (Cohort)</strong> — Bảng 2×2: E+(20, 80 | 100), E−(20, 180 | 200). <strong>NC II: Bệnh chứng (Case-Control)</strong> — Bảng 2×2: E+(24, 24 | 48), E−(16, 56 | 72), tổng cột Bệnh=40, Chứng=80.',
+        b: 'NC I: R<sub>1</sub> = 20%, R<sub>0</sub> = 10%, Hiệu nguy cơ RD = <strong>+10 điểm %</strong>, <strong>RR = 2.0</strong>, <strong>OR = (20×180)/(80×20) = 2.25</strong> (OR khác RR vì tỷ lệ mắc không quá hiếm).',
+        c: 'NC II: <strong>OR = (24×56)/(16×24) = 3.5</strong>. Nhân đôi số người chứng ở cả 2 mức phơi nhiễm sẽ triệt tiêu hệ số 2 ở tử và mẫu nên <strong>OR giữ nguyên bằng 3.5</strong>.',
+        d: '<strong>Chọn C</strong> (Số ca và số chứng được cố định qua cơ chế chọn mẫu).',
+        e: '<strong>Chọn B</strong>. <code>(case[0]*ctrl[1])/(case[1]*ctrl[0])</code> tính đúng OR = (a·d)/(b·c).'
+      },
+
+      // --- TUẦN 14 ---
+      {
+        id: 'M14.1', w: 'T14', p: 'P4', title: 'Mẫu 14.1 (Dạng 1): Kiểm định tương quan ρ = 0 từ bảng tần số 12 người',
+        prompt: '(x,y,f): (2,10,3), (2,14,1), (4,10,1), (4,14,7). Ngưỡng t*(df=10) = 2.228.',
+        a: 'n = 12; x̄ = 40/12 = <strong>10/3</strong>; ȳ = 152/12 = <strong>38/3</strong>. S<sub>xx</sub> = <strong>32/3</strong>, S<sub>yy</sub> = <strong>128/3</strong>, S<sub>xy</sub> = <strong>40/3</strong> ⇒ r = 40/√(32×128) = 40/64 = <strong>0.625</strong>.',
+        b: 'b<sub>1</sub> = 40/32 = <strong>1.25</strong>; b<sub>0</sub> = 38/3 − 1.25(10/3) = <strong>8.5</strong> ⇒ <strong>ŷ = 8.5 + 1.25x</strong>. Tại x = 3: ŷ = <strong>12.25 triệu</strong>.',
+        c: 'Cỡ mẫu n = <strong>12</strong> (tổng tần số, không phải 4 hàng bảng); df = 10. t = 0.625√(10/(1 − 0.625²)) ≈ <strong>2.532 &gt; 2.228</strong> ⇒ <strong>Bác bỏ H<sub>0</sub></strong> ở mức 5% (có bằng chứng liên hệ tuyến tính).',
+        d: '<strong>Chọn A</strong> (Có bằng chứng về liên hệ tuyến tính trong tổng thể theo các giả định).',
+        e: '<strong>Chọn D</strong>. <code>df.loc[idx, ["x", "y"]].corr()</code> khôi phục đủ 12 cá nhân trước khi tính Pearson r.'
+      },
+      {
+        id: 'M14.2', w: 'T14', p: 'P4', title: 'Mẫu 14.2 (Dạng 2): So sánh RSS, TSS & R² của Mô hình A và B',
+        prompt: 'y = [3, 5, 4, 6, 7]; A = [2.6, 5.4, 4.3, 5.5, 7.2]; B = [4, 5, 5, 5, 6].',
+        a: 'e<sub>A</sub> = [0.4, −0.4, −0.3, 0.5, −0.2] ⇒ RSS<sub>A</sub> = <strong>0.7</strong>. e<sub>B</sub> = [−1, 0, −1, 1, 1] ⇒ RSS<sub>B</sub> = <strong>4</strong>.',
+        b: 'ȳ = 5 ⇒ TSS = 4 + 0 + 1 + 1 + 4 = <strong>10</strong>. R²<sub>A</sub> = 1 − 0.7/10 = <strong>0.93</strong>; R²<sub>B</sub> = 1 − 4/10 = <strong>0.60</strong>. Dự đoán hằng bằng ȳ cho RSS = TSS = <strong>10</strong>.',
+        c: 'Đổi kg → g (nhân 1000): RSS tăng <strong>10⁶ lần</strong>, còn <strong>R² giữ nguyên</strong> (không có đơn vị).',
+        d: '<strong>Chọn C</strong> (Trên cùng bộ dữ liệu, R² cao hơn đồng nghĩa RSS nhỏ hơn).',
+        e: '<strong>Chọn B</strong>. Biểu thức tính <strong>R²</strong> so với dự đoán hằng bằng trung bình của y.'
+      },
+      {
+        id: 'M14.3', w: 'T14', p: 'P4', title: 'Mẫu 14.3 (Dạng 3): So sánh RSE và R² trên hai mẫu A (n=32) & B (n=12)',
+        prompt: 'A: n=32, RSS=120, TSS=600. B: n=12, RSS=90, TSS=450.',
+        a: '<strong>Mẫu A:</strong> RSE = √(120/30) = <strong>2 giây</strong>, R² = 1 − 120/600 = <strong>0.8</strong>. <strong>Mẫu B:</strong> RSE = √(90/10) = <strong>3 giây</strong>, R² = 1 − 90/450 = <strong>0.8</strong>.',
+        b: 'Mẫu B có mức phân tán phần dư lớn hơn (3s &gt; 2s). R² không phân biệt được vì cả hai đều bằng 0.8.',
+        c: 'RSS<sub>A</sub> = 2² × 30 = 120 &gt; RSS<sub>B</sub> = 3² × 10 = 90 (ngược thứ tự với RSE vì cỡ mẫu n khác nhau).',
+        d: '<strong>Chọn A</strong> (Cùng R² không bảo đảm cùng RSE).',
+        e: '<strong>Chọn D</strong>. <code>np.sqrt(rss / nu)</code> tính đúng RSE với bậc tự do nu = n − 2.'
+      },
+
+      // --- TUẦN 15 ---
+      {
+        id: 'M15.1', w: 'T15', p: 'P4', title: 'Mẫu 15.1 (Dạng 1): Quá khớp đa thức bậc 1, 2, 4, 8, 12',
+        prompt: 'Train RMSE: 0.80, 0.41, 0.22, 0.09, 0.02. Test RMSE: 0.84, 0.47, 0.25, 1.90, 9.70.',
+        a: 'Khoảng cách (Test − Train): <strong>0.04, 0.06, 0.03, 1.81, 9.68</strong> giây.',
+        b: 'Min huấn luyện: <strong>bậc 12</strong> (0.02). Min ngoài mẫu: <strong>bậc 4</strong> (0.25). Bước đầu tiên quá khớp: từ <strong>bậc 4 sang bậc 8</strong> (Train giảm 0.22→0.09 nhưng Test vọt 0.25→1.90).',
+        c: 'Với n = 100: RSS<sub>4</sub> = 100 × 0.25² = <strong>6.25 s²</strong>; RSS<sub>8</sub> = 100 × 1.90² = <strong>361 s²</strong>. Sai số RMSE tăng 1.90 − 0.25 = <strong>1.65 giây</strong>.',
+        d: '<strong>Chọn C</strong> (Bậc 12 khớp rất sát dữ liệu huấn luyện nhưng sai số rất lớn ngoài mẫu).',
+        e: '<strong>Chọn A: <code>4</code></strong>. <code>loi.argmin()</code> trả về vị trí 2, <code>bac[2]</code> trả về bậc 4.'
+      },
+      {
+        id: 'M15.2', w: 'T15', p: 'P4', title: 'Mẫu 15.2 (Dạng 2): Hồi quy Logistic η = −4 + 0.08x',
+        prompt: 'log-odds = −4 + 0.08x. Cho exp(0.8) ≈ 2.23, ln(3) ≈ 1.10.',
+        a: '<strong>x=40:</strong> η=−0.8, odds=e⁻⁰·⁸≈0.448, p≈<strong>0.310</strong>. <strong>x=50:</strong> η=0, odds=1, p=<strong>0.500</strong>. <strong>x=60:</strong> η=0.8, odds=e⁰·⁸≈2.23, p≈<strong>0.690</strong>.',
+        b: 'Mỗi bước tăng 10 điểm, <strong>tỷ số odds luôn không đổi bằng e⁰·⁸ ≈ 2.23</strong>; còn chênh lệch xác suất thay đổi qua từng bước (0.190, 0.190, rồi giảm ở bước 60→70).',
+        c: 'p ≥ 0.75 ⇔ odds ≥ 3 ⇔ −4 + 0.08x ≥ ln(3) ≈ 1.10 ⇔ 0.08x ≥ 5.10 ⇒ x ≥ 63.75 ⇒ <strong>x<sub>min</sub> = 64 điểm</strong>.',
+        d: '<strong>Chọn B</strong> (Mỗi điểm làm log-odds tăng 0.08 và nhân odds với exp(0.08)).',
+        e: '<strong>Chọn C</strong>. <code>1 / (1 + np.exp(-eta))</code> là công thức Sigmoid đúng.'
+      },
+      {
+        id: 'M15.3', w: 'T15', p: 'P4', title: 'Mẫu 15.3 (Dạng 3): Phân loại 8 giao dịch theo ngưỡng 0.5, 0.4, 0.3',
+        prompt: 'p = [0.12, 0.33, 0.45, 0.52, 0.60, 0.71, 0.28, 0.88]; y = [0, 0, 1, 0, 1, 1, 1, 1].',
+        a: '<strong>Ngưỡng 0.5:</strong> nhãn [0,0,0,1,1,1,0,1] → TP=3, FP=1, FN=2, TN=2. <strong>Ngưỡng 0.4:</strong> nhãn [0,0,1,1,1,1,0,1] → TP=4, FP=1, FN=1, TN=2.',
+        b: '<strong>Ngưỡng 0.5:</strong> Err=3/8 (37.5%), Prec=3/4 (75%), Rec=3/5 (60%). <strong>Ngưỡng 0.4:</strong> Err=2/8 (25%), Prec=4/5 (80%), Rec=4/5 (80%). Giao dịch 3 (p=0.45) đổi nhãn 0→1 vì 0.4 ≤ 0.45 &lt; 0.5.',
+        c: '<strong>Ngưỡng 0.3:</strong> thêm GD 2 (p=0.33) thành 1 → TP=4, FP=2, FN=1, TN=1. Tổn thất (2·FP + 10·FN): 0.5 → 22; <strong>0.4 → 12 (nhỏ nhất, chọn 0.4)</strong>; 0.3 → 14.',
+        d: '<strong>Chọn A</strong> (Hạ ngưỡng luôn làm số giao dịch gán lớp 1 không giảm).',
+        e: '<strong>Chọn D</strong>. <code>((nhan==1) &amp; (y==0)).sum()</code> đếm số dương tính giả (FP).'
+      }
+    ];
+
+    function renderSampleAccordion(s, showWeekLink = false) {
+      const isOpen = state.openSamples.has(s.id);
+      const isSolved = state.solvedSamples.has(s.id);
+      return `
+        <div id="sol-${s.id}" data-anchor class="rounded-xl border overflow-hidden transition" style="border-color: ${isSolved ? 'var(--emerald-border)' : 'var(--border-warm)'}; background: var(--bg-card-alt);">
+          <div class="p-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="font-mono-code rounded px-2 py-0.5 text-[11px] font-bold" style="background: var(--emerald-pill); color: var(--emerald);">${s.w}</span>
+                  <span class="font-mono-code rounded px-2 py-0.5 text-[11px] font-bold" style="background: var(--gold-soft); color: var(--gold);">${s.id}</span>
+                  ${isSolved ? `<span class="text-[11px] font-semibold" style="color: var(--emerald);">✓ Đã tự giải</span>` : ''}
+                </div>
+                <h3 class="font-serif-editorial text-base font-bold" style="color: var(--ink-main);">${esc(s.title)}</h3>
+                <p class="mt-1 text-xs" style="color: var(--ink-muted);"><strong>Đề tóm tắt:</strong> ${s.prompt}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                ${showWeekLink ? `<button type="button" data-goto-week="${s.w}" class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition hover:opacity-80" style="background: var(--bg-card); border-color: var(--border-warm); color: var(--ink-main);">Về ${s.w} →</button>` : ''}
+                <button type="button" data-toggle-sol="${s.id}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition" style="background: ${isOpen ? 'var(--bg-subtle)' : 'var(--emerald)'}; color: ${isOpen ? 'var(--ink-main)' : '#FFFFFF'};">
+                  ${isOpen ? 'Ẩn lời giải ▲' : 'Hiện lời giải (a–e) ▼'}
+                </button>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t flex items-center justify-between" style="border-color: var(--border-warm);">
+              <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none" style="color: var(--ink-muted);">
+                <input type="checkbox" data-check-sol="${s.id}" ${isSolved ? 'checked' : ''} class="h-3.5 w-3.5 rounded accent-emerald-700" />
+                <span>Đã tự giải xong bài mẫu này</span>
+              </label>
+            </div>
+          </div>
+          ${isOpen ? `
+            <div class="border-t p-4 space-y-2.5 text-xs leading-relaxed" style="background: var(--bg-card); border-color: var(--border-warm);">
+              <div><strong class="font-mono-code" style="color: var(--emerald);">a)</strong> ${s.a}</div>
+              <div><strong class="font-mono-code" style="color: var(--emerald);">b)</strong> ${s.b}</div>
+              <div><strong class="font-mono-code" style="color: var(--emerald);">c)</strong> ${s.c}</div>
+              <div class="callout-gold p-2.5"><strong class="font-mono-code" style="color: var(--gold);">d) Diễn giải:</strong> ${s.d}</div>
+              <div class="callout-emerald p-2.5"><strong class="font-mono-code" style="color: var(--emerald);">e) Python:</strong> ${s.e}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = 'uet_mat1052_final_2026_v2';
+    const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } })();
+
+    const state = {
+      mode: saved.mode || 'week',
+      weekId: saved.weekId || 'T01',
+      dark: !!saved.dark,
+      fontScale: saved.fontScale || 100,
+      mastered: new Set(saved.mastered || []),
+      solvedSamples: new Set(saved.solvedSamples || []),
+      openSamples: new Set(),
+      solPart: 'ALL',
+      solWeek: 'ALL',
+      solStatus: 'ALL',
+      solQuery: '',
+      pyLib: 'ALL',
+      pyQuery: '',
+      quizFilter: 'ALL',
+      quizAns: saved.quizAns || {},
+      wrongIds: new Set(saved.wrongIds || []),
+      randomIds: []
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          mode: state.mode, weekId: state.weekId, dark: state.dark, fontScale: state.fontScale,
+          mastered: [...state.mastered], solvedSamples: [...state.solvedSamples],
+          quizAns: state.quizAns, wrongIds: [...state.wrongIds]
+        }));
+      } catch {}
+    }
+
+    function applyPrefs() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.documentElement.style.setProperty('--font-scale', state.fontScale + '%');
+      const totalItems = WEEKS.length + SAMPLE_SOLUTIONS.length;
+      const doneItems = state.mastered.size + state.solvedSamples.size;
+      const pct = Math.round((doneItems / totalItems) * 100);
+      const el = document.getElementById('progress-pct');
+      if (el) el.textContent = pct + '%';
+    }
+
+    // =========================================================================
+    // 7. MASTHEAD & VIEW RENDERERS
+    // =========================================================================
+    function renderMasthead() {
+      document.querySelectorAll('.tool-tab').forEach(btn => {
+        btn.classList.toggle('active', state.mode === btn.dataset.mode);
+      });
+      const ribbon = document.getElementById('week-ribbon');
+      ribbon.innerHTML = PARTS.map((p, pi) => `
+        <div class="flex items-center gap-1 ${pi > 0 ? 'border-l pl-2' : ''}" style="border-color: var(--border-warm);">
+          <span class="text-[10px] font-bold uppercase tracking-wider px-1" style="color: var(--gold);">${p.name}</span>
+          ${p.weeks.map(wid => {
+            const active = state.mode === 'week' && state.weekId === wid;
+            const done = state.mastered.has(wid);
+            return `<button type="button" data-wid="${wid}" class="week-pill flex items-center gap-0.5 px-2 py-1 text-xs font-medium ${active ? 'active' : ''}"><span>${wid}</span>${done ? '<span class="text-[10px]" style="color: var(--emerald);">✓</span>' : ''}</button>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderView() {
+      const root = document.getElementById('app-root');
+      if (state.mode === 'week') renderWeekView(root);
+      else if (state.mode === 'rules') renderRulesView(root);
+      else if (state.mode === 'formulas') renderFormulasView(root);
+      else if (state.mode === 'solutions') renderSolutionsView(root);
+      else if (state.mode === 'pydict') renderPyDictView(root);
+      else if (state.mode === 'quiz') renderQuizView(root);
+    }
+
+    function renderWeekView(root) {
+      const w = WEEKS.find(x => x.id === state.weekId) || WEEKS[0];
+      const isDone = state.mastered.has(w.id);
+      const idx = WEEKS.findIndex(x => x.id === w.id);
+      const prevW = idx > 0 ? WEEKS[idx - 1] : null;
+      const nextW = idx < WEEKS.length - 1 ? WEEKS[idx + 1] : null;
+      const weekSamples = SAMPLE_SOLUTIONS.filter(s => s.w === w.id);
+
+      root.innerHTML = `
+        <div class="no-scrollbar mb-5 flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-jump="sec-topics" class="subnav-pill active rounded-full px-3 py-1 text-xs">1. Cần ôn gì</button>
+          <button type="button" data-jump="sec-formulas" class="subnav-pill rounded-full px-3 py-1 text-xs">2. Công thức &amp; Tính tay</button>
+          <button type="button" data-jump="sec-python" class="subnav-pill rounded-full px-3 py-1 text-xs">3. Giải thích Code Python</button>
+          <button type="button" data-jump="sec-traps" class="subnav-pill rounded-full px-3 py-1 text-xs">4. Bẫy &amp; Diễn giải (Ý d)</button>
+          <button type="button" data-jump="sec-samples" class="subnav-pill rounded-full px-3 py-1 text-xs">5. Giải bài mẫu (${weekSamples.length})</button>
+        </div>
+
+        <section class="scholar-card relative mb-6 overflow-hidden p-6 sm:p-8">
+          <div class="pointer-events-none select-none font-serif-editorial absolute -top-4 right-5 text-[110px] font-bold leading-none sm:text-[140px]" style="color: var(--watermark);">${w.num}</div>
+          <div class="relative z-10 max-w-2xl">
+            <div class="mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" style="background: var(--gold-soft); color: var(--gold);">${w.part}</div>
+            <h1 class="font-serif-editorial text-2xl font-bold leading-tight sm:text-3xl" style="color: var(--ink-main);">Tuần ${w.num}. ${w.title}</h1>
+            <p class="mt-2.5 text-sm leading-relaxed" style="color: var(--ink-muted);">${w.summary}</p>
+            <div class="mt-5">
+              <button type="button" id="toggle-master-btn" class="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition" style="background: ${isDone ? 'var(--emerald-pill)' : 'var(--bg-subtle)'}; border-color: ${isDone ? 'var(--emerald-border)' : 'var(--border-warm)'}; color: ${isDone ? 'var(--emerald)' : 'var(--ink-main)'};">
+                <span>${isDone ? '✓ Đã ôn xong tuần này' : '☐ Đánh dấu đã ôn xong tuần này'}</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="space-y-6">
+          <article id="sec-topics" data-anchor class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-3.5 text-xl font-bold" style="color: var(--emerald);">1. Cần ôn gì theo giới hạn</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm">
+              ${w.topics.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </article>
+
+          <article id="sec-formulas" data-anchor class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-3.5 text-xl font-bold" style="color: var(--emerald);">2. Công thức trọng tâm &amp; Mẹo tính tay</h2>
+            <div class="space-y-2.5 text-sm">${w.formulas}</div>
+          </article>
+
+          <article id="sec-python" data-anchor class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-3.5 text-xl font-bold" style="color: var(--emerald);">3. Code Python (Ý e) — Giải thích từng dòng &amp; Công dụng</h2>
+            <div class="space-y-4">
+              ${w.py.map(renderPyCard).join('')}
+            </div>
+          </article>
+
+          <article id="sec-traps" data-anchor class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-3.5 text-xl font-bold" style="color: var(--wine);">4. Cạm bẫy &amp; Mẹo diễn giải (Ý d)</h2>
+            <div class="space-y-2.5">
+              ${w.traps.map(t => `<div class="callout-wine p-3.5 text-xs leading-relaxed">${t}</div>`).join('')}
+            </div>
+          </article>
+
+          <article id="sec-samples" data-anchor class="scholar-card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-serif-editorial text-xl font-bold" style="color: var(--emerald);">5. Giải Chi Tiết Bài Mẫu Tuần ${w.num} (${weekSamples.length} bài)</h2>
+                <p class="text-xs mt-0.5" style="color: var(--ink-muted);">Tự giải nháp bằng giấy bút trước rồi bấm "Hiện lời giải (a–e)" để đối chiếu.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-expand-all="${w.id}" class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold" style="background: var(--bg-subtle); border-color: var(--border-warm);">Mở tất cả</button>
+                <button type="button" data-collapse-all="${w.id}" class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold" style="background: var(--bg-card); border-color: var(--border-warm);">Thu gọn</button>
+              </div>
+            </div>
+            <div class="space-y-3.5">
+              ${weekSamples.map(s => renderSampleAccordion(s, false)).join('')}
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between gap-3">
+          ${prevW ? `<button type="button" data-nav-w="${prevW.id}" class="scholar-card px-4 py-2.5 text-xs font-semibold transition hover:opacity-80">← ${prevW.id}: ${prevW.title.slice(0, 24)}...</button>` : '<div></div>'}
+          ${nextW ? `<button type="button" data-nav-w="${nextW.id}" class="scholar-card px-4 py-2.5 text-xs font-semibold transition hover:opacity-80" style="color: var(--emerald);">${nextW.id}: ${nextW.title.slice(0, 24)}... →</button>` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    function renderSolutionsView(root) {
+      const q = state.solQuery.trim().toLowerCase();
+      const list = SAMPLE_SOLUTIONS.filter(s => {
+        if (state.solPart !== 'ALL' && s.p !== state.solPart) return false;
+        if (state.solWeek !== 'ALL' && s.w !== state.solWeek) return false;
+        if (state.solStatus === 'SOLVED' && !state.solvedSamples.has(s.id)) return false;
+        if (state.solStatus === 'UNSOLVED' && state.solvedSamples.has(s.id)) return false;
+        if (q && !(s.id + ' ' + s.w + ' ' + s.title + ' ' + s.prompt + ' ' + s.a + ' ' + s.b + ' ' + s.c).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <section class="scholar-card mb-6 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="font-serif-editorial text-2xl font-bold sm:text-3xl" style="color: var(--emerald);">Giải Chi Tiết Toàn Bộ 47 Bài Mẫu (Mẫu 1.1 – 15.3)</h1>
+              <p class="mt-1 text-xs" style="color: var(--ink-muted);">Đã tự giải: <strong class="font-mono-code" style="color: var(--emerald);">${state.solvedSamples.size}/47</strong> bài mẫu • Hiển thị: <strong>${list.length}</strong> bài.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-expand-all="ALL" class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold" style="background: var(--bg-subtle); border-color: var(--border-warm);">Mở tất cả</button>
+              <button type="button" data-collapse-all="ALL" class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold" style="background: var(--bg-card); border-color: var(--border-warm);">Thu gọn</button>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-1.5">
+            ${[['ALL','Tất cả Phần'],['P1','Phần I'],['P2','Phần II'],['P3','Phần III'],['P4','Phần IV']].map(([k, lbl]) => `
+              <button type="button" data-sol-part="${k}" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold" style="background: ${state.solPart===k?'var(--emerald)':'var(--bg-subtle)'}; color: ${state.solPart===k?'#FFF':'var(--ink-main)'};">${lbl}</button>
+            `).join('')}
+
+            <select id="sol-week-sel" class="rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--bg-card-alt); border-color: var(--border-warm);">
+              <option value="ALL">Tất cả 15 Tuần</option>
+              ${WEEKS.map(w => `<option value="${w.id}" ${state.solWeek===w.id?'selected':''}>${w.id}</option>`).join('')}
+            </select>
+
+            ${[['ALL','Mọi trạng thái'],['UNSOLVED','Chưa giải'],['SOLVED','Đã giải']].map(([k, lbl]) => `
+              <button type="button" data-sol-status="${k}" class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold" style="background: ${state.solStatus===k?'var(--gold-soft)':'var(--bg-card)'}; border-color: ${state.solStatus===k?'var(--gold)':'var(--border-warm)'}; color: ${state.solStatus===k?'var(--gold)':'var(--ink-muted)'};">${lbl}</button>
+            `).join('')}
+
+            <input id="sol-search" type="text" value="${esc(state.solQuery)}" placeholder="Tìm bài mẫu (vd: 13.5, Bayes, 30, Logistic)..." class="ml-auto w-full sm:w-64 rounded-lg border px-3 py-1.5 text-xs focus:outline-none" style="background: var(--bg-card-alt); border-color: var(--border-warm); color: var(--ink-main);" />
+          </div>
+        </section>
+
+        <div class="space-y-4">
+          ${list.length === 0 ? `<div class="scholar-card p-8 text-center text-sm" style="color: var(--ink-muted);">Không có bài mẫu nào khớp bộ lọc hiện tại.</div>` : list.map(s => renderSampleAccordion(s, true)).join('')}
+        </div>
+      `;
+    }
+
+    function renderRulesView(root) {
+      root.innerHTML = `
+        <section class="scholar-card mb-6 p-6 sm:p-7">
+          <h1 class="font-serif-editorial text-2xl font-bold sm:text-3xl" style="color: var(--emerald);">Quy Chế Thi Cuối Kỳ (Không Máy Tính)</h1>
+          <p class="mt-2 text-sm" style="color: var(--ink-muted);">Áp dụng cho học phần UET.MAT1052 — Xác suất Thống kê, Học kì I năm học 2026–2027.</p>
+        </section>
+        <div class="space-y-5">
+          <article class="scholar-card p-6 space-y-2.5 text-sm">
+            <h2 class="font-serif-editorial text-lg font-bold" style="color: var(--wine);">1. Không sử dụng máy tính bỏ túi &amp; Python</h2>
+            <p>Đề thi chính thức <strong>không cho phép dùng máy tính bỏ túi</strong>. Mọi bài toán đều giải bằng giấy bút; không yêu cầu chạy Python.</p>
+            <div class="callout-gold p-3.5 text-xs">
+              <strong style="color: var(--gold);">Ký hiệu [Sẽ điều chỉnh số liệu khi thi]:</strong> Đặt cạnh các ý có khối lượng tính toán lớn. Khi ra đề thật, số liệu sẽ được chỉnh gọn để tính tay; các giá trị trung gian, Φ(z) hoặc giá trị tới hạn sẽ được cung cấp sẵn.
+            </div>
+          </article>
+
+          <article class="scholar-card p-6 space-y-2.5 text-sm">
+            <h2 class="font-serif-editorial text-lg font-bold" style="color: var(--emerald);">2. Cấu trúc đề bài &amp; Tham số ngày sinh d</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Mỗi bài gồm <strong>5 ý (a–e)</strong>: ý <strong>d</strong> là trắc nghiệm diễn giải; ý <strong>e</strong> là trắc nghiệm đọc hiểu mã Python (chọn 1 phương án đúng).</li>
+              <li><strong>Tham số d:</strong> Lấy <em>chữ số hàng đơn vị của ngày sinh</em> (VD: sinh ngày 24 → <code>d = 4</code>). Luôn lập biểu thức theo d trước khi thay số.</li>
+              <li><strong>Công thức được cho sẵn:</strong> PMF, PDF, CDF của các phân phối thông dụng và giá trị tới hạn sẽ được cung cấp khi cần. Sinh viên phải tự nhận diện mô hình, tham số và điều kiện áp dụng.</li>
+            </ul>
+          </article>
+
+          <article class="scholar-card p-6 space-y-2.5 text-sm">
+            <h2 class="font-serif-editorial text-lg font-bold" style="color: var(--emerald);">3. Quy ước SciPy &amp; Mẹo trình bày ăn điểm tuyệt đối</h2>
+            <div class="overflow-x-auto">
+              <table class="scholar-table">
+                <thead><tr><th>Hàm SciPy</th><th>Ý nghĩa toán học</th><th>Lưu ý khi thi</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-mono-code font-bold">pmf(k)</td><td>P(X = k)</td><td>Hàm khối xác suất cho biến rời rạc.</td></tr>
+                  <tr><td class="font-mono-code font-bold">pdf(x)</td><td>f(x)</td><td>Hàm mật độ cho biến liên tục (không phải P(X=x)).</td></tr>
+                  <tr><td class="font-mono-code font-bold">cdf(x)</td><td>P(X ≤ x)</td><td>Hàm phân phối tích lũy đuôi trái.</td></tr>
+                  <tr><td class="font-mono-code font-bold">sf(x)</td><td>P(X &gt; x)</td><td>Xác suất đuôi phải (= 1 − cdf(x)). Với biến rời rạc: P(X ≥ 16) = sf(15).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs" style="color: var(--ink-muted);"><strong>Mẹo trình bày:</strong> Được giữ đáp số chính xác dạng phân số, tổ hợp, căn thức, e<sup>x</sup>, ln, Φ(z). Khi lập bảng nhớ ghi tên hàng/cột và tổng; khi vẽ phác/đặc tả hình nhớ ghi nhãn trục, đơn vị và chú giải nhóm.</p>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderFormulasView(root) {
+      root.innerHTML = `
+        <section class="scholar-card mb-6 p-6 sm:p-7">
+          <h1 class="font-serif-editorial text-2xl font-bold sm:text-3xl" style="color: var(--emerald);">Sổ Tay Công Thức 15 Tuần &amp; Bảng Chọn Nhanh</h1>
+          <p class="mt-2 text-sm" style="color: var(--ink-muted);">Tổng hợp toàn bộ công thức tính tay cốt lõi chia theo 4 Phần học.</p>
+        </section>
+        <div class="space-y-5">
+          <article class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-2 text-lg font-bold" style="color: var(--emerald);">Phần I (T01–T04): Mô tả &amp; Hồi quy OLS</h2>
+            <div class="formula-box">
+              <span>s<sup>2</sup> = ${F('1','n−1')}∑(x<sub>i</sub>−x̄)<sup>2</sup></span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>IQR = Q<sub>3</sub> − Q<sub>1</sub></span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>b<sub>1</sub> = ${F('S<sub>xy</sub>','S<sub>xx</sub>')}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>r = ${F('S<sub>xy</sub>', SQ('S<sub>xx</sub>S<sub>yy</sub>'))}</span>
+            </div>
+          </article>
+
+          <article class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-2 text-lg font-bold" style="color: var(--emerald);">Phần II (T05–T08): Xác suất, Biến ngẫu nhiên &amp; CLT</h2>
+            <div class="formula-box">
+              <span>P(H<sub>k</sub>|F) = ${F('P(H<sub>k</sub>)P(F|H<sub>k</sub>)', '∑P(H<sub>i</sub>)P(F|H<sub>i</sub>)')}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>Chebyshev: ≤ ${F('σ<sup>2</sup>','n·h<sup>2</sup>')}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>Z = ${F('M<sub>n</sub>−μ','σ/' + SQ('n'))}</span>
+            </div>
+          </article>
+
+          <article class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-2 text-lg font-bold" style="color: var(--emerald);">Phần III (T09–T11): Khoảng tin cậy &amp; Kiểm định</h2>
+            <div class="formula-box">
+              <span>CI(μ) = x̄ ± t<sup>*</sup><sub>n−1</sub>${F('s',SQ('n'))}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>CI(p) = p̂ ± z<sup>*</sup>${SQ(F('p̂(1−p̂)','n'))}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>Z<sub>H0</sub> = ${F('p̂−p<sub>0</sub>', SQ(F('p<sub>0</sub>(1−p<sub>0</sub>)','n')))}</span>
+            </div>
+          </article>
+
+          <article class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-2 text-lg font-bold" style="color: var(--emerald);">Phần IV (T12–T15): Nhân quả, A/B, RSE &amp; Logistic</h2>
+            <div class="formula-box">
+              <span>OR = ${F('a·d','b·c')}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>R<sup>2</sup> = 1 − ${F('RSS','TSS')}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>RSE = ${SQ(F('RSS','n−2'))}</span>
+              <span class="mx-2 opacity-40">|</span>
+              <span>p = ${F('1','1+e<sup>−η</sup>')}</span>
+            </div>
+          </article>
+
+          <article class="scholar-card p-6">
+            <h2 class="font-serif-editorial mb-3 text-lg font-bold" style="color: var(--emerald);">Bảng Chọn Nhanh Phân Phối &amp; Kiểm Định</h2>
+            <div class="overflow-x-auto">
+              <table class="scholar-table">
+                <thead><tr><th>Tình huống bài toán</th><th>Mô hình / Kiểm định</th><th>Công thức / Điều kiện</th></tr></thead>
+                <tbody>
+                  <tr><td>Rút n lần CÓ hoàn lại / độc lập</td><td>Nhị thức B(n, p)</td><td>E = np, Var = np(1−p)</td></tr>
+                  <tr><td>Rút n lần KHÔNG hoàn lại từ lô N có K lỗi</td><td>Siêu bội H(N, K, n)</td><td>hypergeom.pmf(k, N, K, n)</td></tr>
+                  <tr><td>Đếm sự kiện trong khoảng thời gian/không gian</td><td>Poisson Pois(λ)</td><td>E = Var = λ</td></tr>
+                  <tr><td>Ước lượng/kiểm định μ khi chưa biết σ</td><td>Student-t (df = n − 1)</td><td>SE = s / √n</td></tr>
+                  <tr><td>Kiểm định 1 tỷ lệ hoặc A/B 2 tỷ lệ</td><td>Z-test xấp xỉ chuẩn</td><td>Dùng p₀ (1 tỷ lệ) hoặc p̂ gộp (2 tỷ lệ)</td></tr>
+                  <tr><td>Nghiên cứu Bệnh chứng (Case-Control)</td><td>Chỉ dùng Odds Ratio (OR)</td><td>OR = (a·d)/(b·c), không tính RR</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderPyDictView(root) {
+      const libs = ['ALL', 'NumPy', 'Pandas', 'SciPy', 'Matplotlib'];
+      const q = state.pyQuery.trim().toLowerCase();
+      const filtered = PY_DICT.filter(it =>
+        (state.pyLib === 'ALL' || it.lib === state.pyLib) &&
+        (!q || (it.fn + ' ' + it.use + ' ' + it.trap + ' ' + it.w).toLowerCase().includes(q))
+      );
+
+      root.innerHTML = `
+        <section class="scholar-card mb-6 p-6">
+          <h1 class="font-serif-editorial text-2xl font-bold sm:text-3xl" style="color: var(--emerald);">Từ Điển Python Thi Cuối Kỳ (Ý e)</h1>
+          <p class="mt-1.5 text-sm" style="color: var(--ink-muted);">Tra cứu nhanh cú pháp, mục đích và các tham số hay bị bẫy trong đề thi MAT1052.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            ${libs.map(l => `
+              <button type="button" data-pylib="${l}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition" style="background: ${state.pyLib===l?'var(--emerald)':'var(--bg-subtle)'}; color: ${state.pyLib===l?'#FFF':'var(--ink-main)'};">${l === 'ALL' ? 'Tất cả ('+PY_DICT.length+')' : l}</button>
+            `).join('')}
+            <input id="pydict-search" type="text" value="${esc(state.pyQuery)}" placeholder="Lọc hàm (vd: sf, ddof, crosstab, argmin)..." class="ml-auto w-full sm:w-64 rounded-lg border px-3 py-1.5 text-xs focus:outline-none" style="background: var(--bg-card-alt); border-color: var(--border-warm); color: var(--ink-main);" />
+          </div>
+        </section>
+
+        <div class="scholar-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="scholar-table">
+              <thead><tr><th>Thư viện</th><th>Cú pháp</th><th>Mục đích</th><th>Tham số hay bị bẫy</th><th>Tuần</th></tr></thead>
+              <tbody>
+                ${filtered.length === 0 ? `<tr><td colspan="5" class="text-center py-6" style="color: var(--ink-muted);">Không tìm thấy hàm phù hợp.</td></tr>` : filtered.map(it => `
+                  <tr>
+                    <td><span class="rounded px-2 py-0.5 text-[11px] font-bold" style="background: var(--emerald-pill); color: var(--emerald);">${it.lib}</span></td>
+                    <td class="font-mono-code text-xs font-semibold">${esc(it.fn)}</td>
+                    <td class="text-xs">${it.use}</td>
+                    <td class="text-xs" style="color: var(--wine);">${it.trap}</td>
+                    <td class="font-mono-code text-xs font-bold">${it.w}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizView(root) {
+      let list = QUIZ_BANK;
+      if (state.quizFilter === 'WRONG') list = QUIZ_BANK.filter(q => state.wrongIds.has(q.id));
+      else if (state.quizFilter === 'RANDOM') {
+        if (!state.randomIds.length) state.randomIds = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 15).map(x => x.id);
+        list = QUIZ_BANK.filter(q => state.randomIds.includes(q.id));
+      } else if (['P1','P2','P3','P4'].includes(state.quizFilter)) {
+        list = QUIZ_BANK.filter(q => q.p === state.quizFilter);
+      } else if (state.quizFilter === 'TYPE_D') {
+        list = QUIZ_BANK.filter(q => q.type === 'd');
+      } else if (state.quizFilter === 'TYPE_E') {
+        list = QUIZ_BANK.filter(q => q.type === 'e');
+      }
+
+      const answeredCount = Object.keys(state.quizAns).length;
+      const correctCount = QUIZ_BANK.filter(q => state.quizAns[q.id] === q.ans).length;
+
+      root.innerHTML = `
+        <section class="scholar-card mb-6 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="font-serif-editorial text-2xl font-bold sm:text-3xl" style="color: var(--emerald);">Ngân Hàng 30 Câu Trắc Nghiệm (Ý d &amp; Ý e)</h1>
+              <p class="mt-1 text-xs" style="color: var(--ink-muted);">Điểm hiện tại: <strong class="font-mono-code" style="color: var(--emerald);">${correctCount}/${answeredCount}</strong> câu đúng (trên tổng 30 câu).</p>
+            </div>
+            <button type="button" id="q-reset" class="text-xs font-semibold underline" style="color: var(--wine);">Làm lại từ đầu</button>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-1.5">
+            ${[
+              ['ALL','Tất cả (30)'], ['RANDOM','Thi thử 15 câu'], ['WRONG',`Ôn câu sai (${state.wrongIds.size})`],
+              ['TYPE_D','Diễn giải (Ý d)'], ['TYPE_E','Đọc Code (Ý e)'],
+              ['P1','Phần I'], ['P2','Phần II'], ['P3','Phần III'], ['P4','Phần IV']
+            ].map(([k, lbl]) => `
+              <button type="button" data-qf="${k}" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition" style="background: ${state.quizFilter===k?(k==='WRONG'?'var(--wine)':'var(--emerald)'):(k==='WRONG'?'var(--wine-soft)':'var(--bg-subtle)')}; color: ${state.quizFilter===k?'#FFF':(k==='WRONG'?'var(--wine)':'var(--ink-main)')};">${lbl}</button>
+            `).join('')}
+          </div>
+        </section>
+
+        <div class="space-y-4">
+          ${list.length === 0 ? `<div class="scholar-card p-8 text-center text-sm" style="color: var(--ink-muted);">Tuyệt vời! Bạn không còn câu sai nào trong danh sách.</div>` : list.map((q, i) => {
+            const picked = state.quizAns[q.id], done = picked !== undefined;
+            return `
+              <article class="scholar-card p-5">
+                <div class="mb-2 flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono-code rounded px-2 py-0.5 font-bold" style="background: var(--emerald-pill); color: var(--emerald);">${q.w}</span>
+                    <span class="rounded px-2 py-0.5 font-semibold" style="background: var(--gold-soft); color: var(--gold);">${q.type === 'd' ? 'Ý d • Diễn giải' : 'Ý e • Code Python'}</span>
+                  </div>
+                  <span class="font-mono-code" style="color: var(--ink-muted);">Câu #${i + 1}</span>
+                </div>
+                <p class="text-sm font-semibold">${esc(q.q)}</p>
+                <div class="mt-3 grid gap-2">
+                  ${q.opts.map((opt, oi) => {
+                    let st = 'background: var(--bg-card-alt); border-color: var(--border-warm);';
+                    if (done) {
+                      if (oi === q.ans) st = 'background: var(--emerald-pill); border-color: var(--emerald); color: var(--emerald); font-weight: 600;';
+                      else if (oi === picked) st = 'background: var(--wine-soft); border-color: var(--wine); color: var(--wine);';
+                    }
+                    return `<button type="button" data-qid="${q.id}" data-oi="${oi}" class="flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs transition" style="${st}"><span class="font-mono-code font-bold">${String.fromCharCode(65+oi)}.</span><span>${esc(opt)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${done ? `<div class="mt-3 rounded-lg border p-3 text-xs" style="background: var(--bg-card-alt); border-color: var(--border-warm);"><strong style="color: ${picked===q.ans?'var(--emerald)':'var(--wine)'};">${picked===q.ans?'✓ Chính xác!':'✗ Chưa chính xác.'}</strong> ${q.exp}</div>` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. CTRL+K QUICK SEARCH INDEX & MODAL
+    // =========================================================================
+    const SEARCH_INDEX = [
+      ...WEEKS.map(w => ({ title: `${w.id} • ${w.title}`, sub: w.summary, mode: 'week', weekId: w.id })),
+      ...SAMPLE_SOLUTIONS.map(s => ({ title: `Giải ${s.title}`, sub: s.prompt, mode: 'week', weekId: s.w, anchor: `sol-${s.id}`, openSolId: s.id })),
+      ...WEEKS.flatMap(w => w.py.map(p => ({ title: `${w.id} Python: ${p.title}`, sub: p.code.replace(/\n/g, ' ; '), mode: 'week', weekId: w.id, anchor: 'sec-python' }))),
+      ...PY_DICT.map(d => ({ title: `Từ điển Python: ${d.fn}`, sub: `${d.lib} • ${d.use}`, mode: 'pydict', query: d.fn })),
+      { title: 'Giải chi tiết toàn bộ 47 Bài mẫu', sub: 'Bộ lọc theo Phần, Tuần, Trạng thái', mode: 'solutions' },
+      { title: 'Quy chế thi cuối kỳ (Không máy tính)', sub: 'Tham số d, SciPy pmf/pdf/cdf/sf, mẹo trình bày', mode: 'rules' },
+      { title: 'Sổ tay Công thức 15 tuần', sub: 'Tổng hợp 4 Phần + Bảng chọn nhanh', mode: 'formulas' },
+      { title: 'Ngân hàng 30 câu Trắc nghiệm', sub: 'Ý d diễn giải & Ý e đọc Code Python', mode: 'quiz' }
+    ];
+
+    function openSearch() {
+      const m = document.getElementById('search-modal'), inp = document.getElementById('search-input');
+      m.classList.remove('hidden'); m.classList.add('flex'); inp.value = ''; renderSearch('');
+      setTimeout(() => inp.focus(), 30);
+    }
+    function closeSearch() {
+      const m = document.getElementById('search-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function renderSearch(q) {
+      const k = q.trim().toLowerCase();
+      const res = SEARCH_INDEX.filter(it => !k || (it.title + ' ' + it.sub).toLowerCase().includes(k)).slice(0, 12);
+      const box = document.getElementById('search-results');
+      box.innerHTML = res.map((it, idx) => `
+        <button type="button" data-sr-idx="${idx}" class="flex w-full flex-col rounded-lg px-3 py-2 text-left transition hover:opacity-80" style="background: var(--bg-card-alt);">
+          <span class="text-xs font-bold" style="color: var(--emerald);">${esc(it.title)}</span>
+          <span class="text-[11px] truncate" style="color: var(--ink-muted);">${esc(it.sub)}</span>
+        </button>
+      `).join('') || `<div class="p-4 text-center text-xs" style="color: var(--ink-muted);">Không tìm thấy kết quả.</div>`;
+      box.__res = res;
+    }
+
+    // =========================================================================
+    // 9. EVENT DELEGATION & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyPrefs();
+      renderMasthead();
+      renderView();
+
+      document.getElementById('brand-btn').addEventListener('click', () => {
+        state.mode = 'week'; state.weekId = 'T01'; saveState(); renderMasthead(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.tool-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode; saveState(); renderMasthead(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('week-ribbon').addEventListener('click', e => {
+        const btn = e.target.closest('[data-wid]');
+        if (!btn) return;
+        state.mode = 'week'; state.weekId = btn.dataset.wid; saveState(); renderMasthead(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        state.dark = !state.dark; saveState(); applyPrefs();
+      });
+      document.getElementById('font-dec').addEventListener('click', () => {
+        state.fontScale = Math.max(85, state.fontScale - 5); saveState(); applyPrefs();
+      });
+      document.getElementById('font-inc').addEventListener('click', () => {
+        state.fontScale = Math.min(125, state.fontScale + 5); saveState(); applyPrefs();
+      });
+
+      const root = document.getElementById('app-root');
+      root.addEventListener('click', e => {
+        const copyBtn = e.target.closest('[data-copy-id]');
+        if (copyBtn) { copyText(CODE_STORE[copyBtn.dataset.copyId] || ''); return; }
+
+        const jumpBtn = e.target.closest('[data-jump]');
+        if (jumpBtn) {
+          root.querySelectorAll('.subnav-pill').forEach(b => b.classList.remove('active'));
+          jumpBtn.classList.add('active');
+          const el = document.getElementById(jumpBtn.dataset.jump);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.classList.add('jump-highlight');
+            setTimeout(() => el.classList.remove('jump-highlight'), 1400);
+          }
+          return;
+        }
+
+        if (e.target.closest('#toggle-master-btn')) {
+          if (state.mastered.has(state.weekId)) state.mastered.delete(state.weekId);
+          else state.mastered.add(state.weekId);
+          saveState(); applyPrefs(); renderMasthead(); renderView();
+          return;
+        }
+
+        const navW = e.target.closest('[data-nav-w]');
+        if (navW) {
+          state.weekId = navW.dataset.navW; saveState(); renderMasthead(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const gotoW = e.target.closest('[data-goto-week]');
+        if (gotoW) {
+          state.mode = 'week'; state.weekId = gotoW.dataset.gotoWeek; saveState(); renderMasthead(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const toggleSol = e.target.closest('[data-toggle-sol]');
+        if (toggleSol) {
+          const sid = toggleSol.dataset.toggleSol;
+          if (state.openSamples.has(sid)) state.openSamples.delete(sid);
+          else state.openSamples.add(sid);
+          renderView();
+          return;
+        }
+
+        const expAll = e.target.closest('[data-expand-all]');
+        if (expAll) {
+          const scope = expAll.dataset.expandAll;
+          SAMPLE_SOLUTIONS.forEach(s => { if (scope === 'ALL' || s.w === scope) state.openSamples.add(s.id); });
+          renderView();
+          return;
+        }
+
+        const colAll = e.target.closest('[data-collapse-all]');
+        if (colAll) {
+          const scope = colAll.dataset.collapseAll;
+          SAMPLE_SOLUTIONS.forEach(s => { if (scope === 'ALL' || s.w === scope) state.openSamples.delete(s.id); });
+          renderView();
+          return;
+        }
+
+        const solPart = e.target.closest('[data-sol-part]');
+        if (solPart) { state.solPart = solPart.dataset.solPart; state.solWeek = 'ALL'; renderView(); return; }
+
+        const solStatus = e.target.closest('[data-sol-status]');
+        if (solStatus) { state.solStatus = solStatus.dataset.solStatus; renderView(); return; }
+
+        const pyLib = e.target.closest('[data-pylib]');
+        if (pyLib) { state.pyLib = pyLib.dataset.pylib; renderView(); return; }
+
+        const qf = e.target.closest('[data-qf]');
+        if (qf) {
+          if (qf.dataset.qf === 'RANDOM') {
+            state.randomIds = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 15).map(x => x.id);
+          }
+          state.quizFilter = qf.dataset.qf;
+          renderView();
+          return;
+        }
+
+        if (e.target.closest('#q-reset')) {
+          state.quizAns = {};
+          state.wrongIds.clear();
+          saveState();
+          renderView();
+          return;
+        }
+
+        const qOpt = e.target.closest('[data-qid]');
+        if (qOpt) {
+          const qid = +qOpt.dataset.qid;
+          const oi = +qOpt.dataset.oi;
+          const q = QUIZ_BANK.find(x => x.id === qid);
+          if (q) {
+            state.quizAns[qid] = oi;
+            if (oi !== q.ans) state.wrongIds.add(qid);
+            else state.wrongIds.delete(qid);
+            saveState();
+            renderView();
+          }
+        }
+      });
+
+      root.addEventListener('change', e => {
+        const chk = e.target.closest('[data-check-sol]');
+        if (chk) {
+          const sid = chk.dataset.checkSol;
+          if (chk.checked) state.solvedSamples.add(sid);
+          else state.solvedSamples.delete(sid);
+          saveState(); applyPrefs(); renderView();
+          return;
+        }
+        if (e.target && e.target.id === 'sol-week-sel') {
+          state.solWeek = e.target.value;
+          if (state.solWeek !== 'ALL') state.solPart = 'ALL';
+          renderView();
+        }
+      });
+
+      root.addEventListener('input', e => {
+        if (e.target && e.target.id === 'pydict-search') {
+          state.pyQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderView();
+          const inp = document.getElementById('pydict-search');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        } else if (e.target && e.target.id === 'sol-search') {
+          state.solQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderView();
+          const inp = document.getElementById('sol-search');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        }
+      });
+
+      // Search modal
+      document.getElementById('search-btn').addEventListener('click', openSearch);
+      document.getElementById('search-close').addEventListener('click', closeSearch);
+      document.getElementById('search-modal').addEventListener('click', e => { if (e.target.id === 'search-modal') closeSearch(); });
+      document.getElementById('search-input').addEventListener('input', e => renderSearch(e.target.value));
+      document.getElementById('search-results').addEventListener('click', e => {
+        const btn = e.target.closest('[data-sr-idx]');
+        if (!btn) return;
+        const list = document.getElementById('search-results').__res || [];
+        const it = list[+btn.dataset.srIdx];
+        if (!it) return;
+        closeSearch();
+        state.mode = it.mode;
+        if (it.weekId) state.weekId = it.weekId;
+        if (it.openSolId) state.openSamples.add(it.openSolId);
+        if (it.query !== undefined) { state.pyLib = 'ALL'; state.pyQuery = it.query; }
+        saveState(); renderMasthead(); renderView();
+        if (it.anchor) {
+          setTimeout(() => {
+            const el = document.getElementById(it.anchor);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              el.classList.add('jump-highlight');
+              setTimeout(() => el.classList.remove('jump-highlight'), 1500);
+            }
+          }, 60);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        else if (e.key === 'Escape') closeSearch();
+      });
+    });
+  </script>
+</body>
+</html>
